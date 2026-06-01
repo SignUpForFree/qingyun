@@ -7,7 +7,7 @@ import { chat } from "@/lib/ai/client";
 import { frame, heartbeat, safeEnqueue, SSE_HEADERS } from "@/lib/chat/sse";
 import { serializeJson } from "@/lib/db/json";
 import { buildSlipPrompt, extractSlipSections } from "@/lib/ai/prompts/slip-interpret";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import {
   enforceRateLimit,
   jsonError,
@@ -189,15 +189,11 @@ export async function POST(req: Request) {
           /* usage 不致命 */
         }
 
-        // M3.34: 持久化前禁词兜底（解签场景含"慎行/凶险"古风词）
-        const sanitized = sanitizeAiOutput(aiText, "divination");
-        const finalText = sanitized.cleaned || aiText || "(AI 解读未生成)";
-        if (sanitized.hitCount > 0 && process.env.NODE_ENV !== "production") {
-          console.warn(
-            `[explain] sanitizer hit ${sanitized.hitCount} forbidden words:`,
-            sanitized.hitWords,
-          );
-        }
+        const finalized = finalizeStreamedAiText(controller, aiText, {
+          scope: "divination",
+        });
+        if (finalized.retracted) return;
+        const finalText = finalized.text ?? "(AI 解读未生成)";
 
         // 写 slip_report 卡
         const sections = extractSlipSections(finalText);

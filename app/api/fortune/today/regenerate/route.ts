@@ -7,7 +7,9 @@ import { profiles, fortunesDaily } from "@/lib/db/schema";
 import { fetchTodayFortune, NoDefaultProfileError } from "@/lib/fortune/fetch-today";
 import { buildFortuneReadingPrompt } from "@/lib/ai/prompts/fortune-reading";
 import { chat } from "@/lib/ai/client";
+import { finalizeAiText } from "@/lib/safety/stream-output";
 import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import { buildChartV2 } from "@/lib/bazi/chart";
 import { getDayPillar } from "@/lib/bazi/today";
 import { checkRateLimit } from "@/lib/ai/check-rate-limit";
@@ -154,8 +156,20 @@ export async function POST(req: Request): Promise<Response> {
     );
   }
 
-  const sanitized = sanitizeAiOutput(aiText, "core");
-  const cleaned = sanitized.cleaned.trim();
+  const finalized = finalizeAiText(aiText, { scope: "core" });
+  if (finalized.retracted) {
+    return NextResponse.json(
+      {
+        regenerated: false,
+        reason: "content_blocked",
+        error: "这个话题暂时聊不了。如有困扰可以换个角度问问。",
+        code: CONTENT_BLOCKED_CODE,
+        retract: { scope: "assistant_turn" },
+      },
+      { status: 422 },
+    );
+  }
+  const cleaned = (finalized.text ?? "").trim();
 
   // 校验 AI 输出像 7 段格式（含 5+ 个【维度 NN】片段才算合格）
   // FortuneReadingsBlock 的 parseReadingSections 按这个 pattern 切，不合格会显示空文案
@@ -192,12 +206,14 @@ export async function POST(req: Request): Promise<Response> {
     );
   }
 
+  const toneSanitized = sanitizeAiOutput(cleaned, "core");
+
   return NextResponse.json({
     regenerated: true,
     reading: cleaned,
     sanitized: {
-      hitCount: sanitized.hitCount,
-      hitWords: sanitized.hitWords,
+      hitCount: toneSanitized.hitCount,
+      hitWords: toneSanitized.hitWords,
     },
   });
 }

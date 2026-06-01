@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-05-28",
+  "files": {
+    "hard-block.txt": "输入/输出 hard 拦截",
+    "soft-flag.txt": "输入 soft 标记（不拒绝）",
+    "output-block.txt": "输出侧额外 hard 拦截"
+  }
+}

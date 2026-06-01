@@ -4,7 +4,7 @@ import type { ModelMessage } from "ai";
 import { getDb } from "@/lib/db/client";
 import { conversations, messages } from "@/lib/db/schema";
 import { chat } from "@/lib/ai/client";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import { buildPromptMessages, K_RECENT } from "@/lib/ai/summarizer";
 import { serializeJson } from "@/lib/db/json";
 import { profiles } from "@/lib/db/schema";
@@ -279,14 +279,15 @@ export async function streamChatReply(args: {
     /* usage 抓不到不致命 */
   }
 
-  // 持久化前清扫 Markdown 装饰 + 禁词兜底（流式 token 已经吐给客户端，这一层
-  // 只保证落库 / 历史回看不会留下 ###标题 / **加粗** 残留）
-  const sanitized = sanitizeAiOutput(assistantText, "core");
+  const finalized = finalizeStreamedAiText(args.controller, assistantText, {
+    scope: "core",
+  });
+  if (finalized.retracted) return;
 
   await db.insert(messages).values({
     conversation_id: args.conversationId,
     role: "assistant",
-    content: sanitized.cleaned || "(无内容)",
+    content: finalized.text ?? "(无内容)",
     intent: "chat",
     tokens_used: tokens,
   });

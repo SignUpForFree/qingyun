@@ -6,7 +6,7 @@ import { ensureUserId } from "@/lib/auth/session";
 import { guardTexts } from "@/lib/safety/guard";
 import { collectStreamText } from "@/lib/ai/collect-stream-text";
 import { chat } from "@/lib/ai/client";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import { frame, heartbeat, safeEnqueue, SSE_HEADERS } from "@/lib/chat/sse";
 import { serializeJson } from "@/lib/db/json";
 import {
@@ -174,17 +174,12 @@ export async function POST(req: Request) {
           emitToken,
         );
 
-        // M3.34: 持久化前禁词兜底；保留 Markdown（解梦 prompt 要求结构化排版）
-        const sanitized = sanitizeAiOutput(aiText, "divination", {
-          preserveMarkdown: true,
+        const finalized = finalizeStreamedAiText(controller, aiText, {
+          scope: "divination",
+          sanitizeOptions: { preserveMarkdown: true },
         });
-        const finalText = (sanitized.cleaned || aiText).trim();
-        if (sanitized.hitCount > 0 && process.env.NODE_ENV !== "production") {
-          console.warn(
-            `[dream] sanitizer hit ${sanitized.hitCount} forbidden words:`,
-            sanitized.hitWords,
-          );
-        }
+        if (finalized.retracted) return;
+        const finalText = (finalized.text ?? "").trim();
 
         if (!finalText) {
           console.warn("[dream] empty AI output", {

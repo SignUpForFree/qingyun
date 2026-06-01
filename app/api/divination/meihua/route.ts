@@ -12,7 +12,7 @@ import {
   buildMeihuaPrompt,
   formatGregorianDateTime,
 } from "@/lib/ai/prompts/meihua-interpret";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import { buildMeihuaResultCardMeta } from "@/lib/meihua/card-meta";
 import {
   bumpConversationActivity,
@@ -349,18 +349,12 @@ export async function POST(req: Request) {
           /* usage 不致命 */
         }
 
-        // M3.34: 持久化前禁词兜底
-        const sanitized = sanitizeAiOutput(aiText, "divination", {
-          preserveMarkdown: true,
+        const finalized = finalizeStreamedAiText(controller, aiText, {
+          scope: "divination",
+          sanitizeOptions: { preserveMarkdown: true },
         });
-        const rawFinal = sanitized.cleaned || aiText || "(AI 卦辞未生成)";
-        const finalText = rawFinal;
-        if (sanitized.hitCount > 0 && process.env.NODE_ENV !== "production") {
-          console.warn(
-            `[meihua] sanitizer hit ${sanitized.hitCount} forbidden words:`,
-            sanitized.hitWords,
-          );
-        }
+        if (finalized.retracted) return;
+        const finalText = finalized.text ?? "(AI 卦辞未生成)";
 
         const cardMeta = buildMeihuaResultCardMeta({
           v2,

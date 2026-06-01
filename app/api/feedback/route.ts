@@ -4,6 +4,7 @@ import { ensureUserId } from "@/lib/auth/session";
 import { email } from "@/lib/email";
 import { kv } from "@/lib/cache";
 import { reportError } from "@/lib/observability/sentry";
+import { guardTexts } from "@/lib/safety/guard";
 
 /**
  * POST /api/feedback — 用户吐槽 / 反馈接收
@@ -42,6 +43,9 @@ export async function POST(req: Request): Promise<Response> {
       { status: 400 },
     );
   }
+
+  const safetyFail = guardTexts({ content: parsed.data.content });
+  if (safetyFail) return safetyFail;
 
   const userId = await ensureUserId();
   const key = RATE_LIMIT_KEY(userId);

@@ -1,5 +1,12 @@
 const api = require("../../utils/api.js");
 
+let contentSafety = null;
+try {
+  contentSafety = require("../../utils/content-safety.js");
+} catch (e) {
+  // bundle 未生成时跳过客户端预检
+}
+
 Page({
   data: {
     messages: [],
@@ -13,29 +20,41 @@ Page({
   },
 
   /**
-   * 注：小程序 wx.request 不直接支持 SSE。
-   * 临时实现：把 stream:false 由后端返整段（需要后端 /api/chat 走非流式分支）。
-   * 长期实现：用 wx.connectSocket / 后端转 WebSocket，或用分块返回 + AbortController。
-   *
-   * 当前 v1 的做法：拼"非流式"模式 — 把对话作为 sub-action 调用后端，
-   * 但本仓库的 /api/chat 默认 SSE。所以下面是占位 — 真接入小程序流式时
-   * 需要在后端加 ?stream=false 兜底，或者直接用 web-view 嵌 H5。
+   * 小程序使用 POST /api/chat/sync 非流式对话。
+   * 输入侧可选 content-safety 预检；最终裁决在服务端。
    */
   send() {
     const text = this.data.input.trim();
     if (!text || this.data.sending) return;
+
+    if (contentSafety && typeof contentSafety.classifyInput === "function") {
+      const pre = contentSafety.classifyInput(text);
+      if (pre.level === "hard") {
+        wx.showToast({ title: pre.message || "无法发送", icon: "none" });
+        return;
+      }
+    }
+
+    const userIndex = this.data.messages.length;
     this.setData({
       input: "",
       sending: true,
       messages: this.data.messages.concat([{ role: "user", content: text }]),
     });
-    api.post("/api/chat", {
-      conversationId: this.data.convId,
-      text,
-      // 后端目前默认 SSE；真接入需补 stream=false 分支
-      stream: false,
-    })
+
+    api
+      .post("/api/chat/sync", {
+        conversationId: this.data.convId,
+        text,
+      })
       .then((data) => {
+        if (data && data.retracted) {
+          wx.showToast({
+            title: data.message || "回复已撤回",
+            icon: "none",
+          });
+          return;
+        }
         if (data && data.assistant) {
           this.setData({
             messages: this.data.messages.concat([
@@ -43,11 +62,23 @@ Page({
             ]),
             convId: data.conversationId || this.data.convId,
           });
+        } else if (data && data.guideRequired) {
+          wx.showToast({
+            title: data.message || "请打开 H5 完成该功能",
+            icon: "none",
+          });
         }
       })
       .catch((err) => {
+        if (err && err.code === api.CONTENT_BLOCKED_CODE) {
+          const msgs = this.data.messages.slice();
+          if (msgs[userIndex] && msgs[userIndex].role === "user") {
+            msgs.splice(userIndex, 1);
+          }
+          this.setData({ messages: msgs });
+        }
         wx.showToast({
-          title: err && err.message ? err.message : "发送失败",
+          title: (err && err.message) || "发送失败",
           icon: "none",
         });
       })

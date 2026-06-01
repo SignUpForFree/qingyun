@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@qingyun/content-safety": ["./packages/content-safety/src/index.ts"]
     }
   },
   "include": [

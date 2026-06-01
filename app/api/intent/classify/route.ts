@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { classifyIntent } from "@/lib/ai/intent-classifier";
+import { guardTexts } from "@/lib/safety/guard";
 
 export const runtime = "nodejs";
 
@@ -33,6 +34,9 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
+
+  const safetyFail = guardTexts({ text: parsed.data.text });
+  if (safetyFail) return safetyFail;
 
   const result = await classifyIntent(parsed.data.text);
   return NextResponse.json({

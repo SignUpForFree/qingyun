@@ -1,0 +1,1 @@
+# 输出侧额外拦截（可与 hard-block 重叠；留空则仅 hard-block 生效）

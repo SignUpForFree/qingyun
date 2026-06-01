@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "."),
+      "@qingyun/content-safety": path.resolve(__dirname, "packages/content-safety/src/index.ts"),
       "server-only": path.resolve(__dirname, "lib/test-utils/server-only-stub.ts"),
     },
   },

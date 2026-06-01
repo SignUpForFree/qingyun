@@ -8,7 +8,8 @@ import { fetchMonthlyFortune } from "@/lib/fortune/fetch-monthly";
 import { NoDefaultProfileError } from "@/lib/fortune/fetch-today";
 import { buildPeriodReadingPrompt } from "@/lib/ai/prompts/fortune-reading";
 import { chat } from "@/lib/ai/client";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeAiText } from "@/lib/safety/stream-output";
+import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import { buildChartV2 } from "@/lib/bazi/chart";
 import { checkRateLimit } from "@/lib/ai/check-rate-limit";
 
@@ -130,8 +131,20 @@ export async function POST(req: Request): Promise<Response> {
     );
   }
 
-  const sanitized = sanitizeAiOutput(aiText, "core");
-  const cleaned = sanitized.cleaned.trim();
+  const finalized = finalizeAiText(aiText, { scope: "core" });
+  if (finalized.retracted) {
+    return NextResponse.json(
+      {
+        regenerated: false,
+        reason: "content_blocked",
+        error: "这个话题暂时聊不了。如有困扰可以换个角度问问。",
+        code: CONTENT_BLOCKED_CODE,
+        retract: { scope: "assistant_turn" },
+      },
+      { status: 422 },
+    );
+  }
+  const cleaned = (finalized.text ?? "").trim();
 
   const sectionMatches =
     cleaned.match(/【[爱情|财富|事业|学习|健康|人际|心情]+\s+\d+】/g) ?? [];

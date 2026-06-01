@@ -4,18 +4,26 @@
  * 与 Web SSE 规范对齐：每帧 `event: <name>\ndata: <json>\n\n`；
  * heartbeat 用注释帧 `: ping\n\n`，浏览器忽略，但能阻止反向代理 60s 切连。
  *
- * 6 events：
+ * 7 events：
  *  - meta     {conversationId, intent, source}      初始路由信息
  *  - token    "<chunk>"                             chat 流式片段
  *  - card     {id, role, content, metadata}         非 chat 引导/结果卡
  *  - progress {stage, percent?}                     长任务进度（八字/梅花）
+ *  - retract  {code, message, scope}                输出违规撤回
  *  - done     {}                                    流结束
  *  - error    {message, retryable?}                 兜底失败
  */
 
 const ENCODER = new TextEncoder();
 
-export type SseEvent = "meta" | "token" | "card" | "progress" | "done" | "error";
+export type SseEvent =
+  | "meta"
+  | "token"
+  | "card"
+  | "progress"
+  | "retract"
+  | "done"
+  | "error";
 
 export function frame(event: SseEvent, data: unknown): Uint8Array {
   return ENCODER.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);

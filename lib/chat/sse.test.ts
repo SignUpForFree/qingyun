@@ -36,6 +36,16 @@ describe("frame() — SSE 6 事件帧", () => {
     expect(decoder.decode(buf)).toContain("computing");
     expect(decoder.decode(buf)).toContain("42");
   });
+
+  it("retract 帧含 CONTENT_BLOCKED", () => {
+    const buf = frame("retract", {
+      code: "CONTENT_BLOCKED",
+      message: "无法展示",
+      scope: "assistant_turn",
+    });
+    expect(decoder.decode(buf)).toContain("CONTENT_BLOCKED");
+    expect(decoder.decode(buf)).toContain("assistant_turn");
+  });
 });
 
 describe("heartbeat()", () => {

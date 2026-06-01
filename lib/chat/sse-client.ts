@@ -38,12 +38,20 @@ export interface SseProgressData {
   percent?: number;
 }
 
+export interface SseRetractData {
+  code?: string;
+  message?: string;
+  scope?: "assistant_turn" | "user_turn";
+  matched?: string[];
+}
+
 export interface SseCallbacks {
   onMeta?: (data: { conversationId?: string; intent?: string; source?: string }) => void;
   /** chunk 仅是当前帧的增量，调用方自己决定累加和节流 */
   onToken?: (chunk: string) => void;
   onCard?: (card: SseCardData) => void;
   onProgress?: (data: SseProgressData) => void;
+  onRetract?: (data: SseRetractData) => void;
   onDone?: () => void;
   onError?: (msg: string) => void;
 }
@@ -91,6 +99,12 @@ export async function consumeSseStream(
         case "progress": {
           if (typeof parsed.data === "object" && parsed.data !== null) {
             cb.onProgress?.(parsed.data as SseProgressData);
+          }
+          break;
+        }
+        case "retract": {
+          if (typeof parsed.data === "object" && parsed.data !== null) {
+            cb.onRetract?.(parsed.data as SseRetractData);
           }
           break;
         }

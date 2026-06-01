@@ -8,7 +8,9 @@ import {
   progressStageLabel,
   type SseCardData,
   type SseCallbacks,
+  type SseRetractData,
 } from "@/lib/chat/sse-client";
+import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import {
   consumeStreamChunk,
   createStreamThinkState,
@@ -69,6 +71,8 @@ interface UseChatStreamOptions {
 /** 抽签等：API 返回后合并进已有本地卡，而非追加第二条消息 */
 export interface PostSubActionOptions {
   mergeMessageId?: string;
+  /** 输入被 CONTENT_BLOCKED 拒绝时，从 UI 撤回该 user 气泡 */
+  retractUserMessageId?: string;
 }
 
 export interface UseChatStreamReturn {
@@ -200,8 +204,17 @@ export function useChatStream({
           onReadingUpdate: (messageId: string, rawText: string) => void;
         };
       },
-    ): Promise<{ assistantText: string; cards: DisplayMessage[] }> => {
+    ): Promise<{
+      assistantText: string;
+      cards: DisplayMessage[];
+      retracted: boolean;
+      retractMessage?: string;
+      meihuaCardId: string | null;
+      baziCardId: string | null;
+    }> => {
       let assistantText = "";
+      let retracted = false;
+      let retractMessage = "";
       const cards: DisplayMessage[] = [];
       let rafId: number | null = null;
       let meihuaRafId: number | null = null;
@@ -317,6 +330,16 @@ export function useChatStream({
             const pct = typeof data.percent === "number" ? data.percent : 0;
             setProgressHint(stage ? `${progressStageLabel(stage)} ${pct}%` : null);
           },
+          onRetract: (data: SseRetractData) => {
+            retracted = true;
+            retractMessage = data.message ?? "这条回复暂时无法展示";
+            assistantText = "";
+            setStreamingText(null);
+            setStreamingSlipReport(null);
+            setStreamingMeihuaMessageId(null);
+            setStreamingBaziMessageId(null);
+            toast.error(retractMessage);
+          },
           onDone: () => setProgressHint(null),
           onError: (msg) => toast.error(msg || `${label}一时走神，请再试一次`),
         });
@@ -353,7 +376,14 @@ export function useChatStream({
         setProgressHint(null);
       }
 
-      return { assistantText, cards };
+      return {
+        assistantText,
+        cards,
+        retracted,
+        retractMessage: retractMessage || undefined,
+        meihuaCardId,
+        baziCardId,
+      };
     },
     [],
   );
@@ -417,9 +447,11 @@ export function useChatStream({
       }
       if (!res.ok) {
         let friendly = `${label}一时走神，请再试一次`;
+        let contentBlocked = false;
         try {
-          const j = (await res.clone().json()) as { error?: string };
+          const j = (await res.clone().json()) as { error?: string; code?: string };
           if (j.error) friendly = j.error;
+          if (j.code === CONTENT_BLOCKED_CODE) contentBlocked = true;
         } catch {
           /* 静默 */
         }
@@ -428,6 +460,9 @@ export function useChatStream({
         }
         if (mergeMessageId) {
           setMessages((m) => m.filter((x) => x.id !== mergeMessageId));
+        }
+        if (contentBlocked && options?.retractUserMessageId) {
+          setMessages((m) => m.filter((x) => x.id !== options.retractUserMessageId));
         }
         toast.error(friendly);
         setBusy(false);
@@ -446,7 +481,7 @@ export function useChatStream({
         } else if (!isSlipExplain && !isMeihuaStream && !isBaziStream) {
           setStreamingText("");
         }
-        const { assistantText, cards } = await consumeStream(
+        const streamResult = await consumeStream(
           res.body,
           label,
           isSlipExplain
@@ -507,6 +542,27 @@ export function useChatStream({
         setStreamingBaziMessageId(null);
         setStreamingDreamMessageId(null);
 
+        if (streamResult.retracted) {
+          setMessages((m) => {
+            let next = m;
+            if (streamResult.meihuaCardId) {
+              next = next.filter((x) => x.id !== streamResult.meihuaCardId);
+            }
+            if (streamResult.baziCardId) {
+              next = next.filter((x) => x.id !== streamResult.baziCardId);
+            }
+            if (dreamShellId) {
+              next = next.filter((x) => x.id !== dreamShellId);
+            }
+            return next;
+          });
+          setStreamingText(null);
+          setProgressHint(null);
+          setBusy(false);
+          return;
+        }
+
+        const { assistantText, cards } = streamResult;
         const isDreamApi = isDreamStream;
         const dreamCards = isDreamApi
           ? cards.filter((c) => {
@@ -615,7 +671,7 @@ export function useChatStream({
           conversationId: dreamConvId,
           mode: "fast",
           dream: text,
-        });
+        }, { retractUserMessageId: userMsg.id });
         return;
       }
 
@@ -710,6 +766,7 @@ export function useChatStream({
 
       if (!res.ok || !res.body) {
         let friendly = "福小运一时走神，请再说一次";
+        let contentBlocked = false;
         if (res.status === 401) {
           friendly = "请先登录后再继续";
         } else if (res.status === 429) {
@@ -723,6 +780,7 @@ export function useChatStream({
           const j = (await res.clone().json()) as {
             errorCard?: { message?: string };
             error?: string;
+            code?: string;
           };
           if (j.errorCard?.message) friendly = j.errorCard.message;
           else if (j.error) {
@@ -732,8 +790,12 @@ export function useChatStream({
               friendly = j.error;
             }
           }
+          if (j.code === CONTENT_BLOCKED_CODE) contentBlocked = true;
         } catch {
           /* 静默 */
+        }
+        if (contentBlocked) {
+          setMessages((m) => m.filter((x) => x.id !== userMsg.id));
         }
         if (process.env.NODE_ENV !== "production") {
           console.warn(`/api/chat ${res.status}`, friendly);
@@ -744,7 +806,7 @@ export function useChatStream({
         return;
       }
 
-      const { assistantText, cards } = await consumeStream(res.body, "福小运", {
+      const streamResult = await consumeStream(res.body, "福小运", {
         onMeta: (data) => {
           if (data.intent === "dream") {
             markDreamFastWaiting();
@@ -759,7 +821,15 @@ export function useChatStream({
         },
       });
 
-      setMessages((m) => commitTurn(m, assistantText, cards));
+      if (streamResult.retracted) {
+        setStreamingText(null);
+        setBusy(false);
+        return;
+      }
+
+      setMessages((m) =>
+        commitTurn(m, streamResult.assistantText, streamResult.cards),
+      );
       setStreamingText(null);
       setBusy(false);
     },

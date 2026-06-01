@@ -11,7 +11,7 @@ import { baziProvider } from "@/lib/divination-providers";
 import { findCity } from "@/lib/regions/data";
 import { buildBaziPrompt, type V2DivinationDim } from "@/lib/ai/prompts/bazi-interpret";
 import { buildBaziResultCardMeta } from "@/lib/bazi/card-meta";
-import { sanitizeAiOutput } from "@/lib/ai/output-sanitizer";
+import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import { parsePillarsCache, serializePillars } from "@/lib/profile/bazi-pillars";
 import {
   bumpConversationActivity,
@@ -463,15 +463,11 @@ export async function POST(req: Request) {
           /* usage 不致命 */
         }
 
-        // M3.34: 持久化前禁词兜底
-        const sanitized = sanitizeAiOutput(aiText, "divination");
-        const finalText = sanitized.cleaned || aiText || "(AI 解读未生成)";
-        if (sanitized.hitCount > 0 && process.env.NODE_ENV !== "production") {
-          console.warn(
-            `[bazi] sanitizer hit ${sanitized.hitCount} forbidden words:`,
-            sanitized.hitWords,
-          );
-        }
+        const finalized = finalizeStreamedAiText(controller, aiText, {
+          scope: "divination",
+        });
+        if (finalized.retracted) return;
+        const finalText = finalized.text ?? "(AI 解读未生成)";
 
         const cardMeta = buildBaziResultCardMeta({
           profileId,
