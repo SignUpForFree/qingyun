@@ -431,6 +431,7 @@ export async function POST(req: Request) {
           chart: chartV2,
           focus: focus as V2DivinationDim,
           profile: {
+            nickname: profile.nickname ?? undefined,
             gender: (profile.gender ?? "male") as "male" | "female",
             birthDate: profile.birth_date,
             birthTime: profile.birth_time,

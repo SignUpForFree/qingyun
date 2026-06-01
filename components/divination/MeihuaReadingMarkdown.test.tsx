@@ -61,6 +61,29 @@ describe("MeihuaReadingMarkdown", () => {
     expect(screen.getByText("抓鱼", { selector: "strong" })).toBeTruthy();
   });
 
+  it("渲染 --- 为分隔线（不显示裸露 ---）", () => {
+    const { container } = render(
+      <MeihuaReadingMarkdown text={"---\n\n**第二部分：八字排盘**"} />,
+    );
+    expect(container.querySelector("hr")).toBeTruthy();
+    expect(screen.queryByText(/^---$/)).toBeNull();
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("第二部分：八字排盘");
+  });
+
+  it("渲染 **标题**： 行尾冒号在加粗外", () => {
+    render(<MeihuaReadingMarkdown text="**第二部分：八字排盘 & 五行总解析**：" />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "第二部分：八字排盘 & 五行总解析",
+    );
+    expect(screen.queryByText(/\*\*/)).toBeNull();
+  });
+
+  it("渲染 > 引用块", () => {
+    render(<MeihuaReadingMarkdown text="> **忠告** 后天努力大于先天" />);
+    expect(screen.getByText("忠告", { selector: "strong" })).toBeTruthy();
+    expect(screen.queryByText(/^>/)).toBeNull();
+  });
+
   it("渲染体用 Tab 表格", () => {
     render(
       <MeihuaReadingMarkdown

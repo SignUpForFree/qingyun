@@ -115,12 +115,14 @@ describe("buildBaziPrompt (M3.12)", () => {
     const r = buildBaziPrompt({ chart: sampleChart, focus: "综合运势" });
     expect(r.systemPrompt).toContain("第一部分");
     expect(r.systemPrompt).toContain("第十部分");
+    expect(r.systemPrompt).toContain("女性命理大师");
+    expect(r.systemPrompt).toContain("五行能量分");
   });
 
   it("systemPrompt 包含风控硬性规则", () => {
     const r = buildBaziPrompt({ chart: sampleChart, focus: "综合运势" });
     expect(r.systemPrompt).toContain("禁止");
-    expect(r.systemPrompt).toContain("恐吓");
+    expect(r.systemPrompt).toContain("夸张恐吓");
     expect(r.systemPrompt).toContain("正向");
   });
 
@@ -143,6 +145,22 @@ describe("buildBaziPrompt (M3.12)", () => {
     expect(r.userPrompt).toContain("戊");
     expect(r.userPrompt).toContain("金2");
     expect(r.userPrompt).toContain("木3");
+    expect(r.userPrompt).toContain("五行能量分");
+  });
+
+  it("五行个数为0时 userPrompt 标明缺失，不写五行齐全", () => {
+    const chart: BaziChartV2 = {
+      ...sampleChart,
+      wuxingStats: {
+        ...sampleChart.wuxingStats,
+        total_count: { 金: 0, 木: 3, 水: 2, 火: 3, 土: 2 },
+        wuxing_feature: "火旺，金缺，木偏弱",
+      },
+    };
+    const r = buildBaziPrompt({ chart, focus: "综合运势" });
+    expect(r.userPrompt).toContain("金0");
+    expect(r.userPrompt).toContain("五行缺失（个数为0的五行）：金");
+    expect(r.userPrompt).not.toContain("五行齐全");
   });
 
   it("userPrompt 包含格局 + 用神", () => {
@@ -191,12 +209,13 @@ describe("buildBaziPrompt (M3.12)", () => {
     expect(r.userPrompt).toContain("今年能遇到合适的人吗？");
   });
 
-  it("profile.gender + birthPlace 注入 userPrompt", () => {
+  it("profile.nickname + gender + birthPlace 注入 userPrompt", () => {
     const r = buildBaziPrompt({
       chart: sampleChart,
       focus: "综合运势",
-      profile: { gender: "female", birthPlace: "上海" },
+      profile: { nickname: "小雅", gender: "female", birthPlace: "上海" },
     });
+    expect(r.userPrompt).toContain("用户名：小雅");
     expect(r.userPrompt).toContain("女");
     expect(r.userPrompt).toContain("上海");
   });

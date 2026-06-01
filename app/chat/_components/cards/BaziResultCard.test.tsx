@@ -15,19 +15,35 @@ const baseChart = {
   currentLuck: "戊辰",
 };
 
+const part2Report = [
+  "## 第一部分：",
+  "用户名：测试",
+  "## 第二部分：八字排盘 & 五行总解析",
+  "### 四柱八字",
+  "| 柱位 | 天干 |",
+  "|---|---|",
+  "| 年柱 | 甲 |",
+  "五行个数：金1 木3",
+  "## 第三部分：十神",
+  "性格解读。",
+].join("\n");
+
 describe("BaziResultCard (design §8)", () => {
-  it("渲染 命 盘 标题 + 4 柱区块（year/month/day/hour）", () => {
+  it("第二部分嵌入八字命盘 + 4 柱，并去掉 AI 四柱表", () => {
     render(
-      <BaziResultCard chart={baseChart} focus="事业学业" aiText="您日主丙火生于子月..." />,
+      <BaziResultCard chart={baseChart} focus="事业学业" aiText={part2Report} />,
     );
+    expect(screen.getByText("八字命盘")).toBeInTheDocument();
     expect(screen.getByText("命 盘")).toBeInTheDocument();
+    expect(screen.queryByText("四柱八字")).toBeNull();
+    expect(screen.queryByText("| 柱位 |")).toBeNull();
     for (const k of ["year", "month", "day", "hour"]) {
       expect(screen.getByTestId(`bazi-pillar-${k}`)).toBeInTheDocument();
     }
   });
 
   it("4 柱里干支拆开渲染", () => {
-    render(<BaziResultCard chart={baseChart} focus="x" aiText="y" />);
+    render(<BaziResultCard chart={baseChart} focus="x" aiText={part2Report} />);
     const yearCell = screen.getByTestId("bazi-pillar-year");
     expect(yearCell.textContent).toContain("甲");
     expect(yearCell.textContent).toContain("子");
@@ -36,13 +52,13 @@ describe("BaziResultCard (design §8)", () => {
   });
 
   it("日柱标 日 主 而非十神", () => {
-    render(<BaziResultCard chart={baseChart} focus="x" aiText="y" />);
+    render(<BaziResultCard chart={baseChart} focus="x" aiText={part2Report} />);
     const dayCell = screen.getByTestId("bazi-pillar-day");
     expect(dayCell.textContent).toContain("日 主");
   });
 
   it("五行 stack bar + 5 个 label", () => {
-    render(<BaziResultCard chart={baseChart} focus="x" aiText="y" />);
+    render(<BaziResultCard chart={baseChart} focus="x" aiText={part2Report} />);
     const fe = screen.getByTestId("bazi-fiveelements");
     for (const w of ["金", "木", "水", "火", "土"]) {
       expect(fe.textContent).toContain(w);
@@ -52,7 +68,7 @@ describe("BaziResultCard (design §8)", () => {
   });
 
   it("无 favorableGods → 显示当前大运 fallback", () => {
-    render(<BaziResultCard chart={baseChart} focus="x" aiText="y" />);
+    render(<BaziResultCard chart={baseChart} focus="x" aiText={part2Report} />);
     expect(screen.getByText(/当 前 大 运/)).toBeInTheDocument();
     expect(screen.getByText(/戊辰/)).toBeInTheDocument();
   });
@@ -62,7 +78,7 @@ describe("BaziResultCard (design §8)", () => {
       <BaziResultCard
         chart={{ ...baseChart, favorableGods: ["火", "木"] }}
         focus="x"
-        aiText="y"
+        aiText={part2Report}
       />,
     );
     expect(screen.getByText(/喜 用 神/)).toBeInTheDocument();
@@ -70,19 +86,26 @@ describe("BaziResultCard (design §8)", () => {
     expect(screen.queryByText(/当 前 大 运/)).toBeNull();
   });
 
-  it("AI 文本含段首 ✦ + 保留换行", () => {
-    const multiline = "第一段\n\n第二段";
-    render(<BaziResultCard chart={baseChart} focus="x" aiText={multiline} />);
-    const p = screen.getByText(/第一段/);
-    expect(p.textContent).toContain("第二段");
+  it("AI 文本 Markdown 渲染（## 标题不裸露）", () => {
+    render(
+      <BaziResultCard
+        chart={baseChart}
+        focus="x"
+        aiText={"## 第十部分：命局总结\n\n**优点：** 执行力强\n\n> **忠告** 修身养性"}
+      />,
+    );
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("第十部分：命局总结");
+    expect(screen.getByText("优点", { selector: "strong" })).toBeTruthy();
+    expect(screen.queryByText(/^##/)).toBeNull();
+    expect(screen.queryByText(/\*\*/)).toBeNull();
   });
 
-  it("有 ownerLabel + birthSummary → 副标题渲染", () => {
+  it("有 ownerLabel + birthSummary → 命盘副标题渲染", () => {
     render(
       <BaziResultCard
         chart={baseChart}
         focus="综合运势"
-        aiText="x"
+        aiText={part2Report}
         ownerLabel="任亮"
         birthSummary="丁丑年 三月初七 辰时"
       />,

@@ -110,6 +110,24 @@ function Line({ line }: { line: string }) {
   const trimmed = line.trim();
   if (!trimmed) return null;
 
+  if (/^-{3,}$/.test(trimmed) || /^_{3,}$/.test(trimmed)) {
+    return (
+      <hr
+        aria-hidden
+        className="border-0 border-t border-[var(--color-accent-lavender)]/35"
+      />
+    );
+  }
+
+  const quote = trimmed.match(/^>\s+(.+)$/);
+  if (quote) {
+    return (
+      <blockquote className="border-l-2 border-[var(--color-accent-lavender)]/50 pl-3 text-[var(--color-ink-mist)] italic">
+        <Inline text={quote[1]!} />
+      </blockquote>
+    );
+  }
+
   const heading = parseHeadingLine(trimmed);
   if (heading) {
     return <Heading level={heading.level} title={heading.title} />;
@@ -167,10 +185,16 @@ function parseHeadingLine(trimmed: string): { level: 1 | 2 | 3; title: string } 
     return { level, title };
   }
 
-  /** 解梦等：整行 **章节标题**（无 #，且整行仅此加粗段） */
-  const boldSection = trimmed.match(/^\*\*([^*]+)\*\*$/);
+  /** 八字 / 解梦：整行 **章节标题**（允许行尾冒号在 ** 外） */
+  const boldSection = trimmed.match(/^\*\*(.+?)\*\*(?:\s*[:：])?\s*$/);
   if (boldSection && !boldSection[1]!.includes("#")) {
     return { level: 2, title: boldSection[1]!.trim() };
+  }
+
+  /** 八字：第二部分：xxx（无 markdown 包裹） */
+  const cnPart = trimmed.match(/^第[一二三四五六七八九十百]+部分[：:]\s*(.+)$/);
+  if (cnPart) {
+    return { level: 2, title: trimmed.replace(/：\s*$/, "").trim() };
   }
 
   return null;
