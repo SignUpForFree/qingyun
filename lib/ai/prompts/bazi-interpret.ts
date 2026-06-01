@@ -43,7 +43,8 @@ const SYSTEM_BASE = [
   "1、写明当下大运起止年龄、各个大运的情况解读。",
   "2、本十年人生趋势、机遇、风险、需要守住的底线。",
   "## 第七部分：近两年流年运势",
-  "直白写出本十年运势起伏、机遇、风险、需要守住的底线，利好月份、破月、注意事项。",
+  "「近两年」= 今年 + 今年之后的年份，只写今年及未来流年，禁止写已过去的年份（如去年、前年）。",
+  "按引擎给出的「近两年流年」数据逐年解读：运势等级、机遇风险、利好月份、破月/注意月份、核心提醒；今年须标注「本年」。",
   "",
   "## 第八部分：玄学开运干货（全部落地、可执行）",
   "1、最适配行业（喜用神行业）、忌讳行业。",
@@ -115,8 +116,9 @@ export function buildBaziPrompt(args: BuildBaziPromptArgs): BuildBaziPromptResul
     .map((s) => `${s.name}（${s.interpretation}）`)
     .join("；");
 
-  // ── 流年 ──
-  const liunianText = chart.liunian
+  // ── 流年（第七部分仅用今年及往后，勿把引擎里的往年喂给模型）──
+  const liunianForward = chart.liunian.filter((l) => l.offset >= 0);
+  const liunianForwardText = liunianForward
     .map((l) => `${l.year}=${l.pillar}${l.offset === 0 ? "(本年)" : ""} 运势${l.fortune}`)
     .join("、");
 
@@ -278,8 +280,8 @@ export function buildBaziPrompt(args: BuildBaziPromptArgs): BuildBaziPromptResul
     `大运 8 步：${dayunText}`,
     `当前大运：${currentDayunText}`,
     "",
-    "===== 流年 =====",
-    liunianText,
+    "===== 近两年流年（仅今年及往后，第七部分禁止写往年）=====",
+    liunianForwardText || "（无数据）",
     "",
     "===== 六维标签（AI辅助参考）=====",
     labelsText,

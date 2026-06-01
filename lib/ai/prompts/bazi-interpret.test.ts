@@ -190,10 +190,14 @@ describe("buildBaziPrompt (M3.12)", () => {
     expect(r.userPrompt).toContain("(75-84岁)");
   });
 
-  it("userPrompt 包含流年 5 年", () => {
+  it("userPrompt 近两年流年仅今年及往后", () => {
     const r = buildBaziPrompt({ chart: sampleChart, focus: "综合运势" });
-    expect(r.userPrompt).toContain("2024=甲辰");
+    expect(r.systemPrompt).toContain("禁止写已过去的年份");
+    expect(r.userPrompt).toContain("近两年流年");
+    expect(r.userPrompt).not.toContain("2024=甲辰");
+    expect(r.userPrompt).not.toContain("2025=乙巳");
     expect(r.userPrompt).toContain("2026=丙午(本年)");
+    expect(r.userPrompt).toContain("2027=丁未");
     expect(r.userPrompt).toContain("2028=戊申");
   });
 
