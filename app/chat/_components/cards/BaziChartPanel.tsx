@@ -1,7 +1,13 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import {
+  BAZI_PILLAR_DISPLAY_ORDER,
+  BAZI_PILLAR_LABELS,
+  pillarTenGodLabel,
+  WUXING_DISPLAY_ORDER,
+} from "@/lib/bazi/pillar-display";
 import { wuxingOf } from "@/lib/bazi/stems-branches";
+import { cn } from "@/lib/utils";
 import type { BaziPillars, BaziTenGods } from "@/types/domain";
 import type { Wuxing, Stem, Branch } from "@/lib/bazi/stems-branches";
 
@@ -36,7 +42,7 @@ export function BaziChartPanel({
   birthSummary,
   className,
 }: BaziChartPanelProps) {
-  const order: Wuxing[] = ["金", "木", "水", "火", "土"];
+  const order: Wuxing[] = [...WUXING_DISPLAY_ORDER];
   const totalElements = order.reduce((s, w) => s + (chart.fiveElements[w] ?? 0), 0) || 1;
   const dayMasterWx = wuxingOf(chart.dayMaster as Stem);
 
@@ -61,20 +67,13 @@ export function BaziChartPanel({
       </header>
 
       <div className="grid grid-cols-4 gap-2" data-testid="bazi-pillars">
-        {(["year", "month", "day", "hour"] as const).map((k) => {
+        {BAZI_PILLAR_DISPLAY_ORDER.map((k) => {
           const p = chart.pillars[k];
           if (!p) return null;
           const stemWx = wuxingOf(p.gan as Stem);
           const branchWx = wuxingOf(p.zhi as Branch);
           const isDay = k === "day";
-          const tenGodLabel = isDay
-            ? "日 主"
-            : k === "year"
-              ? chart.tenGods?.year ?? ""
-              : k === "month"
-                ? chart.tenGods?.month ?? ""
-                : chart.tenGods?.hour ?? "";
-          const labelMap = { year: "年 柱", month: "月 柱", day: "日 柱", hour: "时 柱" };
+          const tenGodLabel = pillarTenGodLabel(k, chart.tenGods);
           return (
             <div
               key={k}
@@ -96,7 +95,7 @@ export function BaziChartPanel({
                 }}
               />
               <p className="relative text-[10px] tracking-ritual2 text-[var(--color-accent-lavender)]">
-                {labelMap[k]}
+                {BAZI_PILLAR_LABELS[k]}
               </p>
               <p
                 className="relative font-[family-name:var(--font-serif)] text-[24px] leading-tight"

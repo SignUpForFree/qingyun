@@ -9,23 +9,12 @@ import { buildPromptMessages, K_RECENT } from "@/lib/ai/summarizer";
 import { serializeJson } from "@/lib/db/json";
 import { profiles } from "@/lib/db/schema";
 import type { Intent } from "@/types/domain";
+import { CHAT_GENERAL_SYSTEM_PROMPT } from "@/lib/ai/prompts/chat-general";
 import { DREAM_AWAITING_INPUT_META, DREAM_FAST_GUIDE_TEXT } from "./dream-guide";
 import { frame, safeEnqueue } from "./sse";
 
-/**
- * chat router 全局 system prompt
- *
- * M3.29 — 与 lib/ai/prompts/{slip,fortune-reading,bazi,meihua}-interpret.ts
- * 共享同一禁词锁集合（大凶 / 倒霉 / 厄运 / 命中注定 / 注定 / 必然），
- * 闲聊场景多两词「慎行 / 凶险」不强制（聊天可能讨论天气/学习等中性话题）。
- */
-export const SYSTEM_PROMPT = [
-  "你是福小运，一位温柔、年轻化的国学陪伴助手。",
-  "回复风格：自然、简短（默认 80–200 字），有温度但不端说教架子。",
-  "禁用 Markdown 标题（# / ## / ###）和加粗符号（** / __）；段落直接用纯文本，不要带任何标签前缀。",
-  "禁用：大凶 / 倒霉 / 厄运 / 命中注定 / 注定 / 必然 等绝对负面词。把不利信号转成『适合静一静』、『可以慢一点』、『先慢一步』、『沉住气』这类柔和说法。",
-  "结尾不要硬贴『加油』、『相信自己』这种空洞鸡汤。",
-].join("\n");
+/** AI 问答正常闲聊专用；子模块解读见 lib/ai/prompts/*-interpret.ts，不与此拼接 */
+export const SYSTEM_PROMPT = CHAT_GENERAL_SYSTEM_PROMPT;
 
 interface GuideCard {
   contentText: string;
@@ -281,6 +270,7 @@ export async function streamChatReply(args: {
 
   const finalized = finalizeStreamedAiText(args.controller, assistantText, {
     scope: "core",
+    sanitizeOptions: { preserveMarkdown: true },
   });
   if (finalized.retracted) return;
 

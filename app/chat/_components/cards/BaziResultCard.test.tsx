@@ -18,27 +18,44 @@ const baseChart = {
 const part2Report = [
   "## 第一部分：",
   "用户名：测试",
-  "## 第二部分：八字排盘 & 五行总解析",
-  "### 四柱八字",
-  "| 柱位 | 天干 |",
-  "|---|---|",
-  "| 年柱 | 甲 |",
+  "## 八字排盘 & 五行总解析",
+  "### 五行完整统计",
   "五行个数：金1 木3",
   "## 第三部分：十神",
   "性格解读。",
 ].join("\n");
 
 describe("BaziResultCard (design §8)", () => {
-  it("第二部分嵌入八字命盘 + 4 柱，并去掉 AI 四柱表", () => {
+  it("八字排盘标题下嵌入命盘，五行解读在其后", () => {
     render(
       <BaziResultCard chart={baseChart} focus="事业学业" aiText={part2Report} />,
     );
-    expect(screen.getByText("八字命盘")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /八字排盘/ })).toBeInTheDocument();
     expect(screen.getByText("命 盘")).toBeInTheDocument();
-    expect(screen.queryByText("四柱八字")).toBeNull();
-    expect(screen.queryByText("| 柱位 |")).toBeNull();
+    expect(screen.getByText(/五行完整统计/)).toBeInTheDocument();
+    const chart = screen.getByTestId("bazi-chart-panel");
+    const wuxing = screen.getByText(/五行完整统计/);
+    expect(
+      chart.compareDocumentPosition(wuxing) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0);
     for (const k of ["year", "month", "day", "hour"]) {
       expect(screen.getByTestId(`bazi-pillar-${k}`)).toBeInTheDocument();
+    }
+  });
+
+  it("四柱横排顺序为时→日→月→年（左→右）", () => {
+    render(<BaziResultCard chart={baseChart} focus="x" aiText={part2Report} />);
+    const row = screen.getByTestId("bazi-pillars");
+    const cells = ["hour", "day", "month", "year"].map((k) =>
+      screen.getByTestId(`bazi-pillar-${k}`),
+    );
+    for (let i = 0; i < cells.length - 1; i++) {
+      expect(
+        (row.compareDocumentPosition(cells[i + 1]!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      ).toBe(true);
+      expect(
+        (cells[i]!.compareDocumentPosition(cells[i + 1]!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      ).toBe(true);
     }
   });
 
@@ -49,6 +66,9 @@ describe("BaziResultCard (design §8)", () => {
     expect(yearCell.textContent).toContain("子");
     expect(yearCell.textContent).toContain("年 柱");
     expect(yearCell.textContent).toContain("正官");
+    const hourCell = screen.getByTestId("bazi-pillar-hour");
+    expect(hourCell.textContent).toContain("丁");
+    expect(hourCell.textContent).toContain("卯");
   });
 
   it("日柱标 日 主 而非十神", () => {

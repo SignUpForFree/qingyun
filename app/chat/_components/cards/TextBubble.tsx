@@ -1,3 +1,5 @@
+import { CopyTextButton } from "@/components/chat/CopyTextButton";
+import { MeihuaReadingMarkdown } from "@/components/divination/MeihuaReadingMarkdown";
 import { cn } from "@/lib/utils";
 import { Sparkle } from "@/components/su";
 import type { DisplayMessage } from "../MessageBubble";
@@ -36,27 +38,37 @@ export function TextBubble({
         ) : (
           <AssistantAvatar />
         )}
-        <div
-          className={cn(
-            "relative whitespace-pre-wrap break-words px-4 py-2.5 text-sm leading-relaxed",
-            "font-[family-name:var(--font-serif)] text-[var(--color-ink-plum)]",
-            isUser
-              ? "rounded-[18px] rounded-br-[4px] bg-gradient-to-br from-[#F0B8C8]/40 to-[#C9A1D9]/40 shadow-pill"
-              : "glass hairline rounded-[18px] rounded-bl-[4px]",
-          )}
-        >
-          {message.content}
-          {streaming && (
-            <span
-              aria-hidden
-              className={cn(
-                "ml-1 inline-flex h-3.5 w-3.5 translate-y-[1px] items-center justify-center align-middle",
-                "animate-pulse text-[13px] leading-none text-[var(--color-accent-lavender)]",
-              )}
-            >
-              ✦
-            </span>
-          )}
+        <div className={cn("flex min-w-0 flex-col gap-1", isUser ? "items-end" : "items-start")}>
+          <div
+            className={cn(
+              "relative whitespace-pre-wrap break-words px-4 py-2.5 text-sm leading-relaxed",
+              "font-[family-name:var(--font-serif)] text-[var(--color-ink-plum)]",
+              isUser
+                ? "rounded-[18px] rounded-br-[4px] bg-gradient-to-br from-[#F0B8C8]/40 to-[#C9A1D9]/40 shadow-pill"
+                : "glass hairline rounded-[18px] rounded-bl-[4px]",
+            )}
+          >
+            {isUser ? (
+              message.content
+            ) : (
+              <MeihuaReadingMarkdown text={message.content} className="text-sm" />
+            )}
+            {streaming && (
+              <span
+                aria-hidden
+                className={cn(
+                  "ml-1 inline-flex h-3.5 w-3.5 translate-y-[1px] items-center justify-center align-middle",
+                  "animate-pulse text-[13px] leading-none text-[var(--color-accent-lavender)]",
+                )}
+              >
+                ✦
+              </span>
+            )}
+          </div>
+          <CopyTextButton
+            text={message.content}
+            align={isUser ? "end" : "start"}
+          />
         </div>
       </div>
     </div>

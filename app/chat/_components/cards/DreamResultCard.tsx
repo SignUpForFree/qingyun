@@ -1,4 +1,5 @@
 "use client";
+import { CopyTextButton } from "@/components/chat/CopyTextButton";
 import { DivinationReadingSection } from "@/components/divination/DivinationReadingSection";
 import { MeihuaReadingMarkdown } from "@/components/divination/MeihuaReadingMarkdown";
 import { GlassCard, Sparkle } from "@/components/su";
@@ -159,8 +160,29 @@ export function DreamResultCard({
           <MeihuaReadingMarkdown text={sections.conclusion} className="text-sm" />
         </Section>
       )}
+
+      <CopyTextButton
+        text={aiText.trim() || formatDreamSectionsForCopy(sections)}
+        align="start"
+      />
     </GlassCard>
   );
+}
+
+function formatDreamSectionsForCopy(sections: DreamSections): string {
+  const blocks: string[] = [];
+  if (sections.empathy.trim()) blocks.push(sections.empathy.trim());
+  for (const { key, label } of DIM_LABELS) {
+    const t = sections.threeViews[key]?.trim();
+    if (t) blocks.push(`${label}\n${t}`);
+  }
+  if (sections.coreMeaning.trim()) blocks.push(sections.coreMeaning.trim());
+  if (sections.suggestions.length > 0) {
+    blocks.push(sections.suggestions.map((s) => `• ${s}`).join("\n"));
+  }
+  if (sections.subconsciousMsg.trim()) blocks.push(sections.subconsciousMsg.trim());
+  if (sections.conclusion.trim()) blocks.push(sections.conclusion.trim());
+  return blocks.join("\n\n");
 }
 
 /** 分段标题行 */

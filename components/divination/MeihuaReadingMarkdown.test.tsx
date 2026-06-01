@@ -94,4 +94,20 @@ describe("MeihuaReadingMarkdown", () => {
     );
     expect(screen.getByRole("table")).toBeTruthy();
   });
+
+  it("渲染 Markdown 管道表格（八字大运）", () => {
+    const table = [
+      "**大运总览**",
+      "| 大运 | 年龄 | 运势等级 |",
+      "|------|------|----------|",
+      "| 乙未 | 22-31岁 | 运势大吉 ✅ 当前大运 |",
+      "| 丙申 | 32-41岁 | 运势平 |",
+    ].join("\n");
+    render(<MeihuaReadingMarkdown text={table} />);
+    expect(screen.getByTestId("markdown-table")).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "大运" })).toBeInTheDocument();
+    expect(screen.getByText(/乙未/)).toBeInTheDocument();
+    expect(screen.getByText(/当前大运/)).toBeInTheDocument();
+    expect(screen.queryByText(/^\| 大运 \|/)).toBeNull();
+  });
 });

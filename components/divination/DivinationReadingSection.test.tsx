@@ -1,6 +1,16 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { DivinationReadingSection } from "./DivinationReadingSection";
+
+beforeEach(() => {
+  vi.stubGlobal("navigator", {
+    clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("DivinationReadingSection", () => {
   it("流式且无正文时显示思考中...", () => {
@@ -23,5 +33,15 @@ describe("DivinationReadingSection", () => {
     expect(screen.getByTestId("divination-reading-body")).toBeInTheDocument();
     expect(screen.getByText("正文区")).toBeInTheDocument();
     expect(screen.queryByText("思考中...")).not.toBeInTheDocument();
+    expect(screen.getByTestId("copy-text-button")).toBeInTheDocument();
+  });
+
+  it("思考中不显示复制按钮", () => {
+    render(
+      <DivinationReadingSection aiText="" readingStreaming>
+        <p>占位</p>
+      </DivinationReadingSection>,
+    );
+    expect(screen.queryByTestId("copy-text-button")).not.toBeInTheDocument();
   });
 });

@@ -32,16 +32,22 @@ export function MeihuaReadingMarkdown({
   );
 }
 
+type BlockSegment =
+  | { kind: "line"; line: string }
+  | { kind: "table"; lines: string[] };
+
 function Block({ block }: { block: string }) {
   const lines = block.split("\n").filter((l) => l.trim().length > 0);
   if (lines.length === 0) return null;
 
-  if (isTableBlock(lines)) {
-    return <TableBlock lines={lines} />;
-  }
-
   if (lines.length === 1) {
     return <Line line={lines[0]!} />;
+  }
+
+  const segments = partitionBlockLines(lines);
+
+  if (segments.length === 1 && segments[0]!.kind === "table") {
+    return <TableBlock lines={segments[0]!.lines} />;
   }
 
   const allList = lines.every((l) => /^\s*[-*]\s+/.test(l));
@@ -59,31 +65,103 @@ function Block({ block }: { block: string }) {
 
   return (
     <div className="space-y-2">
-      {lines.map((l, i) => (
-        <Line key={i} line={l} />
-      ))}
+      {segments.map((seg, i) =>
+        seg.kind === "table" ? (
+          <TableBlock key={i} lines={seg.lines} />
+        ) : (
+          <Line key={i} line={seg.line} />
+        ),
+      )}
     </div>
   );
 }
 
-function isTableBlock(lines: string[]): boolean {
-  const tabRows = lines.filter((l) => l.includes("\t")).length;
-  if (tabRows >= 2) return true;
-  return lines.some((l) => /^体卦（问卦者自身）/.test(l.trim()));
+/** 将段落拆成普通行与连续的 Markdown / Tab 表格行 */
+function partitionBlockLines(lines: string[]): BlockSegment[] {
+  const segments: BlockSegment[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i]!;
+    if (isPipeTableLine(line) || isPipeSeparatorLine(line)) {
+      const tableLines: string[] = [];
+      while (i < lines.length) {
+        const cur = lines[i]!;
+        if (isPipeTableLine(cur) || isPipeSeparatorLine(cur)) {
+          tableLines.push(cur);
+          i += 1;
+          continue;
+        }
+        break;
+      }
+      segments.push({ kind: "table", lines: tableLines });
+      continue;
+    }
+    if (line.includes("\t") || /^体卦（问卦者自身）/.test(line.trim())) {
+      const tableLines: string[] = [];
+      while (i < lines.length && (lines[i]!.includes("\t") || /^体卦（问卦者自身）/.test(lines[i]!.trim()))) {
+        tableLines.push(lines[i]!);
+        i += 1;
+      }
+      segments.push({ kind: "table", lines: tableLines });
+      continue;
+    }
+    segments.push({ kind: "line", line });
+    i += 1;
+  }
+  return segments;
+}
+
+function isPipeTableLine(line: string): boolean {
+  const t = line.trim();
+  if (!t.includes("|")) return false;
+  if (isPipeSeparatorLine(t)) return false;
+  const cells = splitPipeTableRow(t);
+  return cells.length >= 2;
+}
+
+function isPipeSeparatorLine(line: string): boolean {
+  const t = line.trim();
+  if (!/^\|/.test(t)) return false;
+  return /^\|[\s\-:|]+\|$/.test(t) && !/[一-龥A-Za-z0-9]{2,}/.test(t);
 }
 
 function TableBlock({ lines }: { lines: string[] }) {
-  const rows = lines.map((l) => splitTableRow(l));
+  const dataLines = lines.filter((l) => !isPipeSeparatorLine(l));
+  const rows = dataLines.map((l) => splitTableRow(l)).filter((r) => r.length > 0);
+  if (rows.length === 0) return null;
+
+  const hasPipeHeader =
+    lines.some(isPipeSeparatorLine) && rows.length >= 2;
+  const headerRow = hasPipeHeader ? rows[0] : null;
+  const bodyRows = hasPipeHeader ? rows.slice(1) : rows;
+
   return (
-    <div className="overflow-x-auto rounded-lg border border-[var(--color-accent-lavender)]/25 bg-white/20">
+    <div
+      className="overflow-x-auto rounded-lg border border-[var(--color-accent-lavender)]/25 bg-white/20"
+      data-testid="markdown-table"
+    >
       <table className="w-full min-w-[280px] border-collapse text-left text-[12px]">
+        {headerRow ? (
+          <thead>
+            <tr className="border-b border-[var(--color-accent-lavender)]/25 bg-white/30">
+              {headerRow.map((cell, j) => (
+                <th
+                  key={j}
+                  className="px-2.5 py-2 font-semibold text-[var(--color-ink-plum)]"
+                >
+                  <Inline text={cell} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+        ) : null}
         <tbody>
-          {rows.map((cells, i) => (
+          {bodyRows.map((cells, i) => (
             <tr
               key={i}
               className={cn(
-                i === 0 && "font-semibold text-[var(--color-ink-plum)]",
-                i > 0 && "border-t border-[var(--color-accent-lavender)]/15",
+                !headerRow && i === 0 && "font-semibold text-[var(--color-ink-plum)]",
+                (headerRow || i > 0) && "border-t border-[var(--color-accent-lavender)]/15",
               )}
             >
               {cells.map((cell, j) => (
@@ -100,10 +178,19 @@ function TableBlock({ lines }: { lines: string[] }) {
 }
 
 function splitTableRow(line: string): string[] {
+  const t = line.trim();
+  if (t.includes("|")) return splitPipeTableRow(t);
   if (line.includes("\t")) {
     return line.split("\t").map((c) => c.trim());
   }
   return line.split(/\s{2,}/).map((c) => c.trim()).filter(Boolean);
+}
+
+function splitPipeTableRow(line: string): string[] {
+  let t = line.trim();
+  if (t.startsWith("|")) t = t.slice(1);
+  if (t.endsWith("|")) t = t.slice(0, -1);
+  return t.split("|").map((c) => c.trim());
 }
 
 function Line({ line }: { line: string }) {

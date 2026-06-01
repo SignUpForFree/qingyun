@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { splitBaziReportAtPart2, stripFourPillarsTableSection } from "./bazi-report-text";
+import {
+  splitBaziReportAtPart2,
+  splitBaziReportForChartInsert,
+  stripFourPillarsTableSection,
+} from "./bazi-report-text";
 
 describe("bazi-report-text", () => {
   it("去掉四柱八字标题与管道表", () => {
@@ -30,5 +34,40 @@ describe("bazi-report-text", () => {
     expect(beforePart2).not.toContain("第二部分");
     expect(part2AndAfter).toContain("第二部分");
     expect(part2AndAfter).toContain("第三部分");
+  });
+
+  it("识别「## 八字排盘 & 五行总解析」并在标题下插入命盘", () => {
+    const raw = [
+      "## 用户专属八字详解报告",
+      "## 用户基本信息",
+      "用户名：11",
+      "## 八字排盘 & 五行总解析",
+      "### 五行完整统计",
+      "金：1",
+      "## 第三部分：十神",
+      "性格。",
+    ].join("\n");
+    const { beforeInsert, anchorLine, afterInsert } = splitBaziReportForChartInsert(raw);
+    expect(beforeInsert).toContain("用户基本信息");
+    expect(beforeInsert).not.toContain("五行完整统计");
+    expect(anchorLine).toContain("八字排盘");
+    expect(afterInsert).toContain("五行完整统计");
+    expect(afterInsert).toContain("第三部分");
+    expect(afterInsert.indexOf("五行完整统计")).toBeLessThan(
+      afterInsert.indexOf("第三部分"),
+    );
+  });
+
+  it("无八字排盘标题时插在五行完整统计前", () => {
+    const raw = [
+      "## 用户基本信息",
+      "用户名：测试",
+      "### 五行完整统计",
+      "木 3",
+      "## 第三部分",
+    ].join("\n");
+    const { anchorLine, afterInsert } = splitBaziReportForChartInsert(raw);
+    expect(anchorLine).toContain("八字排盘");
+    expect(afterInsert).toMatch(/^### 五行完整统计/);
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { CopyTextButton } from "@/components/chat/CopyTextButton";
 import { Sparkle } from "@/components/su";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,10 @@ export interface DivinationReadingSectionProps {
   withDivider?: boolean;
   /** 无正文且流式中的占位文案 */
   thinkingLabel?: string;
+  /** 复制按钮使用的文本，默认与 aiText 相同 */
+  copyText?: string;
+  /** 是否显示复制按钮 */
+  showCopy?: boolean;
   className?: string;
   children?: ReactNode;
 }
@@ -24,12 +29,15 @@ export function DivinationReadingSection({
   readingStreaming = false,
   withDivider = true,
   thinkingLabel = "思考中...",
+  copyText,
+  showCopy = true,
   className,
   children,
 }: DivinationReadingSectionProps) {
   const text = aiText ?? "";
   const hasText = text.trim().length > 0;
   const thinking = readingStreaming && !hasText;
+  const copyPayload = (copyText ?? text).trim();
 
   if (!hasText && !readingStreaming) return null;
 
@@ -58,6 +66,9 @@ export function DivinationReadingSection({
             >
               ✦
             </span>
+          ) : null}
+          {showCopy && copyPayload ? (
+            <CopyTextButton text={copyPayload} align="start" className="mt-1" />
           ) : null}
         </>
       )}
