@@ -58,6 +58,8 @@ export const viewport: Viewport = {
   // iPhone safe-area：让 env(safe-area-inset-*) 实际生效（cover 让 viewport
   // 延伸到刘海/Home Bar 边缘，再用 padding 让内容退避）
   viewportFit: "cover",
+  // 软键盘弹起时缩小布局视口，减少 iOS 整页滚动 + JS 抬升叠加错位
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({

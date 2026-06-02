@@ -1,11 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { isEditableElement, isMobileKeyboardOpen } from "./mobile-keyboard";
-import { useVisualViewportInset } from "./use-visual-viewport-inset";
+import { isEditableElement } from "./mobile-keyboard";
+import {
+  isMobileKeyboardActive,
+  useLayoutShrinkKeyboardOpen,
+  useVisualViewportInset,
+} from "./use-visual-viewport-inset";
 
-interface MobileKeyboardContextValue {
+export interface MobileKeyboardContextValue {
   inset: number;
+  layoutShrinkKeyboard: boolean;
   keyboardOpen: boolean;
   /** document 级 focusin 追踪到的可编辑控件（Android 键盘检测失败时的兜底） */
   focusedEditable: HTMLElement | null;
@@ -13,13 +18,16 @@ interface MobileKeyboardContextValue {
 
 const MobileKeyboardContext = React.createContext<MobileKeyboardContextValue>({
   inset: 0,
+  layoutShrinkKeyboard: false,
   keyboardOpen: false,
   focusedEditable: null,
 });
 
-/** AppShell 层单例：visualViewport + innerHeight + 全局 focus 追踪 */
+/** AppShell 层单例：visualViewport + innerHeight + layout shrink + 全局 focus 追踪 */
 export function KeyboardInsetProvider({ children }: { children: React.ReactNode }) {
   const inset = useVisualViewportInset();
+  const layoutShrinkKeyboard = useLayoutShrinkKeyboardOpen();
+  const keyboardOpen = isMobileKeyboardActive(inset, layoutShrinkKeyboard);
   const [focusedEditable, setFocusedEditable] = React.useState<HTMLElement | null>(null);
 
   React.useEffect(() => {
@@ -37,7 +45,6 @@ export function KeyboardInsetProvider({ children }: { children: React.ReactNode 
     };
 
     const onFocusOut = () => {
-      // 等 activeElement 更新后再读（避免 focus 转移中间态误判）
       requestAnimationFrame(syncFocusedEditable);
     };
 
@@ -52,10 +59,11 @@ export function KeyboardInsetProvider({ children }: { children: React.ReactNode 
   const value = React.useMemo<MobileKeyboardContextValue>(
     () => ({
       inset,
-      keyboardOpen: isMobileKeyboardOpen(inset),
+      layoutShrinkKeyboard,
+      keyboardOpen,
       focusedEditable,
     }),
-    [focusedEditable, inset],
+    [focusedEditable, inset, keyboardOpen, layoutShrinkKeyboard],
   );
 
   return (
@@ -70,4 +78,9 @@ export function useMobileKeyboard(): MobileKeyboardContextValue {
 /** @deprecated 使用 useMobileKeyboard().inset */
 export function useKeyboardInset(): number {
   return React.useContext(MobileKeyboardContext).inset;
+}
+
+/** @deprecated 使用 useMobileKeyboard */
+export function useKeyboardUi(): MobileKeyboardContextValue {
+  return React.useContext(MobileKeyboardContext);
 }
