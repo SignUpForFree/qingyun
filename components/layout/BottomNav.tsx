@@ -24,10 +24,11 @@ function isActive(pathname: string, href: string) {
 }
 
 // 这些路径下隐藏底栏：
-//   - /chat /chat/*：底部 sticky 输入栏与底栏重叠，且需要更大对话区
 //   - /onboarding：多步建档专心填表
 //   - /fortune/*：单页详情滑屏
 //   - /feedback：表单页
+//   - /profile/*：档案编辑
+// /chat 底栏由 AppShell 在软键盘弹起时动态隐藏
 const HIDE_NAV_PREFIXES = ["/onboarding", "/fortune", "/feedback", "/profile"];
 
 function shouldHideNav(pathname: string) {

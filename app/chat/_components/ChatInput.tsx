@@ -5,7 +5,8 @@ import { Send, Mic, MicOff, Square } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
-import { useVisualViewportInset } from "@/lib/util/use-visual-viewport-inset";
+import { useKeyboardInset } from "@/lib/util/keyboard-inset-context";
+import { isMobileKeyboardOpen } from "@/lib/util/use-visual-viewport-inset";
 import { IntentChips } from "./IntentChips";
 import { isSpeechRecognitionSupported, startRecording } from "@/lib/speech/asr";
 import { CHAT_SEND_BLOCKED_WHILE_GENERATING } from "./chat-input-messages";
@@ -48,7 +49,10 @@ export function ChatInput({
 }: ChatInputProps) {
   const [text, setText] = React.useState(initialText ?? "");
   const taRef = React.useRef<HTMLTextAreaElement | null>(null);
-  const keyboardInset = useVisualViewportInset();
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const [barFocused, setBarFocused] = React.useState(false);
+  const keyboardInset = useKeyboardInset();
+  const keyboardOpen = isMobileKeyboardOpen(keyboardInset);
 
   const [isRecording, setIsRecording] = React.useState(false);
   const [interimText, setInterimText] = React.useState("");
@@ -131,15 +135,28 @@ export function ChatInput({
 
   const sendDisabled = disabled || !text.trim();
 
+  // 键盘由消息流内 FormCard / Sheet 等触发时，让出底部空间
+  if (keyboardOpen && !barFocused) return null;
+
+  const handleBarFocusIn = () => setBarFocused(true);
+  const handleBarFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
+    const next = e.relatedTarget;
+    if (next instanceof Node && rootRef.current?.contains(next)) return;
+    setBarFocused(false);
+  };
+
   return (
     <div
+      ref={rootRef}
+      onFocusCapture={handleBarFocusIn}
+      onBlurCapture={handleBarFocusOut}
       className={cn(
         "shrink-0 flex flex-col gap-0 px-0 py-0",
         "border-t border-[var(--color-accent-lavender)]/30",
         "pb-[env(safe-area-inset-bottom,0px)]",
         solid ? "bg-[var(--color-bg-paper)]" : "glass hairline",
       )}
-      style={keyboardInset > 0 ? { transform: `translateY(-${keyboardInset}px)` } : undefined}
+      style={keyboardOpen ? { transform: `translateY(-${keyboardInset}px)` } : undefined}
     >
       {progressHint && (
         <p

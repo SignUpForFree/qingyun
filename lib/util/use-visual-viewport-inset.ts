@@ -2,6 +2,13 @@
 
 import * as React from "react";
 
+/** 小于此值视为 iOS 地址栏/toolbar 变化，不算软键盘 */
+export const MOBILE_KEYBOARD_INSET_THRESHOLD = 60;
+
+export function isMobileKeyboardOpen(inset: number): boolean {
+  return inset > MOBILE_KEYBOARD_INSET_THRESHOLD;
+}
+
 /**
  * iOS Safari 键盘弹起时 visualViewport.height < layoutViewport.height，
  * 但 sticky bottom-0 仍贴 layout 视口底部 → 输入框被键盘半盖。
@@ -22,8 +29,7 @@ export function useVisualViewportInset(): number {
     const update = () => {
       // 键盘高度 ≈ window.innerHeight - vv.height - vv.offsetTop
       const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      // 小于 60px 通常是 iOS toolbar 收起，不算键盘
-      setInset(offset > 60 ? offset : 0);
+      setInset(isMobileKeyboardOpen(offset) ? offset : 0);
     };
 
     update();
