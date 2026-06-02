@@ -3,6 +3,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import QRCode from "qrcode";
+import { getEnv } from "@/lib/env";
 
 export type SlipCategory =
   | "综合运势"
@@ -165,7 +166,8 @@ export async function renderSlipToBuffer(input: SlipRenderInput): Promise<Buffer
 }
 
 function resolveShareUrl(): string {
-  return "http://192.144.226.27:3000/";
+  const base = getEnv().PUBLIC_BASE_URL.replace(/\/$/, "");
+  return `${base}/`;
 }
 
 function parseFontSize(font: string): number {

@@ -2,8 +2,8 @@ const api = require("./utils/api.js");
 
 App({
   globalData: {
-    /** API 基址：开发=本机；上线=qingyun.example.com */
-    baseUrl: "http://192.144.226.27:3000",
+    /** API 基址：开发=本机；上线=fuxiaoyun.cn */
+    baseUrl: "https://fuxiaoyun.cn",
     /** 后端签的 JWT；wx.request 会自动带 */
     jwt: "",
     /** 用户 id（云端） */

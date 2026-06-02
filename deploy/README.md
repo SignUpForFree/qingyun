@@ -28,7 +28,7 @@ docker compose \
 curl -sS http://127.0.0.1:3000/api/healthz
 
 # 外部 https 应通（首次访问会触发证书签发）
-curl -sS https://qingyun.example.com/api/healthz
+curl -sS https://fuxiaoyun.cn/api/healthz
 
 # 证书状态
 docker compose exec qingyun-caddy caddy list-modules | grep tls
@@ -40,8 +40,8 @@ docker compose exec qingyun-caddy caddy list-modules | grep tls
 
 ```
 COOKIE_SECURE=true       # 之前是 false（裸 http），现在 https 必须 true
-PUBLIC_BASE_URL=https://qingyun.example.com
-WECHAT_OA_REDIRECT_URI=https://qingyun.example.com/api/auth/wechat/callback
+PUBLIC_BASE_URL=https://fuxiaoyun.cn
+WECHAT_OA_REDIRECT_URI=https://fuxiaoyun.cn/api/auth/wechat/callback
 ```
 
 然后 `docker compose ... up -d` 重启 qingyun 容器（caddy 不需要重启）。
