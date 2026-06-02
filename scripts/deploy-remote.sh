@@ -37,6 +37,8 @@ set -euo pipefail
 DEPLOY_HOST="${DEPLOY_HOST:-ubuntu@192.144.226.27}"
 DEPLOY_DIR="${DEPLOY_DIR:-/home/ubuntu/occult}"
 STAGING_DIR="${DEPLOY_DIR}-staging"
+# 生产域名（health-gate / 完成提示）；部署必须带 deploy/docker-compose.caddy.yml，否则 443 不通
+PUBLIC_URL="${PUBLIC_URL:-https://fuxiaoyun.cn}"
 NO_CACHE="${NO_CACHE:-1}"
 RUN_GATE="${RUN_GATE:-0}"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-90}"
@@ -139,7 +141,7 @@ set -e
 # 1. 停旧容器（如果还在）— 用固定 project name 防止 docker compose 找错 project
 if [ -d "$DEPLOY_DIR" ]; then
   cd "$DEPLOY_DIR"
-  docker compose -p occult down 2>&1 | tail -3 || true
+  docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml down 2>&1 | tail -3 || true
 fi
 
 # 2. 切到 /tmp 再 mv（避免 cwd 在 DEPLOY_DIR 里被 mv 拽空）
@@ -165,16 +167,16 @@ fi
 # 容器 uid=1001 防御 #8
 sudo chown -R 1001:1001 data
 
-# 5. 起容器（-p occult 与 build 时一致）
-docker compose -p occult up -d 2>&1 | tail -3
+# 5. 起容器（含 Caddy 反代，与线上一致）
+docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml up -d 2>&1 | tail -5
 REMOTE
 log "容器已起，等待健康..."
 
-# ── Step 7：health-gate ──────────────────────────────────────────────
+# ── Step 7：health-gate（Caddy 下应用只监听 127.0.0.1:3000，在服务器本机 curl）
 HOST_IP="${DEPLOY_HOST##*@}"
-HEALTHZ="http://${HOST_IP}:3000/api/healthz"
+HEALTHZ="${PUBLIC_URL}/api/healthz"
 START=$(date +%s); DEADLINE=$((START + HEALTH_TIMEOUT)); TRY=0
-until [ "$(curl -sS -o /dev/null -w '%{http_code}' "$HEALTHZ" --max-time 3 2>/dev/null || echo 000)" = "200" ]; do
+until [ "$(ssh "$DEPLOY_HOST" "curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/healthz --max-time 3" 2>/dev/null || echo 000)" = "200" ]; do
   TRY=$((TRY+1)); NOW=$(date +%s)
   if [ "$NOW" -ge "$DEADLINE" ]; then
     warn "health-gate timeout ${HEALTH_TIMEOUT}s，最近日志："
@@ -200,8 +202,8 @@ echo ""
 log "═══════════════════════════════════════"
 log "  部署完成（${TS}）"
 log "═══════════════════════════════════════"
-echo "  公网：    http://${HOST_IP}:3000"
-echo "  健康：    ${HEALTHZ}"
+echo "  公网：    ${PUBLIC_URL}"
+echo "  健康：    ${HEALTHZ}（应用本机 http://127.0.0.1:3000/api/healthz）"
 echo "  日志：    ssh ${DEPLOY_HOST} 'cd ${DEPLOY_DIR} && docker compose logs -f qingyun'"
 echo "  回滚：    bash scripts/rollback-remote.sh"
 echo "  备份：    ${DEPLOY_DIR}.bak.${TS}（旧版镜像 + data，可手动删）"

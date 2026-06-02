@@ -1,9 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/env", () => ({
-  getEnv: () => ({ PUBLIC_BASE_URL: "https://fuxiaoyun.cn" }),
-}));
 
 import { renderSlipToBuffer } from "./slip-render";
 

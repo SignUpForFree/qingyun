@@ -3,7 +3,6 @@ import path from "node:path";
 import fs from "node:fs";
 import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 import QRCode from "qrcode";
-import { getEnv } from "@/lib/env";
 
 export type SlipCategory =
   | "综合运势"
@@ -166,7 +165,11 @@ export async function renderSlipToBuffer(input: SlipRenderInput): Promise<Buffer
 }
 
 function resolveShareUrl(): string {
-  const base = getEnv().PUBLIC_BASE_URL.replace(/\/$/, "");
+  // 签图二维码只需公网基址；勿走 getEnv()（本地 dev 通常未配齐 WECHAT_* 等生产项）
+  const base = (process.env.PUBLIC_BASE_URL?.trim() || "http://localhost:3000").replace(
+    /\/$/,
+    "",
+  );
   return `${base}/`;
 }
 

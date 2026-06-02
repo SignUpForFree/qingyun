@@ -28,6 +28,7 @@ const PUBLIC_PREFIXES = [
   "/_next/",
   "/favicon",
   "/api/avatar/",
+  "/api/divination/slip-image/",
   "/api/logout",
   // 仅 NODE_ENV !== production 时该 route 实际可用；prod 强制 404，安全
   "/api/dev-login",
