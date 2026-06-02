@@ -1,43 +1,58 @@
 "use client";
 
 import * as React from "react";
+import {
+  computeViewportKeyboardInset,
+  isMobileKeyboardOpen,
+  nextBaselineInnerHeight,
+} from "./mobile-keyboard";
 
-/** 小于此值视为 iOS 地址栏/toolbar 变化，不算软键盘 */
-export const MOBILE_KEYBOARD_INSET_THRESHOLD = 60;
-
-export function isMobileKeyboardOpen(inset: number): boolean {
-  return inset > MOBILE_KEYBOARD_INSET_THRESHOLD;
-}
+export { isMobileKeyboardOpen, MOBILE_KEYBOARD_INSET_THRESHOLD } from "./mobile-keyboard";
 
 /**
- * iOS Safari 键盘弹起时 visualViewport.height < layoutViewport.height，
- * 但 sticky bottom-0 仍贴 layout 视口底部 → 输入框被键盘半盖。
+ * 估算软键盘占用高度。
  *
- * 这个 hook 返回"应该往上抬多少 px"，组件可以塞进 style.paddingBottom 或
- * style.transform 把 sticky 元素从键盘下面顶出来。
- *
- * 桌面端 / 不支持 visualViewport 的环境返回 0，无副作用。
+ * - iOS：visualViewport 收缩
+ * - Android / 微信内置浏览器：常只缩 window.innerHeight，visualViewport 不变
  */
 export function useVisualViewportInset(): number {
   const [inset, setInset] = React.useState(0);
+  const baselineRef = React.useRef(0);
 
   React.useEffect(() => {
     if (typeof window === "undefined") return;
-    const vv = window.visualViewport;
-    if (!vv) return;
 
     const update = () => {
-      // 键盘高度 ≈ window.innerHeight - vv.height - vv.offsetTop
-      const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      setInset(isMobileKeyboardOpen(offset) ? offset : 0);
+      const vv = window.visualViewport;
+      const innerHeight = window.innerHeight;
+      if (baselineRef.current === 0) baselineRef.current = innerHeight;
+
+      const nextInset = computeViewportKeyboardInset({
+        innerHeight,
+        visualViewportHeight: vv?.height ?? null,
+        visualViewportOffsetTop: vv?.offsetTop ?? null,
+        baselineInnerHeight: baselineRef.current,
+      });
+
+      baselineRef.current = nextBaselineInnerHeight(
+        baselineRef.current,
+        innerHeight,
+        nextInset,
+      );
+      setInset(nextInset);
     };
 
     update();
-    vv.addEventListener("resize", update);
-    vv.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("scroll", update);
+    window.addEventListener("orientationchange", update);
+
     return () => {
-      vv.removeEventListener("resize", update);
-      vv.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("scroll", update);
+      window.removeEventListener("orientationchange", update);
     };
   }, []);
 

@@ -5,8 +5,7 @@ import { Send, Mic, MicOff, Square } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
-import { useKeyboardInset } from "@/lib/util/keyboard-inset-context";
-import { isMobileKeyboardOpen } from "@/lib/util/use-visual-viewport-inset";
+import { useMobileKeyboard } from "@/lib/util/keyboard-inset-context";
 import { IntentChips } from "./IntentChips";
 import { isSpeechRecognitionSupported, startRecording } from "@/lib/speech/asr";
 import { CHAT_SEND_BLOCKED_WHILE_GENERATING } from "./chat-input-messages";
@@ -51,8 +50,8 @@ export function ChatInput({
   const taRef = React.useRef<HTMLTextAreaElement | null>(null);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const [barFocused, setBarFocused] = React.useState(false);
-  const keyboardInset = useKeyboardInset();
-  const keyboardOpen = isMobileKeyboardOpen(keyboardInset);
+  const { inset: keyboardInset, keyboardOpen, focusedEditable } = useMobileKeyboard();
+  const focusInBar = focusedEditable?.closest("[data-chat-input-bar]") != null;
 
   const [isRecording, setIsRecording] = React.useState(false);
   const [interimText, setInterimText] = React.useState("");
@@ -135,8 +134,11 @@ export function ChatInput({
 
   const sendDisabled = disabled || !text.trim();
 
-  // 键盘由消息流内 FormCard / Sheet 等触发时，让出底部空间
-  if (keyboardOpen && !barFocused) return null;
+  // 页面内 FormCard / Sheet 输入时让出底部；visualViewport 失效时靠 focus 兜底
+  const shouldHideBar =
+    (focusedEditable != null && !focusInBar) ||
+    (keyboardOpen && !focusInBar && !barFocused);
+  if (shouldHideBar) return null;
 
   const handleBarFocusIn = () => setBarFocused(true);
   const handleBarFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
@@ -148,6 +150,7 @@ export function ChatInput({
   return (
     <div
       ref={rootRef}
+      data-chat-input-bar
       onFocusCapture={handleBarFocusIn}
       onBlurCapture={handleBarFocusOut}
       className={cn(

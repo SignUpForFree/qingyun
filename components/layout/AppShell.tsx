@@ -5,9 +5,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
   KeyboardInsetProvider,
-  useKeyboardInset,
+  useMobileKeyboard,
 } from "@/lib/util/keyboard-inset-context";
-import { isMobileKeyboardOpen } from "@/lib/util/use-visual-viewport-inset";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -25,10 +24,11 @@ function isChatRoute(pathname: string): boolean {
 
 function AppShellInner({ children }: AppShellProps) {
   const pathname = usePathname();
-  const keyboardInset = useKeyboardInset();
+  const { keyboardOpen, focusedEditable } = useMobileKeyboard();
   const hideNav = shouldHideNav(pathname);
   const chatRoute = isChatRoute(pathname);
-  const keyboardHidesNav = chatRoute && isMobileKeyboardOpen(keyboardInset);
+  const keyboardHidesNav =
+    chatRoute && (keyboardOpen || focusedEditable != null);
   const showBottomNav = !hideNav && !keyboardHidesNav;
 
   return (
