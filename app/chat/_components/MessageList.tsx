@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { CHAT_LIST_INLINE_PADDING } from "./cards/TextBubble";
 import {
   MessageBubble,
   type DisplayMessage,
@@ -13,8 +14,12 @@ import { SlipReportCard } from "./cards/SlipReportCard";
 import { StreamingReadingCard } from "./cards/StreamingReadingCard";
 import type { StreamingSlipReport } from "./streaming-slip-report";
 import type { SlipImageLevel } from "./cards/SlipImageFullscreen";
+import {
+  isAtStreamFollowBottom,
+  nextStreamFollowState,
+} from "./message-list-scroll";
 
-/** 距底部小于此值视为「贴底」，才自动滚（用户上滑看历史时不抢滚动） */
+/** @deprecated 测试兼容；跟随逻辑见 message-list-scroll */
 const PIN_THRESHOLD_PX = 96;
 
 interface MessageListProps {
@@ -34,19 +39,61 @@ interface MessageListProps {
   userNickname?: string;
 }
 
-/** 用于触发滚底：长度变化、同条消息合并/卡片阶段更新 */
-export function buildScrollAnchorKey(messages: DisplayMessage[]): string {
+/** 消息条数 / id 变化（新气泡、新卡片 shell） */
+export function buildScrollStructureKey(messages: DisplayMessage[]): string {
   if (messages.length === 0) return "empty";
-  const tail = messages.slice(-5);
-  return `${messages.length}|${tail
-    .map((m) => `${m.id}:${m.role}:${(m.content ?? "").length}:${m.metadata ?? ""}`)
-    .join("|")}`;
+  return `${messages.length}|${messages.map((m) => `${m.id}:${m.role}`).join("|")}`;
+}
+
+/** 尾部正文/元数据变长（流式 token、八字槽位、抽签阶段） */
+export function buildStreamContentKey(
+  messages: DisplayMessage[],
+  streaming: {
+    baziId: string | null;
+    meihuaId: string | null;
+    dreamId: string | null;
+    slip: boolean;
+    chatText: boolean;
+  },
+): string {
+  const tail = messages.slice(-4);
+  const body = tail
+    .map((m) => `${m.id}:${(m.content ?? "").length}:${m.metadata ?? ""}`)
+    .join("|");
+  return `${body}|bz:${streaming.baziId ?? ""}|mh:${streaming.meihuaId ?? ""}|dr:${streaming.dreamId ?? ""}|sl:${streaming.slip ? 1 : 0}|tx:${streaming.chatText ? 1 : 0}`;
+}
+
+/** @deprecated 请用 structure + stream 分拆；保留供旧测试 */
+export function buildScrollAnchorKey(messages: DisplayMessage[]): string {
+  return `${buildScrollStructureKey(messages)}::${buildStreamContentKey(messages, {
+    baziId: null,
+    meihuaId: null,
+    dreamId: null,
+    slip: false,
+    chatText: false,
+  })}`;
 }
 
 export function isScrollPinnedToBottom(root: HTMLElement | null): boolean {
   if (!root) return true;
   const dist = root.scrollHeight - root.scrollTop - root.clientHeight;
   return dist <= PIN_THRESHOLD_PX;
+}
+
+function isStreamingActive(props: {
+  streamingText: string | null;
+  streamingSlipReport: StreamingSlipReport | null;
+  streamingBaziMessageId: string | null;
+  streamingMeihuaMessageId: string | null;
+  streamingDreamMessageId: string | null;
+}): boolean {
+  return (
+    props.streamingText !== null ||
+    props.streamingSlipReport !== null ||
+    props.streamingBaziMessageId !== null ||
+    props.streamingMeihuaMessageId !== null ||
+    props.streamingDreamMessageId !== null
+  );
 }
 
 /** 将列表容器滚到最底 */
@@ -101,55 +148,125 @@ export function MessageList({
 }: MessageListProps) {
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
-  const pinnedRef = React.useRef(true);
-  const prevAnchorKeyRef = React.useRef<string>("");
+  /** 为 true 时流式增高才自动贴底；用户一旦上滑即 false，直到滚回最底 */
+  const followStreamRef = React.useRef(true);
+  const lastScrollTopRef = React.useRef(0);
+  const prevStructureKeyRef = React.useRef<string>("");
+  const stickRafRef = React.useRef<number | null>(null);
+  const touchYRef = React.useRef<number | null>(null);
 
-  const scrollAnchorKey = React.useMemo(
-    () => buildScrollAnchorKey(messages),
+  const streamingActive = isStreamingActive({
+    streamingText,
+    streamingSlipReport,
+    streamingBaziMessageId,
+    streamingMeihuaMessageId,
+    streamingDreamMessageId,
+  });
+
+  const structureKey = React.useMemo(
+    () => buildScrollStructureKey(messages),
     [messages],
   );
 
-  const refreshPinned = React.useCallback(() => {
-    pinnedRef.current = isScrollPinnedToBottom(scrollRef.current);
+  const streamContentKey = React.useMemo(
+    () =>
+      buildStreamContentKey(messages, {
+        baziId: streamingBaziMessageId ?? null,
+        meihuaId: streamingMeihuaMessageId ?? null,
+        dreamId: streamingDreamMessageId ?? null,
+        slip: streamingSlipReport !== null,
+        chatText: streamingText !== null,
+      }),
+    [
+      messages,
+      streamingBaziMessageId,
+      streamingMeihuaMessageId,
+      streamingDreamMessageId,
+      streamingSlipReport,
+      streamingText,
+    ],
+  );
+
+  const handleScroll = React.useCallback(() => {
+    const root = scrollRef.current;
+    if (!root) return;
+    const next = nextStreamFollowState(
+      root,
+      lastScrollTopRef.current,
+      followStreamRef.current,
+    );
+    followStreamRef.current = next.follow;
+    lastScrollTopRef.current = next.scrollTop;
+  }, []);
+
+  const detachStreamFollow = React.useCallback(() => {
+    followStreamRef.current = false;
   }, []);
 
   const stickToBottom = React.useCallback((behavior: ScrollBehavior = "auto") => {
-    scrollContainerToBottom(scrollRef.current, behavior);
-    pinnedRef.current = true;
+    const root = scrollRef.current;
+    if (!root) return;
+    const prevTop = root.scrollTop;
+    scrollContainerToBottom(root, behavior);
+    lastScrollTopRef.current = root.scrollTop;
+    if (root.scrollTop > prevTop) {
+      followStreamRef.current = true;
+    }
   }, []);
 
-  const stickIfPinned = React.useCallback((behavior: ScrollBehavior = "auto") => {
-    refreshPinned();
-    if (pinnedRef.current) stickToBottom(behavior);
-  }, [refreshPinned, stickToBottom]);
+  const stickIfFollowing = React.useCallback((behavior: ScrollBehavior = "auto") => {
+    if (followStreamRef.current) stickToBottom(behavior);
+  }, [stickToBottom]);
 
-  // 新消息 / 卡片更新：强制贴底
+  const scheduleStickIfFollowing = React.useCallback(() => {
+    if (!followStreamRef.current) return;
+    if (stickRafRef.current !== null) return;
+    stickRafRef.current = requestAnimationFrame(() => {
+      stickRafRef.current = null;
+      stickIfFollowing("auto");
+    });
+  }, [stickIfFollowing]);
+
+  // 新消息 / 新卡片 shell：仅用户本来在底部时才跟随
   React.useLayoutEffect(() => {
-    const isNew = scrollAnchorKey !== prevAnchorKeyRef.current;
-    prevAnchorKeyRef.current = scrollAnchorKey;
+    const isNew = structureKey !== prevStructureKeyRef.current;
+    prevStructureKeyRef.current = structureKey;
     if (!isNew) return;
-    return scheduleScrollToBottom(scrollRef.current, "auto");
-  }, [scrollAnchorKey]);
+    scheduleStickIfFollowing();
+  }, [structureKey, scheduleStickIfFollowing]);
 
-  // 流式：仅贴底时跟随
+  // 流式正文变长：仅 followStreamRef 为 true 时跟底（无二次 timeout，减少跳动）
   React.useLayoutEffect(() => {
-    if (streamingText === null && streamingSlipReport === null) return;
-    stickIfPinned("auto");
-    const t = window.setTimeout(() => stickIfPinned("auto"), 50);
-    return () => window.clearTimeout(t);
-  }, [streamingText, streamingSlipReport, stickIfPinned]);
+    if (!streamingActive) return;
+    scheduleStickIfFollowing();
+  }, [streamContentKey, streamingActive, scheduleStickIfFollowing]);
 
-  // 抽签动效撑高：仅贴底时跟随（避免用户上滑时被拽回）
+  // 流式结束：不强制改 follow 状态，保留用户当前阅读位置
+  React.useEffect(() => {
+    if (streamingActive) return;
+    const root = scrollRef.current;
+    if (root) lastScrollTopRef.current = root.scrollTop;
+  }, [streamingActive]);
+
+  // 内容增高：只在用户明确跟随流式时才贴底
   React.useEffect(() => {
     const root = scrollRef.current;
     const content = contentRef.current;
     if (!root || !content || typeof ResizeObserver === "undefined") return;
 
     const ro = new ResizeObserver(() => {
-      if (pinnedRef.current) scrollContainerToBottom(root, "auto");
+      if (!followStreamRef.current) return;
+      scrollContainerToBottom(root, "auto");
+      lastScrollTopRef.current = root.scrollTop;
     });
     ro.observe(content);
     return () => ro.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      if (stickRafRef.current !== null) cancelAnimationFrame(stickRafRef.current);
+    };
   }, []);
 
   const isEmpty =
@@ -158,10 +275,22 @@ export function MessageList({
   return (
     <div
       ref={scrollRef}
-      onScroll={refreshPinned}
+      onScroll={handleScroll}
+      onWheel={(e) => {
+        if (e.deltaY < 0) detachStreamFollow();
+      }}
+      onTouchStart={(e) => {
+        touchYRef.current = e.touches[0]?.clientY ?? null;
+      }}
+      onTouchMove={(e) => {
+        const y = e.touches[0]?.clientY;
+        const start = touchYRef.current;
+        if (start != null && y != null && Math.abs(y - start) > 6) detachStreamFollow();
+      }}
       className={cn(
         "min-h-0 flex-1 overflow-y-auto overscroll-y-contain",
         "touch-pan-y [-webkit-overflow-scrolling:touch]",
+        "[overflow-anchor:none]",
         className,
       )}
       data-testid="message-list-scroll"
@@ -169,8 +298,10 @@ export function MessageList({
       <div
         ref={contentRef}
         className={cn(
-          "flex flex-col gap-3 px-4 py-4",
+          "flex flex-col gap-3 py-4",
+          CHAT_LIST_INLINE_PADDING,
           "pb-8",
+          "[overflow-anchor:none]",
         )}
       >
         {isEmpty ? (

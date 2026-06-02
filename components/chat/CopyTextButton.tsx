@@ -9,8 +9,8 @@ const TIP_MS = 2000;
 
 export interface CopyTextButtonProps {
   text: string;
-  /** 与用户气泡右对齐 / 助手左对齐 */
-  align?: "start" | "end";
+  /** 与气泡对齐：居中 / 左 / 右 */
+  align?: "start" | "end" | "center";
   className?: string;
 }
 
@@ -42,7 +42,11 @@ export function CopyTextButton({ text, align = "start", className }: CopyTextBut
     <div
       className={cn(
         "flex w-full",
-        align === "end" ? "justify-end" : "justify-start",
+        align === "end"
+          ? "justify-end"
+          : align === "center"
+            ? "justify-center"
+            : "justify-start",
         className,
       )}
     >

@@ -92,7 +92,7 @@ export function MeihuaResultCard({
 
   return (
     <GlassCard
-      className={cn("space-y-4 p-5", className)}
+      className={cn("space-y-4 px-3 py-4 sm:px-4", className)}
       data-testid="meihua-result-card"
     >
       {/* TITLE：✧ 你 抽 到 的 梅 花 卦 ✧（mockup m-title） */}

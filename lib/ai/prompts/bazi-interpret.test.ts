@@ -113,10 +113,11 @@ describe("buildBaziPrompt (M3.12)", () => {
 
   it("systemPrompt 包含十章结构", () => {
     const r = buildBaziPrompt({ chart: sampleChart, focus: "综合运势" });
-    expect(r.systemPrompt).toContain("第一部分");
-    expect(r.systemPrompt).toContain("第十部分");
+    expect(r.systemPrompt).toContain("===BAZI_SLOT_PART1===");
+    expect(r.systemPrompt).toContain("===BAZI_SLOT_PART10===");
+    expect(r.systemPrompt).toContain("禁止自造章节标题");
     expect(r.systemPrompt).toContain("女性命理大师");
-    expect(r.systemPrompt).toContain("五行能量分");
+    expect(r.systemPrompt).toContain("五行完整统计");
   });
 
   it("systemPrompt 包含风控硬性规则", () => {
@@ -192,7 +193,7 @@ describe("buildBaziPrompt (M3.12)", () => {
 
   it("userPrompt 近两年流年仅今年及往后", () => {
     const r = buildBaziPrompt({ chart: sampleChart, focus: "综合运势" });
-    expect(r.systemPrompt).toContain("禁止写已过去的年份");
+    expect(r.userPrompt).toContain("第七部分禁止写往年");
     expect(r.userPrompt).toContain("近两年流年");
     expect(r.userPrompt).not.toContain("2024=甲辰");
     expect(r.userPrompt).not.toContain("2025=乙巳");

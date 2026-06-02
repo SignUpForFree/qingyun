@@ -74,7 +74,7 @@ describe("MessageList auto-scroll", () => {
     expect(root).toBeTruthy();
     Object.defineProperty(root, "scrollHeight", { value: 1200, configurable: true });
     Object.defineProperty(root, "clientHeight", { value: 400, configurable: true });
-    root.scrollTop = 0;
+    root.scrollTop = 800;
 
     rerender(
       <MessageList
@@ -85,6 +85,6 @@ describe("MessageList auto-scroll", () => {
         streamingText={null}
       />,
     );
-    expect(root.scrollTop).toBeGreaterThan(0);
+    expect(root.scrollTop).toBe(800);
   });
 });

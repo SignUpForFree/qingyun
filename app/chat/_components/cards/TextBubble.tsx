@@ -4,23 +4,29 @@ import { cn } from "@/lib/utils";
 import { Sparkle } from "@/components/su";
 import type { DisplayMessage } from "../MessageBubble";
 
+/** 消息列表左右留白（约每侧 12px，输出卡约 300px 宽 @ ~324px 视口） */
+export const CHAT_LIST_INLINE_PADDING = "px-3";
+
+/** AI 输出 / 结果卡：占满列表内容区宽度（用户气泡 max-width 同此容器） */
+export const CHAT_OUTPUT_MAX_WIDTH = "w-full max-w-full";
+
+const ASSISTANT_MARKDOWN_CLASS =
+  "text-left [&_[data-testid=markdown-table]]:mx-auto [&_[data-testid=markdown-table]]:max-w-full";
+
 interface TextBubbleProps {
   message: DisplayMessage;
   streaming?: boolean;
   isUser: boolean;
   className?: string;
-  /** user 头像 URL（来自默认档案 avatar_url） */
   userAvatarUrl?: string | null;
-  /** user 昵称（avatar fallback + alt） */
   userNickname?: string;
 }
 
 /**
- * 纯文本气泡 — user / assistant 共用
+ * 纯文本气泡
  *
- * - user：右对齐、玫瑰渐变实色 + 默认档案头像（左侧 reverse 后视觉靠右）
- * - assistant：左对齐、glass + brand Sparkle（暂未支持自定义头像）
- * - streaming=true 时尾追闪烁 ✦（spec §4.5）
+ * - user：原玫瑰渐变、右对齐、宽度随内容（上限同输出气泡）
+ * - assistant：气泡整体居中加宽，正文左对齐
  */
 export function TextBubble({
   message,
@@ -30,29 +36,44 @@ export function TextBubble({
   userAvatarUrl,
   userNickname,
 }: TextBubbleProps) {
-  return (
-    <div className={cn("flex w-full", isUser ? "justify-end" : "justify-start", className)}>
-      <div className={cn("flex max-w-[82%] gap-2", isUser && "flex-row-reverse")}>
-        {isUser ? (
+  if (isUser) {
+    return (
+      <div className={cn("flex w-full justify-end", className)}>
+        <div className={cn("flex gap-2 flex-row-reverse", CHAT_OUTPUT_MAX_WIDTH)}>
           <UserAvatar url={userAvatarUrl ?? null} nickname={userNickname ?? "我"} />
-        ) : (
-          <AssistantAvatar />
-        )}
-        <div className={cn("flex min-w-0 flex-col gap-1", isUser ? "items-end" : "items-start")}>
+          <div className="flex min-w-0 max-w-full flex-col items-end gap-1">
+            <div
+              className={cn(
+                "w-max max-w-full whitespace-pre-wrap break-words px-4 py-2.5 text-left text-sm leading-relaxed",
+                "font-[family-name:var(--font-serif)] text-[var(--color-ink-plum)]",
+                "rounded-[18px] rounded-br-[4px] bg-gradient-to-br from-[#F0B8C8]/40 to-[#C9A1D9]/40 shadow-pill",
+              )}
+            >
+              {message.content}
+            </div>
+            <CopyTextButton text={message.content} align="end" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("flex w-full justify-center", className)}>
+      <div className={cn("flex w-full flex-col items-stretch gap-1", CHAT_OUTPUT_MAX_WIDTH)}>
+        <AssistantAvatar />
+        <div className="flex min-w-0 flex-col items-start gap-1">
           <div
             className={cn(
-              "relative whitespace-pre-wrap break-words px-4 py-2.5 text-sm leading-relaxed",
+              "w-full whitespace-pre-wrap break-words px-3 py-2.5 text-left text-sm leading-relaxed",
               "font-[family-name:var(--font-serif)] text-[var(--color-ink-plum)]",
-              isUser
-                ? "rounded-[18px] rounded-br-[4px] bg-gradient-to-br from-[#F0B8C8]/40 to-[#C9A1D9]/40 shadow-pill"
-                : "glass hairline rounded-[18px] rounded-bl-[4px]",
+              "glass hairline rounded-[18px] rounded-bl-[4px]",
             )}
           >
-            {isUser ? (
-              message.content
-            ) : (
-              <MeihuaReadingMarkdown text={message.content} className="text-sm" />
-            )}
+            <MeihuaReadingMarkdown
+              text={message.content}
+              className={ASSISTANT_MARKDOWN_CLASS}
+            />
             {streaming && (
               <span
                 aria-hidden
@@ -65,20 +86,13 @@ export function TextBubble({
               </span>
             )}
           </div>
-          <CopyTextButton
-            text={message.content}
-            align={isUser ? "end" : "start"}
-          />
+          <CopyTextButton text={message.content} align="start" />
         </div>
       </div>
     </div>
   );
 }
 
-/**
- * user 气泡左侧头像 — 有 avatar_url 用图，否则首字 fallback。
- * 复用 ProfileCardList 的同款样式，保持视觉一致。
- */
 function UserAvatar({ url, nickname }: { url: string | null; nickname: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return (
@@ -90,7 +104,6 @@ function UserAvatar({ url, nickname }: { url: string | null; nickname: string })
   );
 }
 
-/** 福小运 brand 头像（assistant 气泡左侧） */
 function AssistantAvatar() {
   return (
     <div
@@ -102,7 +115,7 @@ function AssistantAvatar() {
   );
 }
 
-/** 卡片公共外框（左对齐，留 8% 给右边气泡呼吸） */
+/** 结果卡 / 流式解读：整体居中，宽度与输出文本气泡一致 */
 export function CardWrap({
   children,
   className,
@@ -111,8 +124,10 @@ export function CardWrap({
   className?: string;
 }) {
   return (
-    <div className={cn("flex w-full justify-start", className)}>
-      <div className="w-full max-w-[92%]">{children}</div>
+    <div className={cn("flex w-full justify-center", className)}>
+      <div className={CHAT_OUTPUT_MAX_WIDTH}>{children}</div>
     </div>
   );
 }
+
+export { ASSISTANT_MARKDOWN_CLASS };

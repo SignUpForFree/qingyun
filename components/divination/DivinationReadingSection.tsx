@@ -58,7 +58,7 @@ export function DivinationReadingSection({
       ) : (
         <>
           <Sparkle size={10} variant="diamond" className="inline-block" />
-          {children}
+          <div className="w-full text-left">{children}</div>
           {readingStreaming ? (
             <span
               aria-hidden

@@ -3,9 +3,10 @@
 import { DivinationReadingSection } from "@/components/divination/DivinationReadingSection";
 import { GlassCard } from "@/components/su";
 import { cn } from "@/lib/utils";
+import type { BaziDayunRowMeta } from "@/lib/bazi/bazi-dayun-slot";
 import type { BaziPillars, BaziTenGods } from "@/types/domain";
 import type { Wuxing } from "@/lib/bazi/stems-branches";
-import { BaziInterpretationBody } from "./BaziInterpretationBody";
+import { BaziStructuredReport, getBaziReportCopyText } from "./BaziStructuredReport";
 
 interface BaziChartView {
   pillars: BaziPillars;
@@ -13,6 +14,8 @@ interface BaziChartView {
   dayMaster: string;
   tenGods: BaziTenGods;
   currentLuck: string;
+  currentDayunPillar?: string;
+  dayunWithFortune?: readonly BaziDayunRowMeta[];
   favorableGods?: ReadonlyArray<Wuxing>;
 }
 
@@ -42,7 +45,7 @@ export function BaziResultCard({
 }: BaziResultCardProps) {
   return (
     <GlassCard
-      className={cn("space-y-4 p-5", className)}
+      className={cn("space-y-4 px-3 py-4 sm:px-4", className)}
       data-testid="bazi-result-card"
     >
       <header className="text-center">
@@ -58,16 +61,16 @@ export function BaziResultCard({
         aiText={aiText}
         readingStreaming={readingStreaming}
         withDivider={false}
+        copyText={getBaziReportCopyText(aiText)}
       >
-        {aiText.trim() ? (
-          <BaziInterpretationBody
-            aiText={aiText}
-            chart={chart}
-            focus={focus}
-            ownerLabel={ownerLabel}
-            birthSummary={birthSummary}
-          />
-        ) : null}
+        <BaziStructuredReport
+          aiText={aiText}
+          chart={chart}
+          focus={focus}
+          ownerLabel={ownerLabel}
+          birthSummary={birthSummary}
+          readingStreaming={readingStreaming}
+        />
       </DivinationReadingSection>
 
       {onExplain && (
