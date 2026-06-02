@@ -32,9 +32,7 @@ export function LoginGate() {
             福小运
           </h1>
           <p className="mx-auto mt-3 max-w-[18rem] text-[15px] leading-relaxed text-[var(--color-ink-mist)]">
-            AI 占卜与每日运势
-            <br />
-            用手机号安全登录
+            自我探索与成长的陪伴者
           </p>
         </header>
 

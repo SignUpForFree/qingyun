@@ -255,15 +255,6 @@ export function PhoneLoginForm({
           >
             {verifying ? "登录中…" : "登录"}
           </button>
-
-          <p
-            className={cn(
-              "text-center leading-relaxed text-[var(--color-ink-fade)]",
-              isFullscreen ? "text-[11px]" : "text-[10px]",
-            )}
-          >
-            手机号仅用于账号识别，不用于营销，不展示给其他用户
-          </p>
         </div>
       </form>
     </div>
