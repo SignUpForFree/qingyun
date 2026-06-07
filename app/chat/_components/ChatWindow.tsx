@@ -10,14 +10,15 @@ import { useChatStream } from "./use-chat-stream";
 import { useCardHandlers } from "./use-card-handlers";
 import { useMountActions } from "./use-mount-actions";
 import { useDevSessionBootstrap } from "./use-dev-session-bootstrap";
+import type { ModuleIntent } from "@/lib/chat/module-intent";
 
 interface ChatWindowProps {
   conversationId: string | null;
   initialMessages: DisplayMessage[];
   /** 从 /chat?initial=xxx 跳过来时自动发送的首条消息 */
   autoSendText?: string;
-  /** ?intent=divination|dream|bazi|meihua → mount 时自动发送对应预设话术（M2.24, spec §4.2） */
-  initialIntent?: "divination" | "dream" | "bazi" | "meihua" | null;
+  /** 首页 ?intent=：续历史后在同一会话内 auto-send 开场话术 */
+  openingIntent?: ModuleIntent | null;
   /** ?open=history → mount 时打开历史抽屉（M2.24） */
   openHistoryOnMount?: boolean;
   /** ?prefill=xxx → 预填到输入框（不自动发送，M4.10 / DeepAskButton 入口） */
@@ -36,7 +37,7 @@ interface ChatWindowProps {
  * 状态机分散在三个 hook：
  * - useChatStream：/api/chat 主流 + sub-action SSE 状态机（messages/streaming/busy/convId）
  * - useCardHandlers：picker/form/action 卡片回调
- * - useMountActions：autoSendText / initialIntent 一次性触发
+ * - useMountActions：?initial= / 首页 ?intent= 开场 auto-send
  *
  * 本组件只做 props 转发 + 顶层容器渲染。
  */
@@ -44,7 +45,7 @@ export function ChatWindow({
   conversationId,
   initialMessages,
   autoSendText,
-  initialIntent,
+  openingIntent,
   openHistoryOnMount,
   prefillText,
   userAvatarUrl,
@@ -57,7 +58,6 @@ export function ChatWindow({
     initialConvId: conversationId,
     initialMessages,
     sessionReady: !needsDevBootstrap || sessionReady,
-    forcedIntent: initialIntent ?? null,
   });
 
   const { handleCardPick, handleCardSubmit, handleCardAction } = useCardHandlers({
@@ -72,7 +72,7 @@ export function ChatWindow({
   useMountActions({
     send: stream.send,
     autoSendText: sessionReady ? autoSendText : undefined,
-    initialIntent: sessionReady ? initialIntent : null,
+    openingIntent: sessionReady && !autoSendText ? openingIntent : null,
   });
 
   const drawer = useHistoryDrawer(Boolean(openHistoryOnMount));
@@ -108,7 +108,7 @@ export function ChatWindow({
         generating={stream.isGenerating}
         onStop={stream.stopGeneration}
         initialText={prefillText}
-        showQuickChips={stream.messages.length > 0}
+        showQuickChips
         solid
         progressHint={stream.progressHint}
         placeholder="把想问的写给我…"

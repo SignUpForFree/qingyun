@@ -15,14 +15,16 @@ import {
   buildPromptMessages,
   shouldSummarize,
   K_RECENT,
+  MEMORY_ROUNDS,
   SUMMARIZE_THRESHOLD,
   SUMMARIZE_INTERVAL,
 } from "./summarizer";
 
 describe("常量", () => {
-  it("K_RECENT=6 / 阈值=12 / 间隔=4", () => {
-    expect(K_RECENT).toBe(6);
-    expect(SUMMARIZE_THRESHOLD).toBe(12);
+  it("MEMORY_ROUNDS=10 / K_RECENT=20 / 阈值=24 / 间隔=4", () => {
+    expect(MEMORY_ROUNDS).toBe(10);
+    expect(K_RECENT).toBe(20);
+    expect(SUMMARIZE_THRESHOLD).toBe(24);
     expect(SUMMARIZE_INTERVAL).toBe(4);
   });
 });
@@ -77,17 +79,17 @@ describe("buildPromptMessages", () => {
 });
 
 describe("shouldSummarize", () => {
-  it("11 条 / 0 摘要 → false（未到阈值）", () => {
-    expect(shouldSummarize(11, 0)).toBe(false);
+  it("23 条 / 0 摘要 → false（未到阈值）", () => {
+    expect(shouldSummarize(23, 0)).toBe(false);
   });
-  it("12 条 / 0 摘要 → true（首次到阈值）", () => {
-    expect(shouldSummarize(12, 0)).toBe(true);
+  it("24 条 / 0 摘要 → true（首次到阈值）", () => {
+    expect(shouldSummarize(24, 0)).toBe(true);
   });
-  it("15 条 / 12 摘要 → false（间隔=3 < 4）", () => {
-    expect(shouldSummarize(15, 12)).toBe(false);
+  it("27 条 / 24 摘要 → false（间隔=3 < 4）", () => {
+    expect(shouldSummarize(27, 24)).toBe(false);
   });
-  it("16 条 / 12 摘要 → true（间隔=4 满足）", () => {
-    expect(shouldSummarize(16, 12)).toBe(true);
+  it("28 条 / 24 摘要 → true（间隔=4 满足）", () => {
+    expect(shouldSummarize(28, 24)).toBe(true);
   });
 });
 
@@ -114,7 +116,7 @@ describe("summarize", () => {
     const updateMock = vi.fn();
     (getDb as unknown as { mockReturnValue: (v: unknown) => void }).mockReturnValue(
       makeFakeDb(
-        Array.from({ length: 14 }, (_, i) => ({
+        Array.from({ length: 26 }, (_, i) => ({
           role: i % 2 === 0 ? "user" : "assistant",
           content: `msg ${i}`,
           created_at: `2026-04-26T01:${String(i).padStart(2, "0")}:00Z`,
@@ -136,7 +138,7 @@ describe("summarize", () => {
     const { getDb } = await import("@/lib/db/client");
     (getDb as unknown as { mockReturnValue: (v: unknown) => void }).mockReturnValue(
       makeFakeDb(
-        Array.from({ length: 14 }, () => ({
+        Array.from({ length: 26 }, () => ({
           role: "user",
           content: "m",
           created_at: "2026-04-26T01:00:00Z",

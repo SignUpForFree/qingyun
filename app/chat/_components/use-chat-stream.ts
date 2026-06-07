@@ -29,6 +29,7 @@ import { patchMeihuaStreamingMessage } from "@/lib/chat/meihua-stream-message";
 import { mergeSlipDrawReveal } from "@/lib/chat/merge-slip-draw-reveal";
 import { isDreamEmptyContent } from "@/lib/ai/collect-stream-text";
 import { shouldSendDreamFastSubAction } from "@/lib/chat/dream-flow";
+import { resolveModuleIntentFromText } from "@/lib/chat/module-intent";
 import { CHAT_SEND_BLOCKED_WHILE_GENERATING } from "./chat-input-messages";
 import type { DisplayMessage } from "./MessageBubble";
 import type {
@@ -49,23 +50,11 @@ interface SubActionJsonResponse {
   profileId?: string;
 }
 
-const INTENT_AUTO_TEXT: Record<
-  "divination" | "dream" | "bazi" | "meihua",
-  string
-> = {
-  divination: "我要抽灵签",
-  dream: "我要解梦",
-  bazi: "我要八字解读",
-  meihua: "我要测算",
-};
-
 interface UseChatStreamOptions {
   initialConvId: string | null;
   initialMessages: DisplayMessage[];
   /** dev-login 或生产登录就绪前为 false，阻止 /api/chat 401 */
   sessionReady?: boolean;
-  /** /chat?intent=meihua 等入口：仅首条预设话术带 ?intent=，避免分类器偶发偏差 */
-  forcedIntent?: "divination" | "dream" | "bazi" | "meihua" | null;
 }
 
 /** 抽签等：API 返回后合并进已有本地卡，而非追加第二条消息 */
@@ -120,7 +109,6 @@ export function useChatStream({
   initialConvId,
   initialMessages,
   sessionReady = true,
-  forcedIntent = null,
 }: UseChatStreamOptions): UseChatStreamReturn {
   const [convId, setConvId] = React.useState<string | null>(initialConvId);
   const [messages, setMessages] = React.useState<DisplayMessage[]>(initialMessages);
@@ -140,8 +128,6 @@ export function useChatStream({
   const [busy, setBusy] = React.useState(false);
   const abortRef = React.useRef<AbortController | null>(null);
   const dreamFastWaitingRef = React.useRef(false);
-  /** 首页 ?intent= 入口：仅首条 /api/chat 带 query，避免后续闲聊仍被锁死在同一意图 */
-  const forcedIntentOnceRef = React.useRef(forcedIntent);
 
   // 注意：不要在 unmount 时主动 abort 进行中的 fetch。
   // React 18+ StrictMode 下 dev 双跑（mount → cleanup → mount）会把第一次 mount
@@ -695,12 +681,13 @@ export function useChatStream({
       setBusy(true);
       setStreamingText("");
 
-      const intentOnce = forcedIntentOnceRef.current;
-      if (intentOnce) forcedIntentOnceRef.current = null;
-      const chatUrl =
-        intentOnce && text === INTENT_AUTO_TEXT[intentOnce]
-          ? `/api/chat?intent=${intentOnce}`
-          : "/api/chat";
+      const intentFromText = resolveModuleIntentFromText(text);
+      if (intentFromText && intentFromText !== "dream") {
+        dreamFastWaitingRef.current = false;
+      }
+      const chatUrl = intentFromText
+        ? `/api/chat?intent=${intentFromText}`
+        : "/api/chat";
 
       const postChat = (activeConvId: string | null) =>
         apiFetch(chatUrl, {
@@ -813,7 +800,6 @@ export function useChatStream({
           }
           if (data.conversationId && !convId) {
             setConvId(data.conversationId);
-            // 仅改 URL，不触发 Next.js Server Component 重渲，避免空 initialMessages 覆盖本地 state
             if (typeof window !== "undefined") {
               window.history.replaceState(null, "", `/chat?cid=${data.conversationId}`);
             }
@@ -833,7 +819,16 @@ export function useChatStream({
       setStreamingText(null);
       setBusy(false);
     },
-    [convId, messages, isGenerating, sessionReady, consumeStream, postSubAction, setConvId, beginAbortableRequest],
+    [
+      convId,
+      messages,
+      isGenerating,
+      sessionReady,
+      consumeStream,
+      postSubAction,
+      markDreamFastWaiting,
+      beginAbortableRequest,
+    ],
   );
 
   return {

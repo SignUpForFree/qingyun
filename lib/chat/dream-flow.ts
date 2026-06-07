@@ -1,4 +1,5 @@
 import type { DisplayMessage } from "@/app/chat/_components/MessageBubble";
+import { resolveModuleIntentFromText } from "@/lib/chat/module-intent";
 
 const DREAM_ENTRY_RE = /^我要\s*(AI)?\s*解梦/i;
 
@@ -23,6 +24,9 @@ export function shouldSendDreamFastSubAction(
   const trimmed = text.trim();
   if (trimmed.length < 2) return false;
   if (DREAM_ENTRY_RE.test(trimmed)) return false;
+  // 用户显式切换模块（如「我要抽灵签」）→ 走 /api/chat，勿劫持为解梦 fast
+  const otherModule = resolveModuleIntentFromText(trimmed);
+  if (otherModule && otherModule !== "dream") return false;
 
   if (dreamFastWaiting) return true;
 

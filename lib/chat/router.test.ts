@@ -47,7 +47,7 @@ vi.mock("@/lib/ai/summarizer", async () => {
   const actual = await vi.importActual<Record<string, unknown>>("@/lib/ai/summarizer");
   return {
     ...actual,
-    K_RECENT: 6,
+    K_RECENT: 20,
     buildPromptMessages: vi.fn().mockReturnValue([
       { role: "system", content: "sys" },
       { role: "user", content: "hi" },

@@ -48,7 +48,47 @@ describe("ChatWindow (M2.24)", () => {
     vi.unstubAllGlobals();
   });
 
-  it("initialIntent='divination' → mount 时自动 send 预设话术", async () => {
+  it("openingIntent=divination + 已有会话 → mount 在会话内 send 开场", async () => {
+    const fetchSpy = vi.fn<typeof fetch>(async () =>
+      makeSseResponse([
+        frame("meta", { conversationId: "conv-existing", intent: "divination" }),
+        frame("card", {
+          id: "c1",
+          role: "assistant",
+          content: "好的",
+          metadata: JSON.stringify({ ui: "slip_type_picker" }),
+        }),
+        frame("done", {}),
+      ]),
+    );
+    vi.stubGlobal("fetch", fetchSpy);
+
+    render(
+      <ChatWindow
+        conversationId="conv-existing"
+        initialMessages={[
+          {
+            id: "m1",
+            role: "user",
+            content: "上次聊的",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        ]}
+        openingIntent="divination"
+      />,
+    );
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
+    const call = fetchSpy.mock.calls.find((c) =>
+      String(c[0]).startsWith("/api/chat"),
+    );
+    expect(call).toBeTruthy();
+    expect(String(call![0])).toContain("intent=divination");
+    const body = JSON.parse((call![1] as RequestInit).body as string);
+    expect(body.text).toBe("我要抽灵签");
+    expect(body.conversationId).toBe("conv-existing");
+  });
+
+  it("无 openingIntent → mount 不自动 send", async () => {
     const fetchSpy = vi.fn<typeof fetch>(async () =>
       makeSseResponse([
         frame("meta", { conversationId: "conv-new" }),
@@ -58,27 +98,15 @@ describe("ChatWindow (M2.24)", () => {
     );
     vi.stubGlobal("fetch", fetchSpy);
 
-    render(
-      <ChatWindow
-        conversationId={null}
-        initialMessages={[]}
-        initialIntent="divination"
-      />,
-    );
-    await waitFor(() => {
-      expect(fetchSpy).toHaveBeenCalled();
-    });
-    const call = fetchSpy.mock.calls.find((c) =>
+    render(<ChatWindow conversationId={null} initialMessages={[]} />);
+    await new Promise((r) => setTimeout(r, 100));
+    const apiChatCalls = fetchSpy.mock.calls.filter((c) =>
       String(c[0]).startsWith("/api/chat"),
     );
-    expect(call).toBeTruthy();
-    expect(String(call![0])).toContain("intent=divination");
-    const body = JSON.parse((call![1] as RequestInit).body as string);
-    expect(body.text).toBe("我要抽灵签");
-    expect(body.conversationId).toBeNull();
+    expect(apiChatCalls.length).toBe(0);
   });
 
-  it("autoSendText 优先于 initialIntent", async () => {
+  it("autoSendText 来自 ?initial= 仍会自动 send", async () => {
     const fetchSpy = vi.fn<typeof fetch>(async () =>
       makeSseResponse([
         frame("meta", { conversationId: "c" }),
@@ -93,7 +121,6 @@ describe("ChatWindow (M2.24)", () => {
         conversationId={null}
         initialMessages={[]}
         autoSendText="自定义首条"
-        initialIntent="divination"
       />,
     );
     await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
@@ -106,7 +133,7 @@ describe("ChatWindow (M2.24)", () => {
     expect(String(call![0])).not.toContain("intent=");
   });
 
-  it("无 autoSend / initialIntent → 不自动发送", async () => {
+  it("无 autoSend → 不自动发送", async () => {
     const fetchSpy = vi.fn<typeof fetch>(async () => new Response("nope", { status: 200 }));
     vi.stubGlobal("fetch", fetchSpy);
 

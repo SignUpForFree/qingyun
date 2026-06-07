@@ -36,7 +36,7 @@ vi.mock("@/lib/ai/client", () => ({
 }));
 
 vi.mock("@/lib/ai/summarizer", () => ({
-  K_RECENT: 6,
+  K_RECENT: 20,
   buildPromptMessages: vi.fn(() => [
     { role: "system", content: "S" },
     { role: "user", content: "u" },

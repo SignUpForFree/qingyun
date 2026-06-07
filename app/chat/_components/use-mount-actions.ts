@@ -1,34 +1,30 @@
 "use client";
 
 import * as React from "react";
-
-const INTENT_AUTO_TEXT: Record<string, string> = {
-  divination: "我要抽灵签",
-  dream: "我要解梦",
-  bazi: "我要八字解读",
-  meihua: "我要测算",
-};
+import { INTENT_AUTO_TEXT, type ModuleIntent } from "@/lib/chat/module-intent";
 
 /** StrictMode 双 mount 时 ref 会重置；用模块级锁避免同一条 auto-send 连发两次 */
 const mountAutoSendDone = new Set<string>();
 
 interface UseMountActionsOptions {
   send: (text: string) => Promise<void>;
+  /** /chat?initial= 显式首条 */
   autoSendText?: string;
-  initialIntent?: "divination" | "dream" | "bazi" | "meihua" | null;
+  /**
+   * 首页 ?intent=：先展示续上的历史，再在同一会话里 auto-send 开场话术触发功能。
+   */
+  openingIntent?: ModuleIntent | null;
 }
 
 /**
  * mount 时的一次性副作用：
- * - autoSendText（来自 /chat?initial=...）→ 自动 send
- * - initialIntent（来自 /chat?intent=...）→ send(对应预设话术)
- *
- * 用 ref 锁，避免 send 引用变化或 React.StrictMode 双 mount 重复触发。
+ * - autoSendText（?initial=）优先
+ * - openingIntent（?intent=）→ 在已续上的会话里发送「我要抽灵签」等开场
  */
 export function useMountActions({
   send,
   autoSendText,
-  initialIntent,
+  openingIntent,
 }: UseMountActionsOptions): void {
   const sentRef = React.useRef(false);
   const sendRef = React.useRef(send);
@@ -38,11 +34,14 @@ export function useMountActions({
 
   React.useEffect(() => {
     if (sentRef.current) return;
-    const autoText = autoSendText
-      ?? (initialIntent ? INTENT_AUTO_TEXT[initialIntent] : undefined);
+    const autoText =
+      autoSendText
+      ?? (openingIntent ? INTENT_AUTO_TEXT[openingIntent] : undefined);
     if (!autoText) return;
 
-    const lockKey = autoSendText ? `initial:${autoSendText}` : `intent:${initialIntent}`;
+    const lockKey = autoSendText
+      ? `initial:${autoSendText}`
+      : `opening:${openingIntent}`;
     if (mountAutoSendDone.has(lockKey)) {
       sentRef.current = true;
       return;
@@ -50,5 +49,5 @@ export function useMountActions({
     mountAutoSendDone.add(lockKey);
     sentRef.current = true;
     void sendRef.current(autoText);
-  }, [autoSendText, initialIntent]);
+  }, [autoSendText, openingIntent]);
 }

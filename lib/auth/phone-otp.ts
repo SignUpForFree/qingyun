@@ -44,30 +44,19 @@ export interface SendOtpResult {
 }
 
 /**
- * 当前所有环境（dev / test / prod）OTP 一律固定为 "666666"，方便：
- *   1. 内测期短信通道（腾讯云）尚未审核通过 → 用户输 666666 直接登录
- *   2. 测试用例可预期固定值（不影响 lastSmsParams 取 code 再 verify 的断言）
- *   3. 与 mock provider 配合，无短信通道也能跑全链路
+ * 内测期全环境固定验证码（dev / test / prod 均为 666666）。
+ * 接通真实随机码短信后改回 randomInt，grep：FIXED_OTP_CODE
  *
- * 安全权衡：因为 verify 仍走"KV 内存储 code → strict equal 比对"路径，
- * 即使有人猜对 666666，也仍然被 rate-limit (60s) + 锁定 (3 错) 兜底；
- * 不是"任意 6 位都通过"（那是 MOCK_OTP_BYPASS 模式，prod 强制禁用）。
- *
- * ⚠️ 接通真实腾讯云短信前必须改回 crypto.randomInt(100000, 1_000_000) —
- *    否则真实短信里也会发 666666，等同于公开后门。
- *    grep 关键字：FIXED_OTP_CODE
+ * verify 仍走 KV 比对（须先点「获取验证码」写入 KV），非任意 6 位绕过。
  */
 const FIXED_OTP_CODE = "666666";
 
-/** dev/test 下 OTP 是否为固定码（当前始终为 true，接通真实 SMS 后改为 false） */
 export function isFixedOtp(): boolean {
-  if (process.env.NODE_ENV === "production") return false;
   return true;
 }
 
-/** 获取固定验证码（仅供 send-otp route 回传给前端 toast 用，prod 永远不暴露） */
-export function getFixedOtpCode(): string | undefined {
-  if (!isFixedOtp()) return undefined;
+/** send-otp 回传前端 toast 提示固定码 */
+export function getFixedOtpCode(): string {
   return FIXED_OTP_CODE;
 }
 
@@ -94,7 +83,13 @@ export async function sendOtp(phone: string): Promise<SendOtpResult> {
     signName: OTP_SIGN_NAME || undefined,
   });
   if (!result.ok) {
-    // 下发失败：保留 rate-limit（防刷），但记录 reason 让 UI 解释
+    // 固定码内测：短信通道失败时 KV 已写入 666666，仍允许前端继续验码
+    if (isFixedOtp()) {
+      if (process.env.NODE_ENV !== "production") {
+        console.warn(`[otp] sms failed (fixed code mode, KV ok): ${result.reason}`);
+      }
+      return { sent: true };
+    }
     if (process.env.NODE_ENV !== "production") {
       console.warn(`[otp] send failed for ${phone}: ${result.reason}`);
     } else {

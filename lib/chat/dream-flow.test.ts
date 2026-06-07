@@ -29,6 +29,18 @@ describe("shouldSendDreamFastSubAction", () => {
     expect(shouldSendDreamFastSubAction([], "我要解梦", false)).toBe(false);
   });
 
+  it("解梦引导中用户改点「我要抽灵签」→ false（走抽签模块）", () => {
+    expect(
+      shouldSendDreamFastSubAction(
+        [
+          asst("text", "请描述你的梦境内容（包含以下信息，描述越详细越精准）"),
+        ],
+        "我要抽灵签",
+        false,
+      ),
+    ).toBe(false);
+  });
+
   it("markDreamFastWaiting → true", () => {
     expect(shouldSendDreamFastSubAction([], "梦见蛇", true)).toBe(true);
   });

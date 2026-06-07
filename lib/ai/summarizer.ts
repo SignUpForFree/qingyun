@@ -4,8 +4,12 @@ import { getDb } from "@/lib/db/client";
 import { conversations, messages } from "@/lib/db/schema";
 import { chat } from "./client";
 
-export const K_RECENT = 6;
-export const SUMMARIZE_THRESHOLD = 12;
+/** 保留进 prompt 的完整对话轮数（1 轮 = 1 条 user + 1 条 assistant） */
+export const MEMORY_ROUNDS = 10;
+/** 最近原文条数（user/assistant 各算 1 条） */
+export const K_RECENT = MEMORY_ROUNDS * 2;
+/** 消息总数达到该值后触发摘要，更早内容压进 conversations.summary */
+export const SUMMARIZE_THRESHOLD = K_RECENT + 4;
 export const SUMMARIZE_INTERVAL = 4;
 
 const SUMMARIZER_PROMPT = `你是对话摘要助手。用 80 字以内中文，总结这段对话的关键事实和未决问题。
@@ -15,7 +19,7 @@ const SUMMARIZER_PROMPT = `你是对话摘要助手。用 80 字以内中文，�
 export type SummarizeResult = "ok" | "skipped" | "error";
 
 /**
- * 触发对话摘要（K_RECENT=6 / 阈值=12 / 间隔=4）
+ * 触发对话摘要（MEMORY_ROUNDS=10 / K_RECENT=20 / 阈值=24 / 间隔=4）
  *
  * - 消息总数 < 阈值 → "skipped"
  * - 否则取前 N-K 条压成摘要写到 conversations.summary

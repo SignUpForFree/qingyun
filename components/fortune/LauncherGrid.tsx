@@ -18,8 +18,7 @@ const LAUNCHERS: ReadonlyArray<Launcher> = [
  * 4 入口跳转 grid (M4.3 + M4.27, image2)
  *
  * 4×1 横列：抽签 / 解梦 / 八字 / 测算
- * 每个 cell href=/chat?intent=<intent>，直接跳到 chat 页带意图，让 router
- * 自动分发到对应 sub-action。
+ * href=/chat?intent=…：续最近会话看历史，并在该会话内 auto-send 开场触发功能。
  *
  * M4.27 把单字 emoji 替换为自画 SVG（FunctionIcon），统一线稿风。
  */

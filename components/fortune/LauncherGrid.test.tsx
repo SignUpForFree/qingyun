@@ -34,8 +34,7 @@ describe("LauncherGrid (M4.3)", () => {
       ["meihua", "/chat?intent=meihua"],
     ];
     for (const [intent, href] of cases) {
-      const a = screen.getByTestId(`launcher-${intent}`);
-      expect(a).toHaveAttribute("href", href);
+      expect(screen.getByTestId(`launcher-${intent}`)).toHaveAttribute("href", href);
     }
   });
 
