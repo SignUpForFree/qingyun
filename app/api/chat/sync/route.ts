@@ -1,14 +1,12 @@
 import { z } from "zod";
-import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db/client";
-import { conversations, messages } from "@/lib/db/schema";
 import { ensureUserId } from "@/lib/auth/session";
 import { classifyIntent } from "@/lib/ai/intent-classifier";
 import { checkRateLimit } from "@/lib/ai/check-rate-limit";
 import { formatRateLimitDeniedMessage } from "@/lib/ai/rate-limit";
 import { guardTexts } from "@/lib/safety/guard";
 import { syncChatReply } from "@/lib/chat/sync-reply";
+import { prepareSyncTurn, ConversationNotOwnedError } from "@/lib/chat/conversations-repo";
 import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import type { Intent } from "@/types/domain";
 
@@ -64,41 +62,13 @@ export async function POST(req: Request) {
     });
   }
 
-  const db = getDb();
-  let convId = incomingConvId ?? null;
-  if (convId) {
-    const owned = await db
-      .select({ id: conversations.id })
-      .from(conversations)
-      .where(and(eq(conversations.id, convId), eq(conversations.user_id, userId)))
-      .limit(1);
-    if (!owned[0]) {
-      return jsonError("会话不存在", 404);
-    }
-  } else {
-    const [created] = await db
-      .insert(conversations)
-      .values({
-        user_id: userId,
-        profile_id: null,
-        title: text.slice(0, 10),
-      })
-      .returning({ id: conversations.id });
-    convId = created?.id ?? null;
-    if (!convId) return jsonError("创建会话失败", 500);
+  let convId: string;
+  try {
+    convId = await prepareSyncTurn(userId, incomingConvId, text, intent);
+  } catch (e) {
+    if (e instanceof ConversationNotOwnedError) return jsonError("会话不存在", 404);
+    return jsonError("创建会话失败", 500);
   }
-
-  await db.insert(messages).values({
-    conversation_id: convId,
-    role: "user",
-    content: text,
-    intent,
-  });
-
-  await db
-    .update(conversations)
-    .set({ last_intent: intent, last_message_at: new Date().toISOString() })
-    .where(eq(conversations.id, convId));
 
   try {
     const result = await syncChatReply({

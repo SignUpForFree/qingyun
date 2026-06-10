@@ -6,6 +6,8 @@ import { fortune } from "./routes/fortune.js";
 import { profiles } from "./routes/profiles.js";
 import { me } from "./routes/me.js";
 import { conversations } from "./routes/conversations.js";
+import { chat } from "./routes/chat.js";
+import { registerMisc } from "./routes/misc.js";
 
 /**
  * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
@@ -16,7 +18,7 @@ import { conversations } from "./routes/conversations.js";
  *
  * 启动：pnpm --filter @qingyun/api dev
  */
-const app = new Hono<{ Variables: { userId: string } }>();
+const app = new Hono();
 
 app.get("/api/healthz", (c) => c.json({ ok: true, service: "qingyun-api", ts: Date.now() }));
 
@@ -31,6 +33,8 @@ app.route("/api/fortune", fortune);
 app.route("/api/me/profiles", profiles);
 app.route("/api/me", me);
 app.route("/api/chat/conversations", conversations);
+app.route("/api/chat", chat);
+registerMisc(app);
 
 /**
  * 统一流式协议演示端点：证明同一事件流可同时喂 H5(SSE) 与小程序(NDJSON)。
