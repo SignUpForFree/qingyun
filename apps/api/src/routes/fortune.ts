@@ -2,6 +2,11 @@ import { Hono } from "hono";
 import { fetchTodayFortune, NoDefaultProfileError } from "@/lib/fortune/fetch-today";
 import { fetchWeeklyFortune } from "@/lib/fortune/fetch-weekly";
 import { fetchMonthlyFortune } from "@/lib/fortune/fetch-monthly";
+import {
+  handleTodayRegenerate,
+  handleWeeklyRegenerate,
+  handleMonthlyRegenerate,
+} from "@/lib/fortune/handlers/regenerate";
 import { ensureUserId } from "../auth.js";
 
 /**
@@ -86,3 +91,9 @@ fortune.get("/monthly", (c) => {
     throw e;
   }
 });
+
+// ── reading SWR 升级（fallback → AI），核心逻辑复用 @qingyun/core handler ──
+// ensureUserId(c) 铸/取 cookie；handler 返回标准 Response 直接透传。
+fortune.post("/today/regenerate", (c) => handleTodayRegenerate(c.req.raw, ensureUserId(c)));
+fortune.post("/weekly/regenerate", (c) => handleWeeklyRegenerate(c.req.raw, ensureUserId(c)));
+fortune.post("/monthly/regenerate", (c) => handleMonthlyRegenerate(c.req.raw, ensureUserId(c)));
