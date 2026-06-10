@@ -11,6 +11,7 @@ import { account } from "./routes/account.js";
 import { phone } from "./routes/phone.js";
 import { authRoutes } from "./routes/auth.js";
 import { registerMisc } from "./routes/misc.js";
+import { registerBinary } from "./routes/binary.js";
 
 /**
  * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
@@ -41,6 +42,7 @@ app.route("/api/chat/conversations", conversations);
 app.route("/api/chat", chat);
 app.route("/api/auth", authRoutes);
 registerMisc(app);
+registerBinary(app);
 
 /**
  * 统一流式协议演示端点：证明同一事件流可同时喂 H5(SSE) 与小程序(NDJSON)。
