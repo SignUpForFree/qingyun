@@ -7,6 +7,9 @@ import { profiles } from "./routes/profiles.js";
 import { me } from "./routes/me.js";
 import { conversations } from "./routes/conversations.js";
 import { chat } from "./routes/chat.js";
+import { account } from "./routes/account.js";
+import { phone } from "./routes/phone.js";
+import { authRoutes } from "./routes/auth.js";
 import { registerMisc } from "./routes/misc.js";
 
 /**
@@ -31,9 +34,12 @@ app.get("/api/me/ping", (c) => {
 // ── 已平移业务路由（复用 @qingyun/core）──
 app.route("/api/fortune", fortune);
 app.route("/api/me/profiles", profiles);
+app.route("/api/me/account", account);
+app.route("/api/me/phone", phone);
 app.route("/api/me", me);
 app.route("/api/chat/conversations", conversations);
 app.route("/api/chat", chat);
+app.route("/api/auth", authRoutes);
 registerMisc(app);
 
 /**

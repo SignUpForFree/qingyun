@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { eq } from "drizzle-orm";
 import { requireUserId, UnauthenticatedError } from "@/lib/auth/session";
 import { verifyOtp } from "@/lib/auth/phone-otp";
-import { getDb } from "@/lib/db/client";
-import { phoneBind } from "@/lib/db/schema";
+import { bindPhone, PhoneAlreadyBoundError } from "@/lib/auth/phone-bind";
 
 /**
  * POST /api/me/phone/change — 校验 OTP 并 upsert phone_bind
@@ -55,33 +53,11 @@ export async function POST(req: Request): Promise<Response> {
       );
     }
 
-    const db = getDb();
-    const now = new Date().toISOString();
     try {
-      const [existing] = await db
-        .select()
-        .from(phoneBind)
-        .where(eq(phoneBind.user_id, userId))
-        .limit(1);
-      if (existing) {
-        await db
-          .update(phoneBind)
-          .set({ phone_e164: phone, last_changed_at: now })
-          .where(eq(phoneBind.user_id, userId));
-      } else {
-        await db.insert(phoneBind).values({
-          user_id: userId,
-          phone_e164: phone,
-          bound_at: now,
-        });
-      }
+      await bindPhone(userId, phone);
     } catch (e) {
-      // phone_e164 全局 unique → 已被另一用户绑定
-      if (e instanceof Error && /UNIQUE|constraint/i.test(e.message)) {
-        return NextResponse.json(
-          { error: "phone_already_bound" },
-          { status: 409 },
-        );
+      if (e instanceof PhoneAlreadyBoundError) {
+        return NextResponse.json({ error: "phone_already_bound" }, { status: 409 });
       }
       throw e;
     }

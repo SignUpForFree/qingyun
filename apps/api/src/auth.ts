@@ -47,6 +47,17 @@ export function ensureUserId(c: Context): string {
   return fresh;
 }
 
+/** 显式写 qy_uid 会话 cookie（登录成功后用，等价单体 setSessionCookie）。 */
+export function setSession(c: Context, userId: string): void {
+  setCookie(c, SESSION_COOKIE_KEY, userId, {
+    httpOnly: true,
+    sameSite: "Lax",
+    secure: shouldSecureCookie(),
+    maxAge: ONE_YEAR_SECONDS,
+    path: "/",
+  });
+}
+
 /** 强制登录 middleware：未登录 → 401 JSON。把 userId 存入 c.set("userId") */
 export const requireAuth: MiddlewareHandler = async (c, next) => {
   const userId = resolveUserId(c);

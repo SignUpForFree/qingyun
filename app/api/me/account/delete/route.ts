@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { ensureUserId } from "@/lib/auth/session";
 import { SESSION_COOKIE_KEY } from "@/lib/auth/cookie-keys";
-import { getDb } from "@/lib/db/client";
-import { users } from "@/lib/db/schema";
+import { deleteAccount } from "@/lib/account/repo";
 import { reportError } from "@/lib/observability/sentry";
 
 /**
@@ -44,10 +42,9 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   const userId = await ensureUserId();
-  const db = getDb();
 
   try {
-    db.delete(users).where(eq(users.id, userId)).run();
+    deleteAccount(userId);
   } catch (e) {
     reportError(e, { route: "/api/me/account/delete", userId });
     return NextResponse.json({ error: "delete_failed" }, { status: 500 });
