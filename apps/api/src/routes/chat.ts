@@ -11,12 +11,51 @@ import {
   ConversationNotOwnedError,
 } from "@/lib/chat/conversations-repo";
 import { checkHardBlock } from "@/lib/safety/guard-result";
+import { buildChatStream, parseIntentQuery, prepareChatTurn } from "@/lib/chat/turn";
+import { ensureUserWithPlaceholderProfile } from "@/lib/auth/ensure-placeholder-profile";
 import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import type { Intent } from "@/types/domain";
-import { ensureUserId } from "../auth.js";
+import { ensureUserId, resolveUserId, serializeSessionCookie } from "../auth.js";
 
-/** /api/chat 下的非流式端点（set-profile + sync）。流式 /api/chat 见 routes/chat-stream。 */
+/** /api/chat 下的端点：流式 POST /（SSE）+ 非流式 set-profile / sync。 */
 export const chat = new Hono();
+
+/**
+ * POST /api/chat — SSE 流式对话（平移自单体 app/api/chat）。
+ *
+ * 复用 @qingyun/core lib/chat/turn：prepareChatTurn → buildChatStream。
+ * 匿名首访需铸 uid，流式端点返回裸 Response（绕过 Hono context），故 Set-Cookie 手动塞。
+ */
+chat.post("/", async (c) => {
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    return c.json({ error: "请求体不是合法 JSON" }, 400);
+  }
+
+  const existing = resolveUserId(c);
+  const userId = existing ?? crypto.randomUUID();
+  // dev 自愈：cookie 有 uid 但 db 没该 user（db:reset 后旧 qy_uid）或匿名首访，
+  // 先幂等 bootstrap 占位 user/profile，避免 conversations FK 500（与单体 ensureUserId 一致）。
+  // 生产态不落库：/api/chat 由 middleware 保证已登录真实用户。
+  if (process.env.NODE_ENV !== "production") {
+    ensureUserWithPlaceholderProfile(userId);
+  }
+  const overrideIntent = parseIntentQuery(new URL(c.req.url).searchParams.get("intent"));
+  const prep = await prepareChatTurn(userId, raw, overrideIntent);
+  if (!prep.ok) {
+    return new Response(JSON.stringify(prep.body), {
+      status: prep.status,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const { stream, headers } = buildChatStream(prep);
+  const respHeaders = new Headers(headers);
+  if (!existing) respHeaders.append("Set-Cookie", serializeSessionCookie(userId));
+  return new Response(stream, { headers: respHeaders });
+});
 
 const setProfileSchema = z.object({
   conversationId: z.string().min(1),

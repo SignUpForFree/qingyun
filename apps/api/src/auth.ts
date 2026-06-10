@@ -58,6 +58,23 @@ export function setSession(c: Context, userId: string): void {
   });
 }
 
+/**
+ * 序列化一个 qy_uid 会话 cookie 字符串（用于直接返回 new Response(stream) 的流式端点）：
+ * setCookie(c,…) 只写 Hono context，而流式路由返回的是裸 Response，context 头会丢，
+ * 因此需要把 Set-Cookie 手动塞进流式响应头。
+ */
+export function serializeSessionCookie(userId: string): string {
+  const parts = [
+    `${SESSION_COOKIE_KEY}=${userId}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${ONE_YEAR_SECONDS}`,
+  ];
+  if (shouldSecureCookie()) parts.push("Secure");
+  return parts.join("; ");
+}
+
 /** 强制登录 middleware：未登录 → 401 JSON。把 userId 存入 c.set("userId") */
 export const requireAuth: MiddlewareHandler = async (c, next) => {
   const userId = resolveUserId(c);

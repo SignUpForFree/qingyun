@@ -10,8 +10,10 @@ vi.mock("@/lib/ai/check-rate-limit", () => ({
   checkRateLimit: vi.fn(async () => ({ allowed: true, used: 0, limit: 30 })),
 }));
 
-vi.mock("@/lib/safety/guard", () => ({
-  guardTexts: vi.fn(() => null),
+// 安全检测自重构后收敛到 core 的 checkHardBlock（prepareChatTurn 内调用），
+// 不再走 route 层的 guardTexts。
+vi.mock("@/lib/safety/guard-result", () => ({
+  checkHardBlock: vi.fn(() => null),
 }));
 
 vi.mock("@/lib/ai/intent-classifier", () => ({
@@ -240,13 +242,16 @@ describe("POST /api/chat — M2.15 SSE 路由", () => {
     expect(res.headers.get("content-type")).toMatch(/application\/json/);
   });
 
-  it("安全词 guard 拦截 → 不进 SSE", async () => {
-    const { guardTexts } = await import("@/lib/safety/guard");
-    (guardTexts as unknown as { mockReturnValueOnce: (v: unknown) => void }).mockReturnValueOnce(
-      new Response(JSON.stringify({ error: "blocked" }), {
-        status: 422,
-        headers: { "content-type": "application/json" },
-      }),
+  it("安全词 hard 拦截 → 400 JSON，不进 SSE", async () => {
+    const { checkHardBlock } = await import("@/lib/safety/guard-result");
+    (checkHardBlock as unknown as { mockReturnValueOnce: (v: unknown) => void }).mockReturnValueOnce(
+      {
+        error: "blocked",
+        code: "CONTENT_BLOCKED",
+        safetyLevel: "hard",
+        matched: ["x"],
+        retract: { scope: "user_turn" },
+      },
     );
 
     const req = new Request("http://test/api/chat", {
@@ -255,6 +260,7 @@ describe("POST /api/chat — M2.15 SSE 路由", () => {
       body: JSON.stringify({ text: "敏感词" }),
     });
     const res = await POST(req);
-    expect(res.status).toBe(422);
+    expect(res.status).toBe(400);
+    expect(res.headers.get("content-type")).toMatch(/application\/json/);
   });
 });
