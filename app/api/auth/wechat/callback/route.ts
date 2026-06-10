@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
-import crypto from "node:crypto";
-import { and, eq, isNull } from "drizzle-orm";
-
 import {
   verifyState,
   exchangeCodeForToken,
   fetchUserinfo,
   type OAuthTokenResp,
 } from "@/lib/wechat/oauth";
-import { getDb } from "@/lib/db/client";
-import { users, wechatBind, profiles } from "@/lib/db/schema";
+import { wechatOAuthLogin } from "@/lib/wechat/oauth-login";
 import { setSessionCookie } from "@/lib/auth/session";
 
 /**
@@ -61,83 +57,7 @@ export async function GET(req: Request): Promise<NextResponse> {
   }
 
   const info = await fetchUserinfo(token.access_token, token.openid);
-  const db = getDb();
-  const now = new Date().toISOString();
-
-  // 查 wechat_bind 是否已存在（按 openid 唯一）
-  const existing = await db
-    .select()
-    .from(wechatBind)
-    .where(eq(wechatBind.openid, info.openid))
-    .limit(1);
-
-  let userId: string;
-  let isFirstTime = false;
-
-  if (existing[0]) {
-    // Path 5: 老用户 — 同步昵称/头像，更新 last_synced_at
-    userId = existing[0].user_id;
-    await db
-      .update(wechatBind)
-      .set({
-        nickname: info.nickname,
-        avatar_url: info.headimgurl,
-        last_synced_at: now,
-      })
-      .where(eq(wechatBind.user_id, userId));
-    // M1.13 backfill: returning users registered before privacy gate shipped
-    // have privacy_accepted_at = NULL. PIPL §17 ("明确同意") would silently
-    // exclude them from compliance reporting. Stamp `now` only when NULL —
-    // never overwrite an existing acceptance timestamp.
-    await db
-      .update(users)
-      .set({ privacy_accepted_at: now })
-      .where(and(eq(users.id, userId), isNull(users.privacy_accepted_at)));
-  } else {
-    // Path 4: 首次用户 — 建 users + wechat_bind + 默认 profile
-    // Atomic via db.transaction：任一插入失败（FK / 并发 unique violation / 进程崩溃）
-    // 全部回滚，避免孤儿 users 行或缺 profile 的用户破坏 M1.11 onboarding。
-    // 注意：drizzle better-sqlite3 的 transaction 是同步的（底层 better-sqlite3 限制），
-    // callback 不能返回 Promise，所以这里不用 async / await，每条语句用 .run() 立即执行。
-    userId = crypto.randomUUID();
-    db.transaction((tx) => {
-      // M1.13: OAuth completion implies acceptance of privacy policy
-      // (per spec §3.5; /legal/privacy is shown upfront via permission prompt + footer link).
-      tx.insert(users)
-        .values({
-          id: userId,
-          created_at: now,
-          updated_at: now,
-          privacy_accepted_at: now,
-        })
-        .run();
-      tx.insert(wechatBind).values({
-        user_id: userId,
-        openid: info.openid,
-        unionid: info.unionid,
-        nickname: info.nickname,
-        avatar_url: info.headimgurl,
-        raw_userinfo: JSON.stringify(info),
-        bound_at: now,
-        last_synced_at: now,
-      }).run();
-      tx.insert(profiles).values({
-        id: crypto.randomUUID(),
-        user_id: userId,
-        is_default: true,
-        nickname: info.nickname,
-        avatar_url: info.headimgurl,
-        gender: "other",
-        birth_date: "1990-01-01",
-        birth_time: "12:00",
-        birth_calendar: "solar",
-        birth_place: "未填",
-        created_at: now,
-        updated_at: now,
-      }).run();
-    });
-    isFirstTime = true;
-  }
+  const { userId, isFirstTime } = await wechatOAuthLogin(info);
 
   const target = isFirstTime ? "/onboarding" : "/";
   const res = NextResponse.redirect(new URL(target, url), 302);

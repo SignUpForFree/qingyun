@@ -1,9 +1,18 @@
+import crypto from "node:crypto";
 import { Hono } from "hono";
 import { z } from "zod";
 import { sendOtp, verifyOtp, isMockOtpBypass, getFixedOtpCode } from "@/lib/auth/phone-otp";
 import { loginByPhone } from "@/lib/auth/phone-bind";
 import { code2Session, WechatMiniLoginError } from "@/lib/wechat/mini-program";
 import { wechatMiniLogin } from "@/lib/wechat/mini-login";
+import {
+  buildAuthorizeUrl,
+  verifyState,
+  exchangeCodeForToken,
+  fetchUserinfo,
+  type OAuthTokenResp,
+} from "@/lib/wechat/oauth";
+import { wechatOAuthLogin } from "@/lib/wechat/oauth-login";
 import { signJwt } from "@/lib/auth/jwt";
 import { setSession } from "../auth.js";
 
@@ -80,4 +89,46 @@ authRoutes.post("/wechat-mini", async (c) => {
   const { userId, isNew } = await wechatMiniLogin(session, { nickname, avatarUrl });
   const jwt = signJwt({ sub: userId }, { expiresInSec: 30 * 24 * 60 * 60 });
   return c.json({ uid: userId, jwt, isNew });
+});
+
+// 微信网页 OAuth 入口（302 → 微信授权页）
+authRoutes.get("/wechat", (c) => {
+  const nonce = crypto.randomBytes(8).toString("hex");
+  try {
+    return c.redirect(buildAuthorizeUrl(nonce), 302);
+  } catch (err) {
+    return c.json(
+      {
+        error: "wechat_oauth_pending",
+        message: "微信授权暂未开放，请稍后再试",
+        detail: err instanceof Error ? err.message : String(err),
+      },
+      503,
+    );
+  }
+});
+
+// 微信网页 OAuth 回调（验 state → 换 token → userinfo → upsert → 写 cookie 302）
+authRoutes.get("/wechat/callback", async (c) => {
+  const code = c.req.query("code");
+  const state = c.req.query("state");
+  if (!state) return c.text("missing state", 400);
+  if (!code) return c.text("missing code", 400);
+
+  const v = verifyState(state);
+  if (!v.ok) return c.text(`invalid state: ${v.reason}`, 401);
+
+  let token: OAuthTokenResp;
+  try {
+    token = await exchangeCodeForToken(code);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    if (/errcode\s*40029/.test(msg)) return c.redirect("/api/auth/wechat", 302);
+    throw e;
+  }
+
+  const info = await fetchUserinfo(token.access_token, token.openid);
+  const { userId, isFirstTime } = await wechatOAuthLogin(info);
+  setSession(c, userId);
+  return c.redirect(isFirstTime ? "/onboarding" : "/", 302);
 });
