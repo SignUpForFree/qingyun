@@ -2,6 +2,10 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { requireAuth, resolveUserId } from "./auth.js";
 import { makeSink, negotiateFormat, safeEnqueue } from "./stream.js";
+import { fortune } from "./routes/fortune.js";
+import { profiles } from "./routes/profiles.js";
+import { me } from "./routes/me.js";
+import { conversations } from "./routes/conversations.js";
 
 /**
  * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
@@ -21,6 +25,12 @@ app.get("/api/me/ping", (c) => {
   const userId = resolveUserId(c);
   return c.json({ authenticated: Boolean(userId), userId });
 });
+
+// ── 已平移业务路由（复用 @qingyun/core）──
+app.route("/api/fortune", fortune);
+app.route("/api/me/profiles", profiles);
+app.route("/api/me", me);
+app.route("/api/chat/conversations", conversations);
 
 /**
  * 统一流式协议演示端点：证明同一事件流可同时喂 H5(SSE) 与小程序(NDJSON)。

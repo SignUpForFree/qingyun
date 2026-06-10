@@ -9,7 +9,18 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/lib/*": ["../../packages/core/lib/*"],
+      "@qingyun/core/*": ["../../packages/core/lib/*"],
+      "server-only": ["../../packages/core/lib/test-utils/server-only-stub.ts"],
+      "@qingyun/content-safety": ["../../packages/content-safety/src/index.ts"],
+      "@/types/*": ["../../types/*"],
+      "@/db/*": ["../../db/*"],
+      "@/app/*": ["../../app/*"],
+      "@/*": ["../../*"]
+    }
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "../../packages/core/lib/**/*.d.ts"]
 }
