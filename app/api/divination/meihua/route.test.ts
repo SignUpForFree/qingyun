@@ -10,8 +10,8 @@ vi.mock("@/lib/ai/check-rate-limit", () => ({
   checkRateLimit: vi.fn(async () => ({ allowed: true, used: 0, limit: 30 })),
 }));
 
-vi.mock("@/lib/safety/guard", () => ({
-  guardTexts: vi.fn(() => null),
+vi.mock("@/lib/safety/guard-result", () => ({
+  checkHardBlock: vi.fn(() => null),
 }));
 
 vi.mock("@/lib/ai/client", () => ({

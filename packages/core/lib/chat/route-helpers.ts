@@ -18,6 +18,7 @@ import { getDb } from "@/lib/db/client";
 import { conversations } from "@/lib/db/schema";
 import { checkRateLimit } from "@/lib/ai/check-rate-limit";
 import { isAiGatewayConfigured } from "@/lib/ai/gateway";
+import { checkHardBlock } from "@/lib/safety/guard-result";
 import {
   formatRateLimitDeniedMessage,
   type RateLimitIntent,
@@ -28,6 +29,21 @@ type DrizzleDb = ReturnType<typeof getDb>;
 export function jsonError(message: string, status: number): Response {
   return new Response(JSON.stringify({ error: message }), {
     status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+/**
+ * 框架无关的 hard 安全拦截：命中返回 400 Response（含完整 ContentBlockedBody），否则 null。
+ * 等价单体 guardTexts，但返回标准 Response（不依赖 next/server），供 Next 与 Hono 共用。
+ */
+export function guardHardBlock(
+  texts: Record<string, string | null | undefined>,
+): Response | null {
+  const body = checkHardBlock(texts);
+  if (!body) return null;
+  return new Response(JSON.stringify(body), {
+    status: 400,
     headers: { "Content-Type": "application/json" },
   });
 }

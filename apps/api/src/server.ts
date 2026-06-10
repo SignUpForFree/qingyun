@@ -12,6 +12,7 @@ import { phone } from "./routes/phone.js";
 import { authRoutes } from "./routes/auth.js";
 import { registerMisc } from "./routes/misc.js";
 import { registerBinary } from "./routes/binary.js";
+import { divination } from "./routes/divination.js";
 
 /**
  * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
@@ -40,6 +41,7 @@ app.route("/api/me/phone", phone);
 app.route("/api/me", me);
 app.route("/api/chat/conversations", conversations);
 app.route("/api/chat", chat);
+app.route("/api/divination", divination);
 app.route("/api/auth", authRoutes);
 registerMisc(app);
 registerBinary(app);
