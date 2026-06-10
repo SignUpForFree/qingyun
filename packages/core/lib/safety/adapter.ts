@@ -10,7 +10,16 @@ let cached: ContentSafetyChecker | null = null;
 function wordlistDir(): string {
   const fromEnv = process.env.SAFETY_WORDLIST_DIR?.trim();
   if (fromEnv) return path.resolve(fromEnv);
-  return path.join(process.cwd(), "lib/safety/wordlists");
+  // 词库随 lib 迁入 packages/core；兼容旧布局做候选回退（standalone 可用
+  // SAFETY_WORDLIST_DIR 显式指定）。
+  const candidates = [
+    path.join(process.cwd(), "packages/core/lib/safety/wordlists"),
+    path.join(process.cwd(), "lib/safety/wordlists"),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, "manifest.json"))) return dir;
+  }
+  return candidates[0];
 }
 
 function readWordlistFile(name: string): string {

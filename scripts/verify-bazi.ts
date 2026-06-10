@@ -4,10 +4,10 @@
  * 对应 docs/bazi-rules.md §1-§12
  * 直接调用 buildChartV2 + 中间函数，验证每个计算步骤
  */
-import { buildChartV2, type BaziChartV2 } from "../lib/bazi/chart";
-import { computeWuxingCount, computeWuxingStats, applyXchhCorrection, applyWangXiangScaling, applyDayMasterAdjust, computeTenGods, computeStrength, computeYongShenFull, computeTemporaryFortune, type StrengthType, type XchhMatch } from "../lib/bazi/engine";
-import { TEN_STEMS, TWELVE_BRANCHES, wuxingOf, tenGod, tenGodCamp, HIDDEN_STEMS_DETAILED, YUELING_WUXING, WANG_XIANG_COEFF, dayMasterAdjustScore, wangXiangStatus, SHENG_CYCLE, KE_CYCLE, TONGGUAN_MAP, type Stem, type Branch, type Wuxing, type TenGod } from "../lib/bazi/stems-branches";
-import { judgeFortuneLevel, generateAllLabels, type FortuneLevel } from "../lib/bazi/labels";
+import { buildChartV2, type BaziChartV2 } from "../packages/core/lib/bazi/chart";
+import { computeWuxingCount, computeWuxingStats, applyXchhCorrection, applyWangXiangScaling, applyDayMasterAdjust, computeTenGods, computeStrength, computeYongShenFull, computeTemporaryFortune, type StrengthType, type XchhMatch } from "../packages/core/lib/bazi/engine";
+import { TEN_STEMS, TWELVE_BRANCHES, wuxingOf, tenGod, tenGodCamp, HIDDEN_STEMS_DETAILED, YUELING_WUXING, WANG_XIANG_COEFF, dayMasterAdjustScore, wangXiangStatus, SHENG_CYCLE, KE_CYCLE, TONGGUAN_MAP, type Stem, type Branch, type Wuxing, type TenGod } from "../packages/core/lib/bazi/stems-branches";
+import { judgeFortuneLevel, generateAllLabels, type FortuneLevel } from "../packages/core/lib/bazi/labels";
 import type { BuildChartInput } from "../types/domain";
 
 // ── 结果类型 ──

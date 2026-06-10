@@ -1,10 +1,10 @@
 /**
  * 梅花易数验证
  */
-import { castByTime, castByNumbers } from "../lib/meihua/cast";
-import { TRIGRAMS, TRIGRAM_NUMBER, TRIGRAM_WUXING, type Trigram, trigramByNumber } from "../lib/meihua/trigrams";
-import { listHexagrams } from "../lib/meihua/hexagrams";
-import { judgeTiYong } from "../lib/meihua/tiyong";
+import { castByTime, castByNumbers } from "../packages/core/lib/meihua/cast";
+import { TRIGRAMS, TRIGRAM_NUMBER, TRIGRAM_WUXING, type Trigram, trigramByNumber } from "../packages/core/lib/meihua/trigrams";
+import { listHexagrams } from "../packages/core/lib/meihua/hexagrams";
+import { judgeTiYong } from "../packages/core/lib/meihua/tiyong";
 import type { CheckResult } from "./verify-bazi";
 
 function check(id: string, section: string, condition: boolean, passMsg: string, failMsg: string): CheckResult {

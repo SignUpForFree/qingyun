@@ -2,8 +2,8 @@
  * 签文系统验证
  */
 import { SLIPS_V2, type SlipLevel, type SlipReadings } from "../db/seed/slips-v2";
-import { SLIPS_MAX, pickSlip, drawSlip, getSlip, BASE_WEIGHTS, DIVINATION_DIMS, adjustWeights, type DivinationDim } from "../lib/divination/slips";
-import { SLIP_LEVELS } from "../lib/divination/slip-level";
+import { SLIPS_MAX, pickSlip, drawSlip, getSlip, BASE_WEIGHTS, DIVINATION_DIMS, adjustWeights, type DivinationDim } from "../packages/core/lib/divination/slips";
+import { SLIP_LEVELS } from "../packages/core/lib/divination/slip-level";
 import type { CheckResult } from "./verify-bazi";
 
 function check(id: string, section: string, condition: boolean, passMsg: string, failMsg: string): CheckResult {

@@ -1,0 +1,10 @@
+{
+  "name": "@qingyun/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "福小运业务内核：bazi/meihua/divination/fortune/ai/db/auth/profile/memory 等，供 apps/web 与 apps/api 复用",
+  "exports": {
+    "./*": "./lib/*"
+  }
+}

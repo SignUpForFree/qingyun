@@ -5,11 +5,19 @@ import path from "node:path";
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "."),
-      "@qingyun/content-safety": path.resolve(__dirname, "packages/content-safety/src/index.ts"),
-      "server-only": path.resolve(__dirname, "lib/test-utils/server-only-stub.ts"),
-    },
+    alias: [
+      // 顺序敏感：更具体的 @/lib 必须排在 catch-all @ 之前
+      { find: /^@\/lib\//, replacement: path.resolve(__dirname, "packages/core/lib") + "/" },
+      {
+        find: "@qingyun/content-safety",
+        replacement: path.resolve(__dirname, "packages/content-safety/src/index.ts"),
+      },
+      {
+        find: "server-only",
+        replacement: path.resolve(__dirname, "packages/core/lib/test-utils/server-only-stub.ts"),
+      },
+      { find: /^@\//, replacement: path.resolve(__dirname, ".") + "/" },
+    ],
   },
   test: {
     environment: "jsdom",

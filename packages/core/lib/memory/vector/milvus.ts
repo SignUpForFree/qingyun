@@ -48,8 +48,9 @@ class MilvusVectorStore implements VectorStore {
     if (this.client) return this.client;
     const cfg = getMilvusConfig();
     if (!cfg) throw new Error("MILVUS_ADDRESS 未配置");
-    // 变量 specifier → tsc 不解析（any），避免未安装 SDK 时编译失败
-    const mod: any = await import(SDK_SPECIFIER);
+    // 变量 specifier + ignore 魔法注释 → tsc/bundler 都不解析，未安装 SDK 时
+    // 编译与 next build 均不报错；运行时缺失由 LazyMilvusStore 捕获降级内存库
+    const mod: any = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ SDK_SPECIFIER);
     const MilvusClient = mod.MilvusClient ?? mod.default?.MilvusClient;
     this.client = new MilvusClient({
       address: cfg.address,
@@ -64,7 +65,7 @@ class MilvusVectorStore implements VectorStore {
   async ensureReady(dim: number): Promise<void> {
     if (this.ready) return;
     const client = await this.getClient();
-    const mod: any = await import(SDK_SPECIFIER);
+    const mod: any = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ SDK_SPECIFIER);
     const DataType = mod.DataType ?? mod.default?.DataType;
 
     const has = await client.hasCollection({ collection_name: this.collection });

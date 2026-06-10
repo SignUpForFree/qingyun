@@ -9,7 +9,7 @@
  *   1. P1 阶段：观察 lunar-javascript 自洽输出（已写到 bazi-test-cases.md）
  *   2. P2/P3 阶段：用户拿到权威 App 排盘后，diff 对照差异点
  */
-import { buildChart } from "../lib/bazi/chart";
+import { buildChart } from "../packages/core/lib/bazi/chart";
 import type { BuildChartInput } from "../types/domain";
 
 interface NamedCase {

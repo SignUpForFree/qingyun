@@ -19,6 +19,8 @@
       }
     ],
     "paths": {
+      "@/lib/*": ["./packages/core/lib/*"],
+      "@qingyun/core/*": ["./packages/core/lib/*"],
       "@/*": ["./*"],
       "@qingyun/content-safety": ["./packages/content-safety/src/index.ts"]
     }

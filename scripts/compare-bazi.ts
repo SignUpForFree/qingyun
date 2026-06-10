@@ -5,11 +5,11 @@
  *
  * 用法：npx tsx scripts/compare-bazi.ts
  */
-import { buildChartV2 } from "../lib/bazi/chart";
-import type { BaziChartV2 } from "../lib/bazi/chart";
+import { buildChartV2 } from "../packages/core/lib/bazi/chart";
+import type { BaziChartV2 } from "../packages/core/lib/bazi/chart";
 import type { BuildChartInput } from "../types/domain";
-import type { Stem, Branch } from "../lib/bazi/stems-branches";
-import { toSolarTrueTime } from "../lib/bazi/solar-time";
+import type { Stem, Branch } from "../packages/core/lib/bazi/stems-branches";
+import { toSolarTrueTime } from "../packages/core/lib/bazi/solar-time";
 
 // ─── 配置 ───
 const COUNT = 100;

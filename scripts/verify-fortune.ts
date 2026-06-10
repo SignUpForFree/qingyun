@@ -1,14 +1,14 @@
 /**
  * 每日运势 + 解梦输入 验证
  */
-import { dreamInputSchema, buildEmotionHint, DREAM_EMOTIONS } from "../lib/divination/dream-parser";
-import { computeDaily7, DAILY_7_DIMS, type DimensionScores7, type Daily7Result } from "../lib/fortune/daily-7dim";
-import { computeAttributes, type Attributes } from "../lib/fortune/attributes";
-import { pickOneLiner7 } from "../lib/fortune/one-liner";
-import { sanitizeAiOutput } from "../lib/ai/output-sanitizer";
-import { guardTexts } from "../lib/safety/guard";
-import { buildChartV2 } from "../lib/bazi/chart";
-import { getDayPillar } from "../lib/bazi/today";
+import { dreamInputSchema, buildEmotionHint, DREAM_EMOTIONS } from "../packages/core/lib/divination/dream-parser";
+import { computeDaily7, DAILY_7_DIMS, type DimensionScores7, type Daily7Result } from "../packages/core/lib/fortune/daily-7dim";
+import { computeAttributes, type Attributes } from "../packages/core/lib/fortune/attributes";
+import { pickOneLiner7 } from "../packages/core/lib/fortune/one-liner";
+import { sanitizeAiOutput } from "../packages/core/lib/ai/output-sanitizer";
+import { guardTexts } from "../packages/core/lib/safety/guard";
+import { buildChartV2 } from "../packages/core/lib/bazi/chart";
+import { getDayPillar } from "../packages/core/lib/bazi/today";
 import type { CheckResult } from "./verify-bazi";
 
 function check(id: string, section: string, condition: boolean, passMsg: string, failMsg: string): CheckResult {
