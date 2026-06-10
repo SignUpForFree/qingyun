@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-05-20T09-15-03-485Z",
+  "layer": "2",
+  "summary": {
+    "pass": 11,
+    "fail": 0,
+    "warn": 0,
+    "total": 11
+  },
+  "results": [
+    {
+      "id": "api-healthz",
+      "section": "healthz",
+      "verdict": "PASS",
+      "detail": "healthz=200 body={\"ok\":true,\"service\":\"qingyun-ai\",\"time\":\"2026-05-"
+    },
+    {
+      "id": "api-chat-no-auth",
+      "section": "chat",
+      "verdict": "PASS",
+      "detail": "chat无认证=401"
+    },
+    {
+      "id": "api-qianwen-no-auth",
+      "section": "签文",
+      "verdict": "PASS",
+      "detail": "签文无认证=401"
+    },
+    {
+      "id": "api-bazi-no-auth",
+      "section": "八字",
+      "verdict": "PASS",
+      "detail": "八字无认证=401"
+    },
+    {
+      "id": "api-meihua-no-auth",
+      "section": "梅花",
+      "verdict": "PASS",
+      "detail": "梅花无认证=401"
+    },
+    {
+      "id": "api-dream-validation",
+      "section": "解梦",
+      "verdict": "PASS",
+      "detail": "解梦短文本=401"
+    },
+    {
+      "id": "api-fortune-today",
+      "section": "运势",
+      "verdict": "PASS",
+      "detail": "运势today=401"
+    },
+    {
+      "id": "api-explain-no-msgid",
+      "section": "签文解读",
+      "verdict": "PASS",
+      "detail": "解读缺messageId=401"
+    },
+    {
+      "id": "api-slip-image",
+      "section": "签图",
+      "verdict": "PASS",
+      "detail": "签图#1=401 type=application/json"
+    },
+    {
+      "id": "api-profiles-no-auth",
+      "section": "档案",
+      "verdict": "PASS",
+      "detail": "档案无认证=401"
+    },
+    {
+      "id": "api-otp-invalid-phone",
+      "section": "OTP",
+      "verdict": "PASS",
+      "detail": "非法手机号=400"
+    }
+  ]
+}

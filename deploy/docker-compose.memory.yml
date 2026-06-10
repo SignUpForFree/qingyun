@@ -1,0 +1,94 @@
+# 长期记忆向量栈：Milvus standalone（etcd + minio + milvus）+ TEI embedding(bge-m3)
+#
+# 用法（与主应用 docker-compose.yml 并存，建议同机同网）：
+#   docker compose -f deploy/docker-compose.memory.yml up -d
+#
+# 然后在主应用 .env.prod 配置（见 .env.prod.example 的「长期记忆」段）：
+#   MEMORY_ENABLED=1
+#   MILVUS_ADDRESS=milvus-standalone:19530   # 同 compose network；跨 compose 用宿主机 IP:19530
+#   MILVUS_COLLECTION=qingyun_memory
+#   EMBEDDING_KIND=tei
+#   EMBEDDING_BASE_URL=http://embedding:8080  # 跨 compose 用宿主机 IP:8080
+#   EMBEDDING_MODEL=bge-m3
+#   EMBEDDING_DIM=1024
+#
+# 资源：Milvus standalone 建议预留 ≥4G 内存；TEI(bge-m3) CPU 版约 2G。
+
+services:
+  etcd:
+    container_name: qingyun-milvus-etcd
+    image: quay.io/coreos/etcd:v3.5.16
+    restart: unless-stopped
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    volumes:
+      - ./data/milvus/etcd:/etcd
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    networks:
+      - memory-net
+
+  minio:
+    container_name: qingyun-milvus-minio
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    restart: unless-stopped
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - ./data/milvus/minio:/minio_data
+    command: minio server /minio_data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - memory-net
+
+  milvus-standalone:
+    container_name: qingyun-milvus
+    image: milvusdb/milvus:v2.5.4
+    restart: unless-stopped
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    volumes:
+      - ./data/milvus/milvus:/var/lib/milvus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 3
+    ports:
+      # 跨 compose / 外部访问用；同 compose 内服务直接用 milvus-standalone:19530
+      - "19530:19530"
+      - "9091:9091"
+    depends_on:
+      - etcd
+      - minio
+    networks:
+      - memory-net
+
+  embedding:
+    container_name: qingyun-embedding
+    # HuggingFace text-embeddings-inference，CPU 版镜像；GPU 机器换 ghcr.io/.../text-embeddings-inference:1.x
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.5
+    restart: unless-stopped
+    command: ["--model-id", "BAAI/bge-m3"]
+    environment:
+      - HF_HUB_ENABLE_HF_TRANSFER=0
+    volumes:
+      - ./data/embedding:/data
+    ports:
+      - "8080:8080"
+    networks:
+      - memory-net
+
+networks:
+  memory-net:
+    driver: bridge

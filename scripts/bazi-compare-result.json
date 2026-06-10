@@ -1,0 +1,4785 @@
+{
+  "summary": {
+    "total": 100,
+    "errors": 2,
+    "pillarMatch": 47,
+    "pillarFail": 51,
+    "pillarUnparsed": 0,
+    "tenGodMatch": 47,
+    "tenGodFail": 0,
+    "pillarMatchRate": "48.0%",
+    "tenGodMatchRate": "100.0%"
+  },
+  "results": [
+    {
+      "input": {
+        "year": 2004,
+        "month": 7,
+        "day": 21,
+        "hour": 13,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲申",
+        "month": "辛未",
+        "day": "辛丑",
+        "hour": "甲午"
+      },
+      "remote": {
+        "year": "甲申",
+        "month": "辛未",
+        "day": "辛丑",
+        "hour": "乙未"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正财",
+        "month": "比肩",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "泉中水",
+        "路旁土",
+        "壁上土",
+        "沙中金"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 2,
+        "水": 0,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 7,
+        "day": 12,
+        "hour": 16,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "丁卯",
+        "hour": "戊申"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "丁卯",
+        "hour": "戊申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "七杀",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "杨柳木",
+        "炉中火",
+        "大驿土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1993,
+        "month": 9,
+        "day": 13,
+        "hour": 22,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸酉",
+        "month": "辛酉",
+        "day": "丁酉",
+        "hour": "辛亥"
+      },
+      "remote": {
+        "year": "癸酉",
+        "month": "辛酉",
+        "day": "丁酉",
+        "hour": "辛亥"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "偏财",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "剑锋金",
+        "石榴木",
+        "山下火",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 5,
+        "木": 0,
+        "水": 2,
+        "火": 1,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1982,
+        "month": 11,
+        "day": 29,
+        "hour": 2,
+        "gender": "male"
+      },
+      "local": {
+        "year": "壬戌",
+        "month": "辛亥",
+        "day": "丙辰",
+        "hour": "己丑"
+      },
+      "remote": {
+        "year": "壬戌",
+        "month": "辛亥",
+        "day": "丙辰",
+        "hour": "己丑"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "正财",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "正财",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大海水",
+        "钗钏金",
+        "沙中土",
+        "霹雳火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 0,
+        "水": 2,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1975,
+        "month": 5,
+        "day": 7,
+        "hour": 1,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙卯",
+        "month": "辛巳",
+        "day": "癸丑",
+        "hour": "壬子"
+      },
+      "remote": {
+        "year": "乙卯",
+        "month": "辛巳",
+        "day": "癸丑",
+        "hour": "癸丑"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "偏印",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "白蜡金",
+        "桑柘木",
+        "桑柘木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 3,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1975,
+        "month": 3,
+        "day": 27,
+        "hour": 20,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙卯",
+        "month": "己卯",
+        "day": "壬申",
+        "hour": "庚戌"
+      },
+      "remote": {
+        "year": "乙卯",
+        "month": "己卯",
+        "day": "壬申",
+        "hour": "庚戌"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "正官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "正官",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "城墙土",
+        "剑锋金",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 3,
+        "水": 1,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1995,
+        "month": 6,
+        "day": 5,
+        "hour": 23,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "辛巳",
+        "day": "丁卯",
+        "hour": "辛亥"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "辛巳",
+        "day": "丁卯",
+        "hour": "庚子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "偏财",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "白蜡金",
+        "炉中火",
+        "壁上土"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 2,
+        "火": 2,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1964,
+        "month": 10,
+        "day": 21,
+        "hour": 19,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲辰",
+        "month": "甲戌",
+        "day": "癸卯",
+        "hour": "辛酉"
+      },
+      "remote": {
+        "year": "甲辰",
+        "month": "甲戌",
+        "day": "癸卯",
+        "hour": "壬戌"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "劫财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "山头火",
+        "金箔金",
+        "大海水"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 3,
+        "水": 1,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1995,
+        "month": 9,
+        "day": 13,
+        "hour": 21,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "乙酉",
+        "day": "丁未",
+        "hour": "庚戌"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "乙酉",
+        "day": "丁未",
+        "hour": "辛亥"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "泉中水",
+        "天河水",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 1,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1991,
+        "month": 9,
+        "day": 29,
+        "hour": 14,
+        "gender": "female"
+      },
+      "local": {
+        "year": "辛未",
+        "month": "丁酉",
+        "day": "壬寅",
+        "hour": "丁未"
+      },
+      "remote": {
+        "year": "辛未",
+        "month": "丁酉",
+        "day": "壬寅",
+        "hour": "丁未"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正财",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "正财",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "路旁土",
+        "山下火",
+        "金箔金",
+        "天河水"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 1,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1963,
+        "month": 11,
+        "day": 27,
+        "hour": 15,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸卯",
+        "month": "癸亥",
+        "day": "甲戌",
+        "hour": "辛未"
+      },
+      "remote": {
+        "year": "癸卯",
+        "month": "癸亥",
+        "day": "甲戌",
+        "hour": "壬申"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正印",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "正印",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "金箔金",
+        "大海水",
+        "山头火",
+        "剑锋金"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 3,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1995,
+        "month": 4,
+        "day": 11,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "庚辰",
+        "day": "壬申",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "庚辰",
+        "day": "壬申",
+        "hour": "壬寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "偏印",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "白蜡金",
+        "剑锋金",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 3,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 2005,
+        "month": 9,
+        "day": 10,
+        "hour": 23,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙酉",
+        "month": "乙酉",
+        "day": "丁酉",
+        "hour": "辛亥"
+      },
+      "remote": {
+        "year": "乙酉",
+        "month": "乙酉",
+        "day": "丁酉",
+        "hour": "庚子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "泉中水",
+        "泉中水",
+        "山下火",
+        "壁上土"
+      ],
+      "localWuxing": {
+        "金": 4,
+        "木": 2,
+        "水": 1,
+        "火": 1,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1985,
+        "month": 11,
+        "day": 13,
+        "hour": 10,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙丑",
+        "month": "丁亥",
+        "day": "丙辰",
+        "hour": "癸巳"
+      },
+      "remote": {
+        "year": "乙丑",
+        "month": "丁亥",
+        "day": "丙辰",
+        "hour": "癸巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "劫财",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "海中金",
+        "屋上土",
+        "沙中土",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 1,
+        "水": 2,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1978,
+        "month": 2,
+        "day": 15,
+        "hour": 21,
+        "gender": "male"
+      },
+      "local": {
+        "year": "戊午",
+        "month": "甲寅",
+        "day": "戊申",
+        "hour": "壬戌"
+      },
+      "remote": {
+        "year": "戊午",
+        "month": "甲寅",
+        "day": "戊申",
+        "hour": "癸亥"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "七杀",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天上火",
+        "大溪水",
+        "大驿土",
+        "大海水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 1,
+        "火": 1,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1985,
+        "month": 7,
+        "day": 15,
+        "hour": 4,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙丑",
+        "month": "癸未",
+        "day": "乙卯",
+        "hour": "戊寅"
+      },
+      "remote": {
+        "year": "乙丑",
+        "month": "癸未",
+        "day": "乙卯",
+        "hour": "戊寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "偏印",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "海中金",
+        "杨柳木",
+        "大溪水",
+        "城墙土"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 4,
+        "水": 1,
+        "火": 0,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1995,
+        "month": 8,
+        "day": 11,
+        "hour": 17,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "甲申",
+        "day": "甲戌",
+        "hour": "壬申"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "甲申",
+        "day": "甲戌",
+        "hour": "癸酉"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "比肩",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "泉中水",
+        "山头火",
+        "剑锋金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 3,
+        "水": 2,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1967,
+        "month": 5,
+        "day": 20,
+        "hour": 8,
+        "gender": "male"
+      },
+      "local": {
+        "year": "丁未",
+        "month": "乙巳",
+        "day": "甲申",
+        "hour": "戊辰"
+      },
+      "remote": {
+        "year": "丁未",
+        "month": "乙巳",
+        "day": "甲申",
+        "hour": "戊辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "劫财",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "天河水",
+        "佛灯火",
+        "泉中水",
+        "大林木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 0,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1970,
+        "month": 7,
+        "day": 13,
+        "hour": 23,
+        "gender": "male"
+      },
+      "local": {
+        "year": "庚戌",
+        "month": "癸未",
+        "day": "甲午",
+        "hour": "乙亥"
+      },
+      "remote": {
+        "year": "庚戌",
+        "month": "癸未",
+        "day": "甲午",
+        "hour": "甲子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "正印",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "正印",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "杨柳木",
+        "沙中金",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 2,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1999,
+        "month": 8,
+        "day": 19,
+        "hour": 23,
+        "gender": "female"
+      },
+      "local": {
+        "year": "己卯",
+        "month": "壬申",
+        "day": "癸卯",
+        "hour": "癸亥"
+      },
+      "remote": {
+        "year": "己卯",
+        "month": "壬申",
+        "day": "癸卯",
+        "hour": "壬子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "劫财",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "劫财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "城墙土",
+        "剑锋金",
+        "金箔金",
+        "桑柘木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 4,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1974,
+        "month": 10,
+        "day": 28,
+        "hour": 10,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲寅",
+        "month": "甲戌",
+        "day": "壬寅",
+        "hour": "乙巳"
+      },
+      "remote": {
+        "year": "甲寅",
+        "month": "甲戌",
+        "day": "壬寅",
+        "hour": "乙巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "食神",
+        "month": "食神",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "食神",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "山头火",
+        "金箔金",
+        "佛灯火"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 5,
+        "水": 1,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1961,
+        "month": 10,
+        "day": 6,
+        "hour": 4,
+        "gender": "female"
+      },
+      "local": {
+        "year": "辛丑",
+        "month": "丁酉",
+        "day": "壬申",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "辛丑",
+        "month": "丁酉",
+        "day": "壬申",
+        "hour": "壬寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正财",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "正财",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "壁上土",
+        "山下火",
+        "剑锋金",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 1,
+        "水": 2,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1999,
+        "month": 5,
+        "day": 5,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "己卯",
+        "month": "戊辰",
+        "day": "丁巳",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "己卯",
+        "month": "己巳",
+        "day": "丁巳",
+        "hour": "壬寅"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "伤官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "食神",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "城墙土",
+        "大林木",
+        "沙中土",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1972,
+        "month": 12,
+        "day": 18,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "壬子",
+        "month": "壬子",
+        "day": "癸未",
+        "hour": "甲寅"
+      },
+      "remote": {
+        "year": "壬子",
+        "month": "壬子",
+        "day": "癸未",
+        "hour": "甲寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "桑柘木",
+        "杨柳木",
+        "大溪水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 5,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1977,
+        "month": 1,
+        "day": 2,
+        "hour": 2,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丙辰",
+        "month": "庚子",
+        "day": "己未",
+        "hour": "乙丑"
+      },
+      "remote": {
+        "year": "丙辰",
+        "month": "庚子",
+        "day": "己未",
+        "hour": "乙丑"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "hour": "七杀"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "沙中土",
+        "壁上土",
+        "天上火",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 1,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1994,
+        "month": 1,
+        "day": 23,
+        "hour": 11,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸酉",
+        "month": "乙丑",
+        "day": "己酉",
+        "hour": "己巳"
+      },
+      "remote": null,
+      "pillarMatch": null,
+      "localTenGods": {
+        "year": "偏财",
+        "month": "七杀",
+        "hour": "比肩"
+      },
+      "remoteTenGods": null,
+      "tenGodMatch": null,
+      "remoteWuxing": null,
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 1,
+        "火": 1,
+        "土": 3
+      },
+      "remoteError": "fetch failed"
+    },
+    {
+      "input": {
+        "year": 1963,
+        "month": 8,
+        "day": 4,
+        "hour": 8,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸卯",
+        "month": "己未",
+        "day": "己卯",
+        "hour": "戊辰"
+      },
+      "remote": null,
+      "pillarMatch": null,
+      "localTenGods": {
+        "year": "偏财",
+        "month": "比肩",
+        "hour": "劫财"
+      },
+      "remoteTenGods": null,
+      "tenGodMatch": null,
+      "remoteWuxing": null,
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 0,
+        "土": 5
+      },
+      "remoteError": "fetch failed"
+    },
+    {
+      "input": {
+        "year": 1990,
+        "month": 1,
+        "day": 14,
+        "hour": 22,
+        "gender": "female"
+      },
+      "local": {
+        "year": "己巳",
+        "month": "丁丑",
+        "day": "己卯",
+        "hour": "乙亥"
+      },
+      "remote": {
+        "year": "己巳",
+        "month": "丁丑",
+        "day": "己卯",
+        "hour": "乙亥"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "偏印",
+        "hour": "七杀"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大林木",
+        "涧下水",
+        "城墙土",
+        "山头火"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1987,
+        "month": 1,
+        "day": 6,
+        "hour": 23,
+        "gender": "male"
+      },
+      "local": {
+        "year": "丙寅",
+        "month": "辛丑",
+        "day": "乙卯",
+        "hour": "丁亥"
+      },
+      "remote": {
+        "year": "丙寅",
+        "month": "辛丑",
+        "day": "乙卯",
+        "hour": "丙子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "七杀",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "炉中火",
+        "壁上土",
+        "大溪水",
+        "涧下水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 3,
+        "水": 1,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1996,
+        "month": 10,
+        "day": 27,
+        "hour": 0,
+        "gender": "male"
+      },
+      "local": {
+        "year": "丙子",
+        "month": "戊戌",
+        "day": "丙申",
+        "hour": "庚子"
+      },
+      "remote": {
+        "year": "丙子",
+        "month": "戊戌",
+        "day": "丁酉",
+        "hour": "庚子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "食神",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "涧下水",
+        "平地木",
+        "山下火",
+        "壁上土"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 2,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1971,
+        "month": 5,
+        "day": 10,
+        "hour": 8,
+        "gender": "female"
+      },
+      "local": {
+        "year": "辛亥",
+        "month": "癸巳",
+        "day": "乙未",
+        "hour": "庚辰"
+      },
+      "remote": {
+        "year": "辛亥",
+        "month": "癸巳",
+        "day": "乙未",
+        "hour": "庚辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "偏印",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "常流水",
+        "沙中金",
+        "白蜡金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 2,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1988,
+        "month": 6,
+        "day": 23,
+        "hour": 2,
+        "gender": "female"
+      },
+      "local": {
+        "year": "戊辰",
+        "month": "戊午",
+        "day": "己酉",
+        "hour": "甲子"
+      },
+      "remote": {
+        "year": "戊辰",
+        "month": "戊午",
+        "day": "己酉",
+        "hour": "乙丑"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大林木",
+        "天上火",
+        "大驿土",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 1,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1978,
+        "month": 7,
+        "day": 23,
+        "hour": 5,
+        "gender": "male"
+      },
+      "local": {
+        "year": "戊午",
+        "month": "己未",
+        "day": "丙戌",
+        "hour": "庚寅"
+      },
+      "remote": {
+        "year": "戊午",
+        "month": "己未",
+        "day": "丙戌",
+        "hour": "辛卯"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "伤官",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天上火",
+        "天上火",
+        "屋上土",
+        "松柏木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 0,
+        "火": 2,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 2005,
+        "month": 5,
+        "day": 1,
+        "hour": 8,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙酉",
+        "month": "庚辰",
+        "day": "乙酉",
+        "hour": "庚辰"
+      },
+      "remote": {
+        "year": "乙酉",
+        "month": "庚辰",
+        "day": "乙酉",
+        "hour": "庚辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "泉中水",
+        "白蜡金",
+        "泉中水",
+        "白蜡金"
+      ],
+      "localWuxing": {
+        "金": 4,
+        "木": 2,
+        "水": 0,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 7,
+        "day": 20,
+        "hour": 0,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "甲戌",
+        "hour": "丙子"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "乙亥",
+        "hour": "丙子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "正印",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "杨柳木",
+        "山头火",
+        "涧下水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 2,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1966,
+        "month": 9,
+        "day": 4,
+        "hour": 16,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丙午",
+        "month": "丙申",
+        "day": "丙寅",
+        "hour": "丙申"
+      },
+      "remote": {
+        "year": "丙午",
+        "month": "丙申",
+        "day": "丙寅",
+        "hour": "丙申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "天河水",
+        "山下火",
+        "炉中火",
+        "山下火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 0,
+        "火": 5,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1992,
+        "month": 2,
+        "day": 9,
+        "hour": 8,
+        "gender": "male"
+      },
+      "local": {
+        "year": "壬申",
+        "month": "壬寅",
+        "day": "乙卯",
+        "hour": "庚辰"
+      },
+      "remote": {
+        "year": "壬申",
+        "month": "壬寅",
+        "day": "乙卯",
+        "hour": "庚辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正印",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "正印",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "剑锋金",
+        "金箔金",
+        "大溪水",
+        "白蜡金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 3,
+        "水": 2,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1971,
+        "month": 3,
+        "day": 23,
+        "hour": 20,
+        "gender": "female"
+      },
+      "local": {
+        "year": "辛亥",
+        "month": "辛卯",
+        "day": "丁未",
+        "hour": "庚戌"
+      },
+      "remote": {
+        "year": "辛亥",
+        "month": "辛卯",
+        "day": "丁未",
+        "hour": "庚戌"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "偏财",
+        "month": "偏财",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "偏财",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "松柏木",
+        "天河水",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 1,
+        "水": 1,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 7,
+        "day": 23,
+        "hour": 16,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "戊寅",
+        "hour": "庚申"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "癸未",
+        "day": "戊寅",
+        "hour": "庚申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "正财",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "正财",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "杨柳木",
+        "城墙土",
+        "石榴木"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 1,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1982,
+        "month": 5,
+        "day": 7,
+        "hour": 10,
+        "gender": "male"
+      },
+      "local": {
+        "year": "壬戌",
+        "month": "乙巳",
+        "day": "庚寅",
+        "hour": "辛巳"
+      },
+      "remote": {
+        "year": "壬戌",
+        "month": "乙巳",
+        "day": "庚寅",
+        "hour": "辛巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "食神",
+        "month": "正财",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "正财",
+        "day": "日主",
+        "hour": "劫财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大海水",
+        "佛灯火",
+        "松柏木",
+        "白蜡金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1992,
+        "month": 5,
+        "day": 22,
+        "hour": 9,
+        "gender": "female"
+      },
+      "local": {
+        "year": "壬申",
+        "month": "乙巳",
+        "day": "戊戌",
+        "hour": "丙辰"
+      },
+      "remote": {
+        "year": "壬申",
+        "month": "乙巳",
+        "day": "戊戌",
+        "hour": "丁巳"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏财",
+        "month": "正官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "偏财",
+        "month": "正官",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "剑锋金",
+        "佛灯火",
+        "平地木",
+        "沙中土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1999,
+        "month": 6,
+        "day": 21,
+        "hour": 6,
+        "gender": "male"
+      },
+      "local": {
+        "year": "己卯",
+        "month": "庚午",
+        "day": "甲辰",
+        "hour": "丁卯"
+      },
+      "remote": {
+        "year": "己卯",
+        "month": "庚午",
+        "day": "甲辰",
+        "hour": "丁卯"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "城墙土",
+        "路旁土",
+        "佛灯火",
+        "炉中火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 3,
+        "水": 0,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1974,
+        "month": 3,
+        "day": 13,
+        "hour": 12,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲寅",
+        "month": "丁卯",
+        "day": "癸丑",
+        "hour": "戊午"
+      },
+      "remote": {
+        "year": "甲寅",
+        "month": "丁卯",
+        "day": "癸丑",
+        "hour": "戊午"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "偏财",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "炉中火",
+        "桑柘木",
+        "天上火"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 3,
+        "水": 1,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 2002,
+        "month": 2,
+        "day": 28,
+        "hour": 22,
+        "gender": "female"
+      },
+      "local": {
+        "year": "壬午",
+        "month": "壬寅",
+        "day": "丁卯",
+        "hour": "辛亥"
+      },
+      "remote": {
+        "year": "壬午",
+        "month": "壬寅",
+        "day": "丁卯",
+        "hour": "辛亥"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "正官",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "正官",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "杨柳木",
+        "金箔金",
+        "炉中火",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 3,
+        "火": 2,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1963,
+        "month": 5,
+        "day": 14,
+        "hour": 16,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸卯",
+        "month": "丁巳",
+        "day": "丁巳",
+        "hour": "戊申"
+      },
+      "remote": {
+        "year": "癸卯",
+        "month": "丁巳",
+        "day": "丁巳",
+        "hour": "戊申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "比肩",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "金箔金",
+        "沙中土",
+        "沙中土",
+        "大驿土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 1,
+        "火": 4,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1978,
+        "month": 11,
+        "day": 1,
+        "hour": 0,
+        "gender": "female"
+      },
+      "local": {
+        "year": "戊午",
+        "month": "壬戌",
+        "day": "丙寅",
+        "hour": "庚子"
+      },
+      "remote": {
+        "year": "戊午",
+        "month": "壬戌",
+        "day": "丁卯",
+        "hour": "庚子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "七杀",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "正官",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天上火",
+        "大海水",
+        "炉中火",
+        "壁上土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 2,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1996,
+        "month": 1,
+        "day": 20,
+        "hour": 13,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "己丑",
+        "day": "丙辰",
+        "hour": "甲午"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "己丑",
+        "day": "丙辰",
+        "hour": "乙未"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "霹雳火",
+        "沙中土",
+        "沙中金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1971,
+        "month": 8,
+        "day": 24,
+        "hour": 17,
+        "gender": "male"
+      },
+      "local": {
+        "year": "辛亥",
+        "month": "丙申",
+        "day": "辛巳",
+        "hour": "丙申"
+      },
+      "remote": {
+        "year": "辛亥",
+        "month": "丙申",
+        "day": "辛巳",
+        "hour": "丁酉"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "山下火",
+        "白蜡金",
+        "山下火"
+      ],
+      "localWuxing": {
+        "金": 4,
+        "木": 0,
+        "水": 1,
+        "火": 3,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1977,
+        "month": 12,
+        "day": 26,
+        "hour": 5,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丁巳",
+        "month": "壬子",
+        "day": "丁巳",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "丁巳",
+        "month": "壬子",
+        "day": "丁巳",
+        "hour": "癸卯"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "沙中土",
+        "桑柘木",
+        "沙中土",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 1,
+        "水": 3,
+        "火": 4,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 6,
+        "day": 11,
+        "hour": 23,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "壬午",
+        "day": "丙申",
+        "hour": "己亥"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "壬午",
+        "day": "丙申",
+        "hour": "戊子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正印",
+        "month": "七杀",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "杨柳木",
+        "山下火",
+        "霹雳火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 2,
+        "火": 3,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1968,
+        "month": 12,
+        "day": 13,
+        "hour": 14,
+        "gender": "female"
+      },
+      "local": {
+        "year": "戊申",
+        "month": "甲子",
+        "day": "丁巳",
+        "hour": "丁未"
+      },
+      "remote": {
+        "year": "戊申",
+        "month": "甲子",
+        "day": "丁巳",
+        "hour": "丁未"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "正印",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "正印",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大驿土",
+        "海中金",
+        "沙中土",
+        "天河水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 1,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1996,
+        "month": 2,
+        "day": 2,
+        "hour": 2,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙亥",
+        "month": "己丑",
+        "day": "己巳",
+        "hour": "乙丑"
+      },
+      "remote": {
+        "year": "乙亥",
+        "month": "己丑",
+        "day": "己巳",
+        "hour": "乙丑"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "比肩",
+        "hour": "七杀"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "霹雳火",
+        "大林木",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 2003,
+        "month": 11,
+        "day": 4,
+        "hour": 17,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸未",
+        "month": "壬戌",
+        "day": "辛巳",
+        "hour": "丙申"
+      },
+      "remote": {
+        "year": "癸未",
+        "month": "壬戌",
+        "day": "辛巳",
+        "hour": "丁酉"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "伤官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "杨柳木",
+        "大海水",
+        "白蜡金",
+        "山下火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 2,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1984,
+        "month": 12,
+        "day": 5,
+        "hour": 5,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲子",
+        "month": "乙亥",
+        "day": "癸酉",
+        "hour": "甲寅"
+      },
+      "remote": {
+        "year": "甲子",
+        "month": "乙亥",
+        "day": "癸酉",
+        "hour": "乙卯"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "食神",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "食神",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "海中金",
+        "山头火",
+        "剑锋金",
+        "大溪水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 4,
+        "水": 3,
+        "火": 0,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 2003,
+        "month": 8,
+        "day": 17,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸未",
+        "month": "庚申",
+        "day": "壬戌",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "癸未",
+        "month": "庚申",
+        "day": "壬戌",
+        "hour": "壬寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "偏印",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "杨柳木",
+        "石榴木",
+        "大海水",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 3,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1973,
+        "month": 4,
+        "day": 10,
+        "hour": 16,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸丑",
+        "month": "丙辰",
+        "day": "丙子",
+        "hour": "丙申"
+      },
+      "remote": {
+        "year": "癸丑",
+        "month": "丙辰",
+        "day": "丙子",
+        "hour": "丙申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "比肩",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "沙中土",
+        "涧下水",
+        "山下火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 0,
+        "水": 2,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1972,
+        "month": 1,
+        "day": 13,
+        "hour": 11,
+        "gender": "male"
+      },
+      "local": {
+        "year": "辛亥",
+        "month": "辛丑",
+        "day": "癸卯",
+        "hour": "丁巳"
+      },
+      "remote": {
+        "year": "辛亥",
+        "month": "辛丑",
+        "day": "癸卯",
+        "hour": "戊午"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "壁上土",
+        "金箔金",
+        "天上火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 2,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1992,
+        "month": 2,
+        "day": 16,
+        "hour": 20,
+        "gender": "female"
+      },
+      "local": {
+        "year": "壬申",
+        "month": "壬寅",
+        "day": "壬戌",
+        "hour": "庚戌"
+      },
+      "remote": {
+        "year": "壬申",
+        "month": "壬寅",
+        "day": "壬戌",
+        "hour": "庚戌"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "剑锋金",
+        "金箔金",
+        "大海水",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 3,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1960,
+        "month": 1,
+        "day": 21,
+        "hour": 16,
+        "gender": "male"
+      },
+      "local": {
+        "year": "己亥",
+        "month": "丁丑",
+        "day": "戊申",
+        "hour": "庚申"
+      },
+      "remote": {
+        "year": "己亥",
+        "month": "丁丑",
+        "day": "戊申",
+        "hour": "庚申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "正印",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "正印",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "平地木",
+        "涧下水",
+        "大驿土",
+        "石榴木"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 0,
+        "水": 1,
+        "火": 1,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1977,
+        "month": 1,
+        "day": 1,
+        "hour": 7,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丙辰",
+        "month": "庚子",
+        "day": "戊午",
+        "hour": "乙卯"
+      },
+      "remote": {
+        "year": "丙辰",
+        "month": "庚子",
+        "day": "戊午",
+        "hour": "丙辰"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "食神",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "食神",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "沙中土",
+        "壁上土",
+        "天上火",
+        "沙中土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 12,
+        "day": 26,
+        "hour": 21,
+        "gender": "female"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "戊子",
+        "day": "甲寅",
+        "hour": "甲戌"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "戊子",
+        "day": "甲寅",
+        "hour": "乙亥"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "偏财",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "劫财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "霹雳火",
+        "大溪水",
+        "山头火"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 4,
+        "水": 1,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1967,
+        "month": 6,
+        "day": 26,
+        "hour": 0,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丁未",
+        "month": "丙午",
+        "day": "庚申",
+        "hour": "戊子"
+      },
+      "remote": {
+        "year": "丁未",
+        "month": "丙午",
+        "day": "辛酉",
+        "hour": "戊子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正官",
+        "month": "七杀",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "正官",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天河水",
+        "天河水",
+        "石榴木",
+        "霹雳火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 1,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1973,
+        "month": 5,
+        "day": 10,
+        "hour": 19,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸丑",
+        "month": "丁巳",
+        "day": "丙午",
+        "hour": "丁酉"
+      },
+      "remote": {
+        "year": "癸丑",
+        "month": "丁巳",
+        "day": "丙午",
+        "hour": "戊戌"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正官",
+        "month": "劫财",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "沙中土",
+        "天河水",
+        "平地木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 0,
+        "水": 1,
+        "火": 5,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1966,
+        "month": 9,
+        "day": 9,
+        "hour": 8,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丙午",
+        "month": "丁酉",
+        "day": "辛未",
+        "hour": "壬辰"
+      },
+      "remote": {
+        "year": "丙午",
+        "month": "丁酉",
+        "day": "辛未",
+        "hour": "壬辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "七杀",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "天河水",
+        "山下火",
+        "路旁土",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 1,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1980,
+        "month": 4,
+        "day": 11,
+        "hour": 0,
+        "gender": "female"
+      },
+      "local": {
+        "year": "庚申",
+        "month": "庚辰",
+        "day": "癸丑",
+        "hour": "甲子"
+      },
+      "remote": {
+        "year": "庚申",
+        "month": "庚辰",
+        "day": "甲寅",
+        "hour": "甲子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正印",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "石榴木",
+        "白蜡金",
+        "大溪水",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 1,
+        "水": 2,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1988,
+        "month": 8,
+        "day": 26,
+        "hour": 9,
+        "gender": "male"
+      },
+      "local": {
+        "year": "戊辰",
+        "month": "庚申",
+        "day": "癸丑",
+        "hour": "丙辰"
+      },
+      "remote": {
+        "year": "戊辰",
+        "month": "庚申",
+        "day": "癸丑",
+        "hour": "丁巳"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正官",
+        "month": "正印",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "正印",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大林木",
+        "石榴木",
+        "桑柘木",
+        "沙中土"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 1,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1983,
+        "month": 9,
+        "day": 21,
+        "hour": 21,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸亥",
+        "month": "辛酉",
+        "day": "壬子",
+        "hour": "庚戌"
+      },
+      "remote": {
+        "year": "癸亥",
+        "month": "辛酉",
+        "day": "壬子",
+        "hour": "辛亥"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "正印",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "正印",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大海水",
+        "石榴木",
+        "桑柘木",
+        "钗钏金"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 0,
+        "水": 4,
+        "火": 0,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1975,
+        "month": 3,
+        "day": 25,
+        "hour": 16,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙卯",
+        "month": "己卯",
+        "day": "庚午",
+        "hour": "甲申"
+      },
+      "remote": {
+        "year": "乙卯",
+        "month": "己卯",
+        "day": "庚午",
+        "hour": "甲申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正财",
+        "month": "正印",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "正印",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "城墙土",
+        "路旁土",
+        "泉中水"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 4,
+        "水": 0,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1975,
+        "month": 1,
+        "day": 20,
+        "hour": 16,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲寅",
+        "month": "丁丑",
+        "day": "丙寅",
+        "hour": "丙申"
+      },
+      "remote": {
+        "year": "甲寅",
+        "month": "丁丑",
+        "day": "丙寅",
+        "hour": "丙申"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "劫财",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "涧下水",
+        "炉中火",
+        "山下火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 3,
+        "水": 0,
+        "火": 3,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1975,
+        "month": 10,
+        "day": 3,
+        "hour": 7,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙卯",
+        "month": "乙酉",
+        "day": "壬午",
+        "hour": "癸卯"
+      },
+      "remote": {
+        "year": "乙卯",
+        "month": "乙酉",
+        "day": "壬午",
+        "hour": "甲辰"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "泉中水",
+        "杨柳木",
+        "佛灯火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 4,
+        "水": 2,
+        "火": 1,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1964,
+        "month": 7,
+        "day": 29,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲辰",
+        "month": "辛未",
+        "day": "己卯",
+        "hour": "丙寅"
+      },
+      "remote": {
+        "year": "甲辰",
+        "month": "辛未",
+        "day": "己卯",
+        "hour": "丙寅"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "食神",
+        "hour": "正印"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "食神",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "路旁土",
+        "城墙土",
+        "炉中火"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 3,
+        "水": 0,
+        "火": 1,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1999,
+        "month": 5,
+        "day": 17,
+        "hour": 11,
+        "gender": "female"
+      },
+      "local": {
+        "year": "己卯",
+        "month": "己巳",
+        "day": "己巳",
+        "hour": "己巳"
+      },
+      "remote": {
+        "year": "己卯",
+        "month": "己巳",
+        "day": "己巳",
+        "hour": "庚午"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "城墙土",
+        "大林木",
+        "大林木",
+        "路旁土"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 1,
+        "水": 0,
+        "火": 3,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 2,
+        "day": 22,
+        "hour": 5,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙巳",
+        "month": "戊寅",
+        "day": "丁未",
+        "hour": "壬寅"
+      },
+      "remote": {
+        "year": "乙巳",
+        "month": "戊寅",
+        "day": "丁未",
+        "hour": "癸卯"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "伤官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "城墙土",
+        "天河水",
+        "金箔金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 3,
+        "水": 1,
+        "火": 2,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1979,
+        "month": 11,
+        "day": 5,
+        "hour": 13,
+        "gender": "male"
+      },
+      "local": {
+        "year": "己未",
+        "month": "甲戌",
+        "day": "丙子",
+        "hour": "甲午"
+      },
+      "remote": {
+        "year": "己未",
+        "month": "甲戌",
+        "day": "丙子",
+        "hour": "乙未"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "偏印",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天上火",
+        "山头火",
+        "涧下水",
+        "沙中金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1985,
+        "month": 8,
+        "day": 5,
+        "hour": 20,
+        "gender": "male"
+      },
+      "local": {
+        "year": "乙丑",
+        "month": "癸未",
+        "day": "丙子",
+        "hour": "戊戌"
+      },
+      "remote": {
+        "year": "乙丑",
+        "month": "癸未",
+        "day": "丙子",
+        "hour": "戊戌"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正官",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "正官",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "海中金",
+        "杨柳木",
+        "涧下水",
+        "平地木"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 1,
+        "水": 2,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 2001,
+        "month": 10,
+        "day": 15,
+        "hour": 22,
+        "gender": "male"
+      },
+      "local": {
+        "year": "辛巳",
+        "month": "戊戌",
+        "day": "辛亥",
+        "hour": "己亥"
+      },
+      "remote": {
+        "year": "辛巳",
+        "month": "戊戌",
+        "day": "辛亥",
+        "hour": "己亥"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正印",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正印",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "白蜡金",
+        "平地木",
+        "钗钏金",
+        "平地木"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 0,
+        "水": 2,
+        "火": 1,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1973,
+        "month": 11,
+        "day": 8,
+        "hour": 21,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸丑",
+        "month": "癸亥",
+        "day": "戊申",
+        "hour": "壬戌"
+      },
+      "remote": {
+        "year": "癸丑",
+        "month": "癸亥",
+        "day": "戊申",
+        "hour": "癸亥"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正财",
+        "month": "正财",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "正财",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "大海水",
+        "大驿土",
+        "大海水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 0,
+        "水": 4,
+        "火": 0,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1964,
+        "month": 9,
+        "day": 6,
+        "hour": 0,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲辰",
+        "month": "壬申",
+        "day": "丁巳",
+        "hour": "壬子"
+      },
+      "remote": {
+        "year": "甲辰",
+        "month": "壬申",
+        "day": "戊午",
+        "hour": "壬子"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正印",
+        "month": "正官",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "剑锋金",
+        "天上火",
+        "桑柘木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 3,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1988,
+        "month": 4,
+        "day": 20,
+        "hour": 12,
+        "gender": "female"
+      },
+      "local": {
+        "year": "戊辰",
+        "month": "丙辰",
+        "day": "乙巳",
+        "hour": "辛巳"
+      },
+      "remote": {
+        "year": "戊辰",
+        "month": "丙辰",
+        "day": "乙巳",
+        "hour": "壬午"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正财",
+        "month": "伤官",
+        "hour": "七杀"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大林木",
+        "沙中土",
+        "佛灯火",
+        "杨柳木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 0,
+        "火": 3,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1962,
+        "month": 10,
+        "day": 1,
+        "hour": 8,
+        "gender": "female"
+      },
+      "local": {
+        "year": "壬寅",
+        "month": "己酉",
+        "day": "壬申",
+        "hour": "甲辰"
+      },
+      "remote": {
+        "year": "壬寅",
+        "month": "己酉",
+        "day": "壬申",
+        "hour": "甲辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "hour": "食神"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "金箔金",
+        "大驿土",
+        "剑锋金",
+        "佛灯火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 2,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1966,
+        "month": 9,
+        "day": 3,
+        "hour": 19,
+        "gender": "female"
+      },
+      "local": {
+        "year": "丙午",
+        "month": "丙申",
+        "day": "乙丑",
+        "hour": "乙酉"
+      },
+      "remote": {
+        "year": "丙午",
+        "month": "丙申",
+        "day": "乙丑",
+        "hour": "丙戌"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天河水",
+        "山下火",
+        "海中金",
+        "屋上土"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 0,
+        "火": 3,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1999,
+        "month": 1,
+        "day": 6,
+        "hour": 8,
+        "gender": "male"
+      },
+      "local": {
+        "year": "戊寅",
+        "month": "乙丑",
+        "day": "戊午",
+        "hour": "丙辰"
+      },
+      "remote": {
+        "year": "戊寅",
+        "month": "乙丑",
+        "day": "戊午",
+        "hour": "丙辰"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "比肩",
+        "month": "正官",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "城墙土",
+        "海中金",
+        "天上火",
+        "沙中土"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 0,
+        "火": 2,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1973,
+        "month": 9,
+        "day": 28,
+        "hour": 10,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸丑",
+        "month": "辛酉",
+        "day": "丁卯",
+        "hour": "乙巳"
+      },
+      "remote": {
+        "year": "癸丑",
+        "month": "辛酉",
+        "day": "丁卯",
+        "hour": "乙巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "偏财",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "偏财",
+        "day": "日主",
+        "hour": "偏印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "石榴木",
+        "炉中火",
+        "佛灯火"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1962,
+        "month": 10,
+        "day": 28,
+        "hour": 12,
+        "gender": "male"
+      },
+      "local": {
+        "year": "壬寅",
+        "month": "庚戌",
+        "day": "己亥",
+        "hour": "庚午"
+      },
+      "remote": {
+        "year": "壬寅",
+        "month": "庚戌",
+        "day": "己亥",
+        "hour": "庚午"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正财",
+        "month": "伤官",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "金箔金",
+        "钗钏金",
+        "平地木",
+        "路旁土"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 1,
+        "水": 2,
+        "火": 1,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1971,
+        "month": 4,
+        "day": 11,
+        "hour": 7,
+        "gender": "male"
+      },
+      "local": {
+        "year": "辛亥",
+        "month": "壬辰",
+        "day": "丙寅",
+        "hour": "辛卯"
+      },
+      "remote": {
+        "year": "辛亥",
+        "month": "壬辰",
+        "day": "丙寅",
+        "hour": "壬辰"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "钗钏金",
+        "常流水",
+        "炉中火",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 2,
+        "木": 2,
+        "水": 2,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1976,
+        "month": 6,
+        "day": 11,
+        "hour": 2,
+        "gender": "male"
+      },
+      "local": {
+        "year": "丙辰",
+        "month": "甲午",
+        "day": "甲午",
+        "hour": "乙丑"
+      },
+      "remote": {
+        "year": "丙辰",
+        "month": "甲午",
+        "day": "甲午",
+        "hour": "乙丑"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "食神",
+        "month": "比肩",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "劫财"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "沙中土",
+        "沙中金",
+        "沙中金",
+        "海中金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 3,
+        "水": 0,
+        "火": 3,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1974,
+        "month": 2,
+        "day": 21,
+        "hour": 22,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲寅",
+        "month": "丙寅",
+        "day": "癸巳",
+        "hour": "癸亥"
+      },
+      "remote": {
+        "year": "甲寅",
+        "month": "丙寅",
+        "day": "癸巳",
+        "hour": "癸亥"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "伤官",
+        "month": "正财",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "伤官",
+        "month": "正财",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "大溪水",
+        "炉中火",
+        "常流水",
+        "大海水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 3,
+        "水": 3,
+        "火": 2,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1987,
+        "month": 5,
+        "day": 16,
+        "hour": 20,
+        "gender": "male"
+      },
+      "local": {
+        "year": "丁卯",
+        "month": "乙巳",
+        "day": "乙丑",
+        "hour": "乙酉"
+      },
+      "remote": {
+        "year": "丁卯",
+        "month": "乙巳",
+        "day": "乙丑",
+        "hour": "丙戌"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "食神",
+        "month": "比肩",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "食神",
+        "month": "比肩",
+        "day": "日主",
+        "hour": "伤官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "炉中火",
+        "佛灯火",
+        "海中金",
+        "屋上土"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 4,
+        "水": 0,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1979,
+        "month": 7,
+        "day": 10,
+        "hour": 1,
+        "gender": "female"
+      },
+      "local": {
+        "year": "己未",
+        "month": "辛未",
+        "day": "戊寅",
+        "hour": "壬子"
+      },
+      "remote": {
+        "year": "己未",
+        "month": "辛未",
+        "day": "戊寅",
+        "hour": "癸丑"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "伤官",
+        "hour": "偏财"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "天上火",
+        "路旁土",
+        "城墙土",
+        "桑柘木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 1,
+        "水": 2,
+        "火": 0,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1964,
+        "month": 9,
+        "day": 8,
+        "hour": 5,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲辰",
+        "month": "癸酉",
+        "day": "庚申",
+        "hour": "戊寅"
+      },
+      "remote": {
+        "year": "甲辰",
+        "month": "癸酉",
+        "day": "庚申",
+        "hour": "己卯"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "偏财",
+        "month": "伤官",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "偏财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "剑锋金",
+        "石榴木",
+        "城墙土"
+      ],
+      "localWuxing": {
+        "金": 3,
+        "木": 2,
+        "水": 1,
+        "火": 0,
+        "土": 2
+      }
+    },
+    {
+      "input": {
+        "year": 1963,
+        "month": 12,
+        "day": 11,
+        "hour": 10,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸卯",
+        "month": "甲子",
+        "day": "戊子",
+        "hour": "丁巳"
+      },
+      "remote": {
+        "year": "癸卯",
+        "month": "甲子",
+        "day": "戊子",
+        "hour": "丁巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "hour": "正印"
+      },
+      "remoteTenGods": {
+        "year": "正财",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "金箔金",
+        "海中金",
+        "霹雳火",
+        "沙中土"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 3,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1973,
+        "month": 11,
+        "day": 6,
+        "hour": 9,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸丑",
+        "month": "壬戌",
+        "day": "丙午",
+        "hour": "壬辰"
+      },
+      "remote": {
+        "year": "癸丑",
+        "month": "壬戌",
+        "day": "丙午",
+        "hour": "癸巳"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "正官",
+        "month": "七杀",
+        "hour": "七杀"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "七杀",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "桑柘木",
+        "大海水",
+        "天河水",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 0,
+        "水": 3,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 1994,
+        "month": 3,
+        "day": 23,
+        "hour": 15,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲戌",
+        "month": "丁卯",
+        "day": "戊申",
+        "hour": "己未"
+      },
+      "remote": {
+        "year": "甲戌",
+        "month": "丁卯",
+        "day": "戊申",
+        "hour": "庚申"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "正印",
+        "hour": "劫财"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "正印",
+        "day": "日主",
+        "hour": "食神"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "山头火",
+        "炉中火",
+        "大驿土",
+        "石榴木"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 0,
+        "火": 1,
+        "土": 4
+      }
+    },
+    {
+      "input": {
+        "year": 1989,
+        "month": 8,
+        "day": 6,
+        "hour": 4,
+        "gender": "male"
+      },
+      "local": {
+        "year": "己巳",
+        "month": "辛未",
+        "day": "戊戌",
+        "hour": "癸丑"
+      },
+      "remote": {
+        "year": "己巳",
+        "month": "辛未",
+        "day": "戊戌",
+        "hour": "甲寅"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "伤官",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大林木",
+        "路旁土",
+        "平地木",
+        "大溪水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 0,
+        "水": 1,
+        "火": 1,
+        "土": 5
+      }
+    },
+    {
+      "input": {
+        "year": 2004,
+        "month": 4,
+        "day": 18,
+        "hour": 14,
+        "gender": "female"
+      },
+      "local": {
+        "year": "甲申",
+        "month": "戊辰",
+        "day": "丁卯",
+        "hour": "丁未"
+      },
+      "remote": {
+        "year": "甲申",
+        "month": "戊辰",
+        "day": "丁卯",
+        "hour": "丁未"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "hour": "比肩"
+      },
+      "remoteTenGods": {
+        "year": "正印",
+        "month": "伤官",
+        "day": "日主",
+        "hour": "比肩"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "泉中水",
+        "大林木",
+        "炉中火",
+        "天河水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 0,
+        "火": 2,
+        "土": 3
+      }
+    },
+    {
+      "input": {
+        "year": 2002,
+        "month": 4,
+        "day": 28,
+        "hour": 7,
+        "gender": "female"
+      },
+      "local": {
+        "year": "壬午",
+        "month": "甲辰",
+        "day": "丙寅",
+        "hour": "辛卯"
+      },
+      "remote": {
+        "year": "壬午",
+        "month": "甲辰",
+        "day": "丙寅",
+        "hour": "壬辰"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "七杀",
+        "month": "偏印",
+        "hour": "正财"
+      },
+      "remoteTenGods": {
+        "year": "七杀",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "七杀"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "杨柳木",
+        "佛灯火",
+        "炉中火",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 3,
+        "水": 1,
+        "火": 2,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 2003,
+        "month": 12,
+        "day": 5,
+        "hour": 11,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸未",
+        "month": "癸亥",
+        "day": "壬子",
+        "hour": "乙巳"
+      },
+      "remote": {
+        "year": "癸未",
+        "month": "癸亥",
+        "day": "壬子",
+        "hour": "丙午"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "hour": "伤官"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "偏财"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "杨柳木",
+        "大海水",
+        "桑柘木",
+        "天河水"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 1,
+        "水": 5,
+        "火": 1,
+        "土": 1
+      }
+    },
+    {
+      "input": {
+        "year": 1993,
+        "month": 2,
+        "day": 24,
+        "hour": 10,
+        "gender": "male"
+      },
+      "local": {
+        "year": "癸酉",
+        "month": "甲寅",
+        "day": "丙子",
+        "hour": "癸巳"
+      },
+      "remote": {
+        "year": "癸酉",
+        "month": "甲寅",
+        "day": "丙子",
+        "hour": "癸巳"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "正官",
+        "month": "偏印",
+        "hour": "正官"
+      },
+      "remoteTenGods": {
+        "year": "正官",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正官"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "剑锋金",
+        "大溪水",
+        "涧下水",
+        "常流水"
+      ],
+      "localWuxing": {
+        "金": 1,
+        "木": 2,
+        "水": 3,
+        "火": 2,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1983,
+        "month": 8,
+        "day": 12,
+        "hour": 1,
+        "gender": "female"
+      },
+      "local": {
+        "year": "癸亥",
+        "month": "庚申",
+        "day": "壬申",
+        "hour": "庚子"
+      },
+      "remote": {
+        "year": "癸亥",
+        "month": "庚申",
+        "day": "壬申",
+        "hour": "辛丑"
+      },
+      "pillarMatch": false,
+      "localTenGods": {
+        "year": "劫财",
+        "month": "偏印",
+        "hour": "偏印"
+      },
+      "remoteTenGods": {
+        "year": "劫财",
+        "month": "偏印",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": false,
+      "remoteWuxing": [
+        "纳音",
+        "大海水",
+        "石榴木",
+        "剑锋金",
+        "壁上土"
+      ],
+      "localWuxing": {
+        "金": 4,
+        "木": 0,
+        "水": 4,
+        "火": 0,
+        "土": 0
+      }
+    },
+    {
+      "input": {
+        "year": 1965,
+        "month": 1,
+        "day": 22,
+        "hour": 14,
+        "gender": "male"
+      },
+      "local": {
+        "year": "甲辰",
+        "month": "丁丑",
+        "day": "丙子",
+        "hour": "乙未"
+      },
+      "remote": {
+        "year": "甲辰",
+        "month": "丁丑",
+        "day": "丙子",
+        "hour": "乙未"
+      },
+      "pillarMatch": true,
+      "localTenGods": {
+        "year": "偏印",
+        "month": "劫财",
+        "hour": "正印"
+      },
+      "remoteTenGods": {
+        "year": "偏印",
+        "month": "劫财",
+        "day": "日主",
+        "hour": "正印"
+      },
+      "tenGodMatch": true,
+      "remoteWuxing": [
+        "纳音",
+        "佛灯火",
+        "涧下水",
+        "涧下水",
+        "沙中金"
+      ],
+      "localWuxing": {
+        "金": 0,
+        "木": 2,
+        "水": 1,
+        "火": 2,
+        "土": 3
+      }
+    }
+  ]
+}

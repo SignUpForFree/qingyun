@@ -1,0 +1,54 @@
+import { serve } from "@hono/node-server";
+import { Hono } from "hono";
+import { requireAuth, resolveUserId } from "./auth.js";
+import { makeSink, negotiateFormat, safeEnqueue } from "./stream.js";
+
+/**
+ * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
+ *
+ * 前后端拆分的后端入口。当前为可运行骨架：双通道鉴权 + 统一流式协议（SSE/NDJSON）
+ * 已就绪。业务路由在 @qingyun/core 抽出后逐个平移进来（见 docs / 计划 §A6）：
+ *   每个 app/api/X/route.ts 的 handler 体迁到 routes/X.ts，复用 @qingyun/core 的 lib/*。
+ *
+ * 启动：pnpm --filter @qingyun/api dev
+ */
+const app = new Hono<{ Variables: { userId: string } }>();
+
+app.get("/api/healthz", (c) => c.json({ ok: true, service: "qingyun-api", ts: Date.now() }));
+
+// 当前登录态探测（cookie 或 Bearer），不强制
+app.get("/api/me/ping", (c) => {
+  const userId = resolveUserId(c);
+  return c.json({ authenticated: Boolean(userId), userId });
+});
+
+/**
+ * 统一流式协议演示端点：证明同一事件流可同时喂 H5(SSE) 与小程序(NDJSON)。
+ * 真实 chat 平移后，这里替换为调用 @qingyun/core 的 routeIntent / chat。
+ */
+app.post("/api/stream/echo", requireAuth, async (c) => {
+  const body = await c.req.json().catch(() => ({}) as { text?: string });
+  const text = String(body.text ?? "");
+  const sink = makeSink(negotiateFormat(c));
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      safeEnqueue(controller, sink.frame("meta", { format: sink.format }));
+      for (const ch of [...text]) {
+        safeEnqueue(controller, sink.frame("token", ch));
+        await new Promise((r) => setTimeout(r, 10));
+      }
+      safeEnqueue(controller, sink.frame("done", {}));
+      controller.close();
+    },
+  });
+
+  return new Response(stream, { headers: sink.headers });
+});
+
+const port = Number(process.env.PORT ?? 3001);
+serve({ fetch: app.fetch, port }, (info) => {
+  console.info(`[qingyun-api] listening on :${info.port}`);
+});
+
+export { app };

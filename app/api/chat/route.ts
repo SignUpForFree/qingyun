@@ -8,6 +8,7 @@ import { checkRateLimit } from "@/lib/ai/check-rate-limit";
 import { formatRateLimitDeniedMessage } from "@/lib/ai/rate-limit";
 import { guardTexts } from "@/lib/safety/guard";
 import { shouldSummarize, summarize } from "@/lib/ai/summarizer";
+import { maybeExtract } from "@/lib/memory";
 import { routeIntent } from "@/lib/chat/router";
 import { frame, heartbeat, safeEnqueue, SSE_HEADERS } from "@/lib/chat/sse";
 import type { Intent } from "@/types/domain";
@@ -202,6 +203,8 @@ async function handleChatPost(req: Request): Promise<Response> {
           /* 已 close 不致命 */
         }
         void maybeSummarize(finalConvId);
+        // 四层记忆：会话结束统一萃取（MEMORY_ENABLED 未开时 no-op，不阻塞、不抛）
+        void maybeExtract({ conversationId: finalConvId, lastIntent: intent });
       }
     },
     cancel() {

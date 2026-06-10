@@ -1,0 +1,80 @@
+# 前后端拆分部署：Next.js 前端(qingyun-web) + 独立 Hono 后端(qingyun-api) + Caddy 同域反代
+#
+# 用法：
+#   docker compose -f deploy/docker-compose.split.yml up -d
+#
+# 注意：
+#   - 后端持有 ./data（SQLite 卷）与 Milvus 连接；前端无状态
+#   - 同域反代后 cookie/CORS 无忧；小程序 baseUrl 指向 https://fuxiaoyun.cn 即可
+#   - 长期记忆向量栈另起：docker compose -f deploy/docker-compose.memory.yml up -d
+
+services:
+  qingyun-web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: qingyun-web
+    restart: unless-stopped
+    env_file:
+      - ../.env.prod
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - TZ=Asia/Shanghai
+      # H5 前端调后端的基地址（同域则留空走相对路径 /api）
+      - NEXT_PUBLIC_API_BASE_URL=
+    networks:
+      - frontend
+
+  qingyun-api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    container_name: qingyun-api
+    restart: unless-stopped
+    env_file:
+      - ../.env.prod
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - TZ=Asia/Shanghai
+      - DATABASE_URL=file:/app/data/qingyun.db
+    volumes:
+      - ../data:/app/data
+    networks:
+      - frontend
+      # 接长期记忆向量栈（与 docker-compose.memory.yml 同 external network 时打开）
+      # - memory-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: qingyun-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile.split:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - frontend
+    depends_on:
+      - qingyun-web
+      - qingyun-api
+
+networks:
+  frontend:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

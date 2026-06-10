@@ -314,6 +314,124 @@ export const subscriptions = sqliteTable(
   (t) => [index("idx_subscriptions_user").on(t.user_id)],
 );
 
+// =====================================================================
+// 四层长期记忆系统（migration 0005 / docs: 产品设计以及需求管理/长记忆需求.md）
+//
+//   第一层 memory_persona     永久人格记忆（每用户 1 行，增量微调不覆盖）
+//   第二层 memory_events      重大事件记忆（append-only，时序堆叠永不覆盖，规则7）
+//   第三层 memory_states      全周期过程状态（全量永久、无过期，仅去重/状态迭代）
+//   第四层                     10 轮内存窗口，不落地（复用 summarizer MEMORY_ROUNDS）
+//
+//   存储分工：SQLite 为结构化真相源 + 状态标签；Milvus 仅存 embedding 做带过滤 ANN。
+//   每条 events/states 行带 vector_status，记录其向量是否已同步到 Milvus（双写补偿）。
+// =====================================================================
+
+// ---------- 16. memory_persona（第一层：永久人格记忆） ----------
+export const memoryPersona = sqliteTable("memory_persona", {
+  user_id: text("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  // JSON：先天命理 / 性格底色 / 心理底色 / 长期偏好 等分类聚合（lib/memory 维护结构）
+  traits: text("traits").notNull().default("{}"),
+  // 每次增量 merge +1，用于乐观并发 / 调试
+  revision: integer("revision").notNull().default(0),
+  created_at: tsNow("created_at"),
+  updated_at: tsNow("updated_at"),
+});
+
+// ---------- 17. memory_events（第二层：重大事件，append-only 时序堆叠） ----------
+export const memoryEvents = sqliteTable(
+  "memory_events",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    user_id: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // 感情 / 事业 / 财运 / 健康 / 玄学 / 人际 / 心理 等（应用层 zod 校验，不在 schema 锁死）
+    event_type: text("event_type").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull(),
+    core_impact: text("core_impact"),
+    // 事件时间区间（ISO 文本 / 自然语言时间锚点，可空）
+    start_time: text("start_time"),
+    end_time: text("end_time"),
+    // 进行中 ongoing / 已结束 ended / 历史过期 historical
+    status_tag: text("status_tag", { enum: ["ongoing", "ended", "historical"] })
+      .notNull()
+      .default("ongoing"),
+    // 是否为该 event_type 下当前生效状态（规则8 检索过滤用）
+    is_current: integer("is_current", { mode: "boolean" }).notNull().default(true),
+    // 向量同步状态：pending 待写 / synced 已写 / failed 写失败待重试（双写补偿）
+    vector_status: text("vector_status", { enum: ["pending", "synced", "failed"] })
+      .notNull()
+      .default("pending"),
+    created_at: tsNow("created_at"),
+  },
+  (t) => [
+    index("idx_memory_events_user_type").on(t.user_id, t.event_type),
+    index("idx_memory_events_user_current").on(t.user_id, t.is_current),
+    index("idx_memory_events_vector_status").on(t.vector_status),
+  ],
+);
+
+// ---------- 18. memory_states（第三层：全周期过程状态，全量永久） ----------
+export const memoryStates = sqliteTable(
+  "memory_states",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    user_id: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // 事业 / 感情 / 财运 / 心理 / 梦境 / 人际 / 健康
+    dimension: text("dimension").notNull(),
+    content: text("content").notNull(),
+    emotion: text("emotion"),
+    period_label: text("period_label"),
+    // 当前生效 true / 历史过期 false（状态迭代时旧条目翻 false，不删除）
+    is_current: integer("is_current", { mode: "boolean" }).notNull().default(true),
+    // 被哪条新状态取代（状态演变链路追溯）
+    superseded_by: text("superseded_by"),
+    // 来源引用（conversationId 或 messageId，便于回溯）
+    source_ref: text("source_ref"),
+    vector_status: text("vector_status", { enum: ["pending", "synced", "failed"] })
+      .notNull()
+      .default("pending"),
+    created_at: tsNow("created_at"),
+  },
+  (t) => [
+    index("idx_memory_states_user_dim").on(t.user_id, t.dimension),
+    index("idx_memory_states_user_current").on(t.user_id, t.is_current),
+    index("idx_memory_states_vector_status").on(t.vector_status),
+  ],
+);
+
+// ---------- 19. memory_extractions（萃取审计 / 幂等防重） ----------
+export const memoryExtractions = sqliteTable(
+  "memory_extractions",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    conversation_id: text("conversation_id")
+      .notNull()
+      .references(() => conversations.id, { onDelete: "cascade" }),
+    // 萃取时该会话已处理到的消息条数游标，防止同段对话重复萃取
+    msg_cursor: integer("msg_cursor").notNull(),
+    // LLM 原始分流输出（JSON），调试 / 复盘用
+    raw_output: text("raw_output"),
+    // ok / skipped / error
+    status: text("status", { enum: ["ok", "skipped", "error"] }).notNull(),
+    created_at: tsNow("created_at"),
+  },
+  (t) => [
+    uniqueIndex("idx_memory_extractions_conv_cursor").on(t.conversation_id, t.msg_cursor),
+  ],
+);
+
 // ---------- 类型 export（drizzle $inferSelect / $inferInsert） ----------
 export type User = typeof users.$inferSelect;
 export type UserInsert = typeof users.$inferInsert;
@@ -359,4 +477,16 @@ export type WechatTokenInsert = typeof wechatToken.$inferInsert;
 
 export type Subscription = typeof subscriptions.$inferSelect;
 export type SubscriptionInsert = typeof subscriptions.$inferInsert;
+
+export type MemoryPersona = typeof memoryPersona.$inferSelect;
+export type MemoryPersonaInsert = typeof memoryPersona.$inferInsert;
+
+export type MemoryEvent = typeof memoryEvents.$inferSelect;
+export type MemoryEventInsert = typeof memoryEvents.$inferInsert;
+
+export type MemoryState = typeof memoryStates.$inferSelect;
+export type MemoryStateInsert = typeof memoryStates.$inferInsert;
+
+export type MemoryExtraction = typeof memoryExtractions.$inferSelect;
+export type MemoryExtractionInsert = typeof memoryExtractions.$inferInsert;
 

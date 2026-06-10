@@ -37,6 +37,8 @@ interface MessageListProps {
   busy?: boolean;
   userAvatarUrl?: string | null;
   userNickname?: string;
+  /** 用户主动 send（输入框 / 意图 chip）时递增，强制贴底并恢复流式跟随 */
+  userSendScrollKey?: number;
 }
 
 /** 消息条数 / id 变化（新气泡、新卡片 shell） */
@@ -145,6 +147,7 @@ export function MessageList({
   busy,
   userAvatarUrl,
   userNickname,
+  userSendScrollKey = 0,
 }: MessageListProps) {
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
@@ -152,6 +155,7 @@ export function MessageList({
   const followStreamRef = React.useRef(true);
   const lastScrollTopRef = React.useRef(0);
   const prevStructureKeyRef = React.useRef<string>("");
+  const prevUserSendScrollKeyRef = React.useRef(0);
   const stickRafRef = React.useRef<number | null>(null);
   const touchYRef = React.useRef<number | null>(null);
 
@@ -226,6 +230,17 @@ export function MessageList({
       stickIfFollowing("auto");
     });
   }, [stickIfFollowing]);
+
+  // 用户主动发消息：无论当前阅读位置，强制贴底并恢复跟随
+  React.useLayoutEffect(() => {
+    if (userSendScrollKey === prevUserSendScrollKeyRef.current) return;
+    prevUserSendScrollKeyRef.current = userSendScrollKey;
+    if (userSendScrollKey === 0) return;
+    followStreamRef.current = true;
+    const cancel = scheduleScrollToBottom(scrollRef.current, "auto");
+    lastScrollTopRef.current = scrollRef.current?.scrollTop ?? 0;
+    return cancel;
+  }, [userSendScrollKey]);
 
   // 新消息 / 新卡片 shell：仅用户本来在底部时才跟随
   React.useLayoutEffect(() => {

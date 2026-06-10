@@ -21,6 +21,7 @@ export async function register(): Promise<void> {
     "@/lib/cron/jobs/daily-fortune-push"
   );
   const { dailySummaryTask } = await import("@/lib/cron/jobs/daily-summary");
+  const { registerMemoryJobs } = await import("@/lib/memory/jobs");
 
   // 防 HMR 重复注册（dev 重载会再走 register）
   try {
@@ -34,6 +35,8 @@ export async function register(): Promise<void> {
       expr: "15 0 * * *", // 00:15 每天
       task: dailySummaryTask,
     });
+    // 四层记忆定时补漏（l3-optimize / l2-backfill / l1-distill）
+    registerMemoryJobs();
   } catch (e) {
     // already registered → 忽略
     if (process.env.NODE_ENV !== "production") {

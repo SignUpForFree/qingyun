@@ -1,0 +1,79 @@
+# Caddyfile（前后端拆分版）— web + api 同域反代
+#
+# 用法：
+#   docker compose -f deploy/docker-compose.split.yml up -d
+#
+# 同域规避 CORS / cookie 跨站问题：
+#   - /api/*           → qingyun-api:3001（独立 Hono 后端）
+#   - 其余（页面/静态） → qingyun-web:3000（Next.js H5 前端）
+# httpOnly cookie qy_uid 在同域下天然可用；小程序走 Bearer JWT。
+
+{
+	email admin@fuxiaoyun.cn
+	log {
+		output stdout
+		format console
+		level INFO
+	}
+	servers {
+		max_header_size 1MB
+	}
+}
+
+fuxiaoyun.cn, www.fuxiaoyun.cn {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# 流式端点（chat / divination）：禁 buffer，逐 chunk flush（SSE 与 NDJSON 通用）
+	@stream {
+		path /api/chat /api/chat/* /api/divination/* /api/stream/*
+	}
+	reverse_proxy @stream qingyun-api:3001 {
+		flush_interval -1
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		transport http {
+			read_timeout 30m
+		}
+	}
+
+	# 其余 API → 后端
+	reverse_proxy /api/* qingyun-api:3001 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		transport http {
+			read_timeout 90s
+		}
+	}
+
+	# 页面 + 静态 → Next.js 前端
+	reverse_proxy qingyun-web:3000 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		transport http {
+			read_timeout 90s
+		}
+	}
+
+	@nextStatic path /_next/static/*
+	header @nextStatic Cache-Control "public, max-age=31536000, immutable"
+
+	handle_errors {
+		respond "服务正在恢复中，请稍后再试" {http.error.status_code}
+	}
+}
+
+:80 {
+	respond "Not Found" 404
+}

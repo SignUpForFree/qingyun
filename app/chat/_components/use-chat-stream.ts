@@ -90,6 +90,8 @@ export interface UseChatStreamReturn {
   /** dream fast：标记下一条用户消息走 /api/divination/dream 而不是 /api/chat */
   markDreamFastWaiting: () => void;
   clearDreamFastWaiting: () => void;
+  /** 用户主动 send 时递增，供 MessageList 强制贴底 */
+  userSendScrollKey: number;
 }
 
 /**
@@ -112,6 +114,10 @@ export function useChatStream({
 }: UseChatStreamOptions): UseChatStreamReturn {
   const [convId, setConvId] = React.useState<string | null>(initialConvId);
   const [messages, setMessages] = React.useState<DisplayMessage[]>(initialMessages);
+  const [userSendScrollKey, setUserSendScrollKey] = React.useState(0);
+  const bumpUserSendScroll = React.useCallback(() => {
+    setUserSendScrollKey((k) => k + 1);
+  }, []);
   const [streamingText, setStreamingText] = React.useState<string | null>(null);
   const [streamingSlipReport, setStreamingSlipReport] =
     React.useState<StreamingSlipReport | null>(null);
@@ -653,6 +659,7 @@ export function useChatStream({
           created_at: new Date().toISOString(),
         };
         setMessages((m) => [...m, userMsg]);
+        bumpUserSendScroll();
         await postSubAction("/api/divination/dream", "解梦", {
           conversationId: dreamConvId,
           mode: "fast",
@@ -678,6 +685,7 @@ export function useChatStream({
         created_at: new Date().toISOString(),
       };
       setMessages((m) => [...m, userMsg]);
+      bumpUserSendScroll();
       setBusy(true);
       setStreamingText("");
 
@@ -828,6 +836,7 @@ export function useChatStream({
       postSubAction,
       markDreamFastWaiting,
       beginAbortableRequest,
+      bumpUserSendScroll,
     ],
   );
 
@@ -848,6 +857,7 @@ export function useChatStream({
     postSubAction,
     markDreamFastWaiting,
     clearDreamFastWaiting,
+    userSendScrollKey,
   };
 }
 

@@ -100,6 +100,7 @@ export function ChatWindow({
         busy={stream.busy}
         userAvatarUrl={userAvatarUrl}
         userNickname={userNickname}
+        userSendScrollKey={stream.userSendScrollKey}
         empty={<EmptyLauncher onPick={stream.send} busy={sessionBlocked || stream.isGenerating} />}
       />
       <ChatInput

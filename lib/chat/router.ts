@@ -6,6 +6,7 @@ import { conversations, messages } from "@/lib/db/schema";
 import { chat } from "@/lib/ai/client";
 import { finalizeStreamedAiText } from "@/lib/safety/stream-output";
 import { buildPromptMessages, K_RECENT } from "@/lib/ai/summarizer";
+import { retrieveMemory, buildMemoryPromptBlock } from "@/lib/memory";
 import { serializeJson } from "@/lib/db/json";
 import { profiles } from "@/lib/db/schema";
 import type { Intent } from "@/types/domain";
@@ -234,8 +235,13 @@ export async function streamChatReply(args: {
     .filter((m) => m.role === "user" || m.role === "assistant")
     .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
 
+  // 四层记忆 RAG：第一层人格 + 向量召回的相关历史，注入 system prompt（未开启时为空）
+  const memory = await retrieveMemory(args.userId, args.text);
+  const memoryBlock = buildMemoryPromptBlock(memory);
+  const systemPrompt = memoryBlock ? `${SYSTEM_PROMPT}\n\n${memoryBlock}` : SYSTEM_PROMPT;
+
   const prompt = buildPromptMessages({
-    systemPrompt: SYSTEM_PROMPT,
+    systemPrompt,
     summary: conv?.summary ?? null,
     recent: recentExclSelf,
     userText: args.text,
@@ -247,7 +253,7 @@ export async function streamChatReply(args: {
 
   const stream = await chat({
     messages: modelMessages,
-    systemPrompt: SYSTEM_PROMPT,
+    systemPrompt,
     stream: true,
     meta: { conversationId: args.conversationId, userId: args.userId },
     abortSignal: args.abortSignal,

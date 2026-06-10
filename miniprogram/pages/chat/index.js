@@ -1,4 +1,5 @@
 const api = require("../../utils/api.js");
+const { streamChat } = require("../../utils/stream.js");
 
 let contentSafety = null;
 try {
@@ -42,6 +43,67 @@ Page({
       messages: this.data.messages.concat([{ role: "user", content: text }]),
     });
 
+    // 优先走分块流式（微信流协议）；基础库过旧 / 失败时降级到 /api/chat/sync
+    this.sendStreaming(text, userIndex);
+  },
+
+  /**
+   * 流式：wx.request enableChunked + onChunkReceived 消费后端 SSE 帧。
+   * token 事件实时拼接到最后一条 assistant 气泡，体验与 H5 一致。
+   */
+  sendStreaming(text, userIndex) {
+    const app = getApp();
+    const baseUrl = (app && app.globalData && app.globalData.baseUrl) || "";
+    const jwt = app && app.globalData && app.globalData.jwt;
+
+    const aiIndex = this.data.messages.length;
+    let started = false;
+    let acc = "";
+
+    const ensureBubble = () => {
+      if (started) return;
+      started = true;
+      this.setData({
+        messages: this.data.messages.concat([{ role: "assistant", content: "" }]),
+      });
+    };
+
+    const task = streamChat({
+      baseUrl,
+      path: "/api/chat",
+      jwt,
+      body: { conversationId: this.data.convId, text },
+      onEvent: (evt) => {
+        if (evt.type === "meta" && evt.data && evt.data.conversationId) {
+          this.setData({ convId: evt.data.conversationId });
+        } else if (evt.type === "token") {
+          ensureBubble();
+          acc += typeof evt.data === "string" ? evt.data : "";
+          this.setData({ ["messages[" + aiIndex + "].content"]: acc });
+        } else if (evt.type === "card") {
+          // 引导卡（八字/梅花/解梦/抽签）→ 提示去 H5 完成（小程序暂不渲染卡）
+          ensureBubble();
+          const tip = (evt.data && evt.data.content) || "请在 H5 内完成该功能";
+          this.setData({ ["messages[" + aiIndex + "].content"]: acc || tip });
+        }
+      },
+      onDone: () => {
+        this.setData({ sending: false });
+      },
+      onError: (err) => {
+        if (err && err.message === "CHUNKED_UNSUPPORTED") {
+          this.sendSync(text, userIndex);
+          return;
+        }
+        this.setData({ sending: false });
+        wx.showToast({ title: (err && err.message) || "发送失败", icon: "none" });
+      },
+    });
+    this._streamTask = task;
+  },
+
+  /** 非流式兜底（旧基础库 / 流式失败） */
+  sendSync(text, userIndex) {
     api
       .post("/api/chat/sync", {
         conversationId: this.data.convId,

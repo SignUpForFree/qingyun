@@ -1,0 +1,16 @@
+福小运全项目自动化验证报告
+时间: 2026-05-20T09:14:22.052Z
+层级: 2
+总计: 10 PASS / 1 FAIL / 0 WARN / 11 项
+
+PASS [healthz] api-healthz: healthz=200 body={"ok":true,"service":"qingyun-ai","time":"2026-05-
+PASS [chat] api-chat-no-auth: chat无认证=401
+PASS [签文] api-qianwen-no-auth: 签文无认证=401
+PASS [八字] api-bazi-no-auth: 八字无认证=401
+PASS [梅花] api-meihua-no-auth: 梅花无认证=401
+PASS [解梦] api-dream-validation: 解梦短文本=401
+PASS [运势] api-fortune-today: 运势today=401
+PASS [签文解读] api-explain-no-msgid: 解读缺messageId=401
+FAIL [签图] api-slip-image: 签图#1=401 type=application/json 异常
+PASS [档案] api-profiles-no-auth: 档案无认证=401
+PASS [OTP] api-otp-invalid-phone: 非法手机号=400

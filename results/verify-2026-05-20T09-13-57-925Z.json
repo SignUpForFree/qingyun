@@ -1,0 +1,1806 @@
+{
+  "timestamp": "2026-05-20T09-13-57-925Z",
+  "layer": "1",
+  "summary": {
+    "pass": 293,
+    "fail": 0,
+    "warn": 6,
+    "total": 299
+  },
+  "results": [
+    {
+      "id": "s2-solar-time-1990-06-15 14:30 杭州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 真太阳时偏移≈0.6分钟(预期≈0.6)"
+    },
+    {
+      "id": "s2-hour-zhi-1990-06-15 14:30 杭州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 时辰地支=未"
+    },
+    {
+      "id": "s2-solar-term-1990-06-15 14:30 杭州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 节气=夏至"
+    },
+    {
+      "id": "s2-zishi-boundary-1990-06-15 14:30 杭州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] is_zishi_boundary=false 正确"
+    },
+    {
+      "id": "s3-年-valid-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 年柱庚午 合法"
+    },
+    {
+      "id": "s3-月-valid-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 月柱壬午 合法"
+    },
+    {
+      "id": "s3-日-valid-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 日柱辛亥 合法"
+    },
+    {
+      "id": "s3-时-valid-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 时柱乙未 合法"
+    },
+    {
+      "id": "s3-day-master-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] dayMaster=辛 === day.gan"
+    },
+    {
+      "id": "s3-pillar-details-1990-06-15 14:30 杭州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] pillarDetails 完整"
+    },
+    {
+      "id": "s4-yueling-bonus-1990-06-15 14:30 杭州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 月令五行火 energy_score=34.4"
+    },
+    {
+      "id": "s4-strength-level-1990-06-15 14:30 杭州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] strength_level 阈值正确"
+    },
+    {
+      "id": "s4-proportion-sum-1990-06-15 14:30 杭州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] proportion 总和=100.0%"
+    },
+    {
+      "id": "s5-xchh-priority-1990-06-15 14:30 杭州 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] XCHH优先级正确(三会>三合>六冲>三刑>六合>六害>自刑)"
+    },
+    {
+      "id": "s5-count-nonneg-1990-06-15 14:30 杭州 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] finalScores 全部非负"
+    },
+    {
+      "id": "s6-wang-status-1990-06-15 14:30 杭州 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 月令五行火在月令状态=旺"
+    },
+    {
+      "id": "s6-coeff-1990-06-15 14:30 杭州 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 系数 旺1.5/相1.2/休0.8/囚0.6/死0.5"
+    },
+    {
+      "id": "s7-day-master-adjust-1990-06-15 14:30 杭州 男",
+      "section": "§7 日主微调",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 日主金在月令火状态=囚 微调=-5"
+    },
+    {
+      "id": "s8-tian-gan-tg-1990-06-15 14:30 杭州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 天干十神全部合法"
+    },
+    {
+      "id": "s8-bangfu-positive-1990-06-15 14:30 杭州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] bangfu=2.6 kexiehao=6.6"
+    },
+    {
+      "id": "s8-bangfu-consistent-1990-06-15 14:30 杭州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 中和与帮扶/克泄耗方向一致"
+    },
+    {
+      "id": "s9-strength-type-1990-06-15 14:30 杭州 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] strength_type=中和"
+    },
+    {
+      "id": "s9-zhonghe-score-1990-06-15 14:30 杭州 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 中和 final_score=-4 在[-10,10]"
+    },
+    {
+      "id": "s10-no-overlap-1990-06-15 14:30 杭州 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 喜用/忌神无重叠"
+    },
+    {
+      "id": "s10-tiaohou-1990-06-15 14:30 杭州 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 调候用神=水,金"
+    },
+    {
+      "id": "s11-dayun-count-1990-06-15 14:30 杭州 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运8步"
+    },
+    {
+      "id": "s11-dayun-direction-1990-06-15 14:30 杭州 男",
+      "section": "§11 大运流年",
+      "verdict": "WARN",
+      "detail": "[1990-06-15 14:30 杭州 男] 顺逆排: 阳年庚男→应顺排, 首步癸未"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-1",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运癸未 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-2",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运甲申 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-3",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运乙酉 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-4",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运丙戌 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-5",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运丁亥 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-6",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运戊子 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-7",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运己丑 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1990-06-15 14:30 杭州 男-8",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 大运庚寅 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-count-1990-06-15 14:30 杭州 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年5年"
+    },
+    {
+      "id": "s11-liunian-fortune-1990-06-15 14:30 杭州 男-2024",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年2024=甲辰 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1990-06-15 14:30 杭州 男-2025",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年2025=乙巳 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1990-06-15 14:30 杭州 男-2026",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年2026=丙午 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1990-06-15 14:30 杭州 男-2027",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年2027=丁未 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1990-06-15 14:30 杭州 男-2028",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 流年2028=戊申 fortune=平"
+    },
+    {
+      "id": "s12-dimensions-1990-06-15 14:30 杭州 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 6维度"
+    },
+    {
+      "id": "s12-dim-names-1990-06-15 14:30 杭州 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 维度名=性格,事业,财运,感情,健康,人际"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-性格",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 性格 4标签"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-事业",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 事业 3标签"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-财运",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 财运 2标签"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-感情",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 感情 1标签"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-健康",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 健康 4标签"
+    },
+    {
+      "id": "s12-label-count-1990-06-15 14:30 杭州 男-人际",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] 人际 3标签"
+    },
+    {
+      "id": "cross-tengod-compat-1990-06-15 14:30 杭州 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] tenGods.year=劫财 与 tian_gan_ten_gods[\"年干\"]一致"
+    },
+    {
+      "id": "cross-yongshen-compat-1990-06-15 14:30 杭州 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1990-06-15 14:30 杭州 男] yongShen兼容字段完整(gejuType=中和, strength=46)"
+    },
+    {
+      "id": "s2-solar-time-1984-03-15 10:00 北京 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 真太阳时偏移≈-14.4分钟(预期≈-14.4)"
+    },
+    {
+      "id": "s2-hour-zhi-1984-03-15 10:00 北京 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 时辰地支=巳"
+    },
+    {
+      "id": "s2-solar-term-1984-03-15 10:00 北京 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 节气=春分"
+    },
+    {
+      "id": "s2-zishi-boundary-1984-03-15 10:00 北京 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] is_zishi_boundary=false 正确"
+    },
+    {
+      "id": "s3-年-valid-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 年柱甲子 合法"
+    },
+    {
+      "id": "s3-月-valid-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 月柱丁卯 合法"
+    },
+    {
+      "id": "s3-日-valid-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 日柱戊申 合法"
+    },
+    {
+      "id": "s3-时-valid-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 时柱丁巳 合法"
+    },
+    {
+      "id": "s3-day-master-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] dayMaster=戊 === day.gan"
+    },
+    {
+      "id": "s3-pillar-details-1984-03-15 10:00 北京 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] pillarDetails 完整"
+    },
+    {
+      "id": "s4-yueling-bonus-1984-03-15 10:00 北京 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 月令五行木 energy_score=31.1"
+    },
+    {
+      "id": "s4-strength-level-1984-03-15 10:00 北京 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] strength_level 阈值正确"
+    },
+    {
+      "id": "s4-proportion-sum-1984-03-15 10:00 北京 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] proportion 总和=100.1%"
+    },
+    {
+      "id": "s5-xchh-priority-1984-03-15 10:00 北京 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] XCHH优先级正确(三会>三合>六冲>三刑>六合>六害>自刑)"
+    },
+    {
+      "id": "s5-count-nonneg-1984-03-15 10:00 北京 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] finalScores 全部非负"
+    },
+    {
+      "id": "s6-wang-status-1984-03-15 10:00 北京 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 月令五行木在月令状态=旺"
+    },
+    {
+      "id": "s6-coeff-1984-03-15 10:00 北京 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 系数 旺1.5/相1.2/休0.8/囚0.6/死0.5"
+    },
+    {
+      "id": "s7-day-master-adjust-1984-03-15 10:00 北京 男",
+      "section": "§7 日主微调",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 日主土在月令木状态=囚 微调=-5"
+    },
+    {
+      "id": "s8-tian-gan-tg-1984-03-15 10:00 北京 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 天干十神全部合法"
+    },
+    {
+      "id": "s8-bangfu-positive-1984-03-15 10:00 北京 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] bangfu=3.7 kexiehao=4.8"
+    },
+    {
+      "id": "s8-bangfu-consistent-1984-03-15 10:00 北京 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 中和与帮扶/克泄耗方向一致"
+    },
+    {
+      "id": "s9-strength-type-1984-03-15 10:00 北京 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] strength_type=中和"
+    },
+    {
+      "id": "s9-zhonghe-score-1984-03-15 10:00 北京 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 中和 final_score=-1.1 在[-10,10]"
+    },
+    {
+      "id": "s10-no-overlap-1984-03-15 10:00 北京 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 喜用/忌神无重叠"
+    },
+    {
+      "id": "s10-tiaohou-1984-03-15 10:00 北京 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 调候用神=火,土"
+    },
+    {
+      "id": "s11-dayun-count-1984-03-15 10:00 北京 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运8步"
+    },
+    {
+      "id": "s11-dayun-direction-1984-03-15 10:00 北京 男",
+      "section": "§11 大运流年",
+      "verdict": "WARN",
+      "detail": "[1984-03-15 10:00 北京 男] 顺逆排: 阳年甲男→应顺排, 首步戊辰"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-1",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运戊辰 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-2",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运己巳 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-3",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运庚午 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-4",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运辛未 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-5",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运壬申 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-6",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运癸酉 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-7",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运甲戌 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1984-03-15 10:00 北京 男-8",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 大运乙亥 fortune=平"
+    },
+    {
+      "id": "s11-liunian-count-1984-03-15 10:00 北京 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年5年"
+    },
+    {
+      "id": "s11-liunian-fortune-1984-03-15 10:00 北京 男-2024",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年2024=甲辰 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1984-03-15 10:00 北京 男-2025",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年2025=乙巳 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1984-03-15 10:00 北京 男-2026",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年2026=丙午 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1984-03-15 10:00 北京 男-2027",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年2027=丁未 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1984-03-15 10:00 北京 男-2028",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 流年2028=戊申 fortune=吉"
+    },
+    {
+      "id": "s12-dimensions-1984-03-15 10:00 北京 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 6维度"
+    },
+    {
+      "id": "s12-dim-names-1984-03-15 10:00 北京 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 维度名=性格,事业,财运,感情,健康,人际"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-性格",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 性格 2标签"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-事业",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 事业 1标签"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-财运",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 财运 1标签"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-感情",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 感情 1标签"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-健康",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 健康 3标签"
+    },
+    {
+      "id": "s12-label-count-1984-03-15 10:00 北京 男-人际",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] 人际 2标签"
+    },
+    {
+      "id": "cross-tengod-compat-1984-03-15 10:00 北京 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] tenGods.year=七杀 与 tian_gan_ten_gods[\"年干\"]一致"
+    },
+    {
+      "id": "cross-yongshen-compat-1984-03-15 10:00 北京 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1984-03-15 10:00 北京 男] yongShen兼容字段完整(gejuType=中和, strength=49)"
+    },
+    {
+      "id": "s2-solar-time-1975-12-20 06:00 上海 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 真太阳时偏移≈5.9分钟(预期≈5.9)"
+    },
+    {
+      "id": "s2-hour-zhi-1975-12-20 06:00 上海 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 时辰地支=卯"
+    },
+    {
+      "id": "s2-solar-term-1975-12-20 06:00 上海 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 节气=DONG_ZHI"
+    },
+    {
+      "id": "s2-zishi-boundary-1975-12-20 06:00 上海 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] is_zishi_boundary=false 正确"
+    },
+    {
+      "id": "s3-年-valid-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 年柱乙卯 合法"
+    },
+    {
+      "id": "s3-月-valid-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 月柱戊子 合法"
+    },
+    {
+      "id": "s3-日-valid-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 日柱庚子 合法"
+    },
+    {
+      "id": "s3-时-valid-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 时柱己卯 合法"
+    },
+    {
+      "id": "s3-day-master-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] dayMaster=庚 === day.gan"
+    },
+    {
+      "id": "s3-pillar-details-1975-12-20 06:00 上海 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] pillarDetails 完整"
+    },
+    {
+      "id": "s4-yueling-bonus-1975-12-20 06:00 上海 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 月令五行水 energy_score=35"
+    },
+    {
+      "id": "s4-strength-level-1975-12-20 06:00 上海 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] strength_level 阈值正确"
+    },
+    {
+      "id": "s4-proportion-sum-1975-12-20 06:00 上海 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] proportion 总和=100.0%"
+    },
+    {
+      "id": "s5-xchh-priority-1975-12-20 06:00 上海 女",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] XCHH优先级正确(三会>三合>六冲>三刑>六合>六害>自刑)"
+    },
+    {
+      "id": "s5-count-nonneg-1975-12-20 06:00 上海 女",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] finalScores 全部非负"
+    },
+    {
+      "id": "s6-wang-status-1975-12-20 06:00 上海 女",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 月令五行水在月令状态=旺"
+    },
+    {
+      "id": "s6-coeff-1975-12-20 06:00 上海 女",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 系数 旺1.5/相1.2/休0.8/囚0.6/死0.5"
+    },
+    {
+      "id": "s7-day-master-adjust-1975-12-20 06:00 上海 女",
+      "section": "§7 日主微调",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 日主金在月令水状态=相 微调=15"
+    },
+    {
+      "id": "s8-tian-gan-tg-1975-12-20 06:00 上海 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 天干十神全部合法"
+    },
+    {
+      "id": "s8-bangfu-positive-1975-12-20 06:00 上海 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] bangfu=7.0 kexiehao=6.1"
+    },
+    {
+      "id": "s8-bangfu-consistent-1975-12-20 06:00 上海 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 中和与帮扶/克泄耗方向一致"
+    },
+    {
+      "id": "s9-strength-type-1975-12-20 06:00 上海 女",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] strength_type=中和"
+    },
+    {
+      "id": "s9-zhonghe-score-1975-12-20 06:00 上海 女",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 中和 final_score=0.9 在[-10,10]"
+    },
+    {
+      "id": "s10-no-overlap-1975-12-20 06:00 上海 女",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 喜用/忌神无重叠"
+    },
+    {
+      "id": "s10-tiaohou-1975-12-20 06:00 上海 女",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 调候用神=火,土"
+    },
+    {
+      "id": "s11-dayun-count-1975-12-20 06:00 上海 女",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运8步"
+    },
+    {
+      "id": "s11-dayun-direction-1975-12-20 06:00 上海 女",
+      "section": "§11 大运流年",
+      "verdict": "WARN",
+      "detail": "[1975-12-20 06:00 上海 女] 顺逆排: 阳年乙女→应顺排, 首步己丑"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-1",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运己丑 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-2",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运庚寅 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-3",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运辛卯 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-4",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运壬辰 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-5",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运癸巳 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-6",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运甲午 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-7",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运乙未 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1975-12-20 06:00 上海 女-8",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 大运丙申 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-count-1975-12-20 06:00 上海 女",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年5年"
+    },
+    {
+      "id": "s11-liunian-fortune-1975-12-20 06:00 上海 女-2024",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年2024=甲辰 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1975-12-20 06:00 上海 女-2025",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年2025=乙巳 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1975-12-20 06:00 上海 女-2026",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年2026=丙午 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-1975-12-20 06:00 上海 女-2027",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年2027=丁未 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-1975-12-20 06:00 上海 女-2028",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 流年2028=戊申 fortune=吉"
+    },
+    {
+      "id": "s12-dimensions-1975-12-20 06:00 上海 女",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 6维度"
+    },
+    {
+      "id": "s12-dim-names-1975-12-20 06:00 上海 女",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 维度名=性格,事业,财运,感情,健康,人际"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-性格",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 性格 2标签"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-事业",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 事业 1标签"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-财运",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 财运 2标签"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-感情",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 感情 2标签"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-健康",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 健康 2标签"
+    },
+    {
+      "id": "s12-label-count-1975-12-20 06:00 上海 女-人际",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] 人际 1标签"
+    },
+    {
+      "id": "cross-tengod-compat-1975-12-20 06:00 上海 女",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] tenGods.year=正财 与 tian_gan_ten_gods[\"年干\"]一致"
+    },
+    {
+      "id": "cross-yongshen-compat-1975-12-20 06:00 上海 女",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1975-12-20 06:00 上海 女] yongShen兼容字段完整(gejuType=中和, strength=51)"
+    },
+    {
+      "id": "s2-solar-time-2000-08-08 12:00 广州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 真太阳时偏移≈-27.0分钟(预期≈-27.0)"
+    },
+    {
+      "id": "s2-hour-zhi-2000-08-08 12:00 广州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 时辰地支=午"
+    },
+    {
+      "id": "s2-solar-term-2000-08-08 12:00 广州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 节气=立秋"
+    },
+    {
+      "id": "s2-zishi-boundary-2000-08-08 12:00 广州 男",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] is_zishi_boundary=false 正确"
+    },
+    {
+      "id": "s3-年-valid-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 年柱庚辰 合法"
+    },
+    {
+      "id": "s3-月-valid-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 月柱甲申 合法"
+    },
+    {
+      "id": "s3-日-valid-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 日柱戊戌 合法"
+    },
+    {
+      "id": "s3-时-valid-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 时柱戊午 合法"
+    },
+    {
+      "id": "s3-day-master-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] dayMaster=戊 === day.gan"
+    },
+    {
+      "id": "s3-pillar-details-2000-08-08 12:00 广州 男",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] pillarDetails 完整"
+    },
+    {
+      "id": "s4-yueling-bonus-2000-08-08 12:00 广州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 月令五行金 energy_score=33.3"
+    },
+    {
+      "id": "s4-strength-level-2000-08-08 12:00 广州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] strength_level 阈值正确"
+    },
+    {
+      "id": "s4-proportion-sum-2000-08-08 12:00 广州 男",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] proportion 总和=100.1%"
+    },
+    {
+      "id": "s5-xchh-priority-2000-08-08 12:00 广州 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] XCHH优先级正确(三会>三合>六冲>三刑>六合>六害>自刑)"
+    },
+    {
+      "id": "s5-count-nonneg-2000-08-08 12:00 广州 男",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] finalScores 全部非负"
+    },
+    {
+      "id": "s6-wang-status-2000-08-08 12:00 广州 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 月令五行金在月令状态=旺"
+    },
+    {
+      "id": "s6-coeff-2000-08-08 12:00 广州 男",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 系数 旺1.5/相1.2/休0.8/囚0.6/死0.5"
+    },
+    {
+      "id": "s7-day-master-adjust-2000-08-08 12:00 广州 男",
+      "section": "§7 日主微调",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 日主土在月令金状态=相 微调=15"
+    },
+    {
+      "id": "s8-tian-gan-tg-2000-08-08 12:00 广州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 天干十神全部合法"
+    },
+    {
+      "id": "s8-bangfu-positive-2000-08-08 12:00 广州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] bangfu=8.7 kexiehao=4.8"
+    },
+    {
+      "id": "s8-bangfu-consistent-2000-08-08 12:00 广州 男",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 中和与帮扶/克泄耗方向一致"
+    },
+    {
+      "id": "s9-strength-type-2000-08-08 12:00 广州 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] strength_type=中和"
+    },
+    {
+      "id": "s9-zhonghe-score-2000-08-08 12:00 广州 男",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 中和 final_score=3.9 在[-10,10]"
+    },
+    {
+      "id": "s10-no-overlap-2000-08-08 12:00 广州 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 喜用/忌神无重叠"
+    },
+    {
+      "id": "s10-tiaohou-2000-08-08 12:00 广州 男",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 调候用神=水,木"
+    },
+    {
+      "id": "s11-dayun-count-2000-08-08 12:00 广州 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运8步"
+    },
+    {
+      "id": "s11-dayun-direction-2000-08-08 12:00 广州 男",
+      "section": "§11 大运流年",
+      "verdict": "WARN",
+      "detail": "[2000-08-08 12:00 广州 男] 顺逆排: 阳年庚男→应顺排, 首步乙酉"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-1",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运乙酉 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-2",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运丙戌 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-3",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运丁亥 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-4",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运戊子 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-5",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运己丑 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-6",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运庚寅 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-7",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运辛卯 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-2000-08-08 12:00 广州 男-8",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 大运壬辰 fortune=平"
+    },
+    {
+      "id": "s11-liunian-count-2000-08-08 12:00 广州 男",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年5年"
+    },
+    {
+      "id": "s11-liunian-fortune-2000-08-08 12:00 广州 男-2024",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年2024=甲辰 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-2000-08-08 12:00 广州 男-2025",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年2025=乙巳 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-2000-08-08 12:00 广州 男-2026",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年2026=丙午 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-2000-08-08 12:00 广州 男-2027",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年2027=丁未 fortune=吉"
+    },
+    {
+      "id": "s11-liunian-fortune-2000-08-08 12:00 广州 男-2028",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 流年2028=戊申 fortune=平"
+    },
+    {
+      "id": "s12-dimensions-2000-08-08 12:00 广州 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 6维度"
+    },
+    {
+      "id": "s12-dim-names-2000-08-08 12:00 广州 男",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 维度名=性格,事业,财运,感情,健康,人际"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-性格",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 性格 3标签"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-事业",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 事业 1标签"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-财运",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 财运 1标签"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-感情",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 感情 3标签"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-健康",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 健康 4标签"
+    },
+    {
+      "id": "s12-label-count-2000-08-08 12:00 广州 男-人际",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] 人际 2标签"
+    },
+    {
+      "id": "cross-tengod-compat-2000-08-08 12:00 广州 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] tenGods.year=食神 与 tian_gan_ten_gods[\"年干\"]一致"
+    },
+    {
+      "id": "cross-yongshen-compat-2000-08-08 12:00 广州 男",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[2000-08-08 12:00 广州 男] yongShen兼容字段完整(gejuType=中和, strength=54)"
+    },
+    {
+      "id": "s2-solar-time-1995-02-04 09:00 成都 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 真太阳时偏移≈-63.7分钟(预期≈-63.7)"
+    },
+    {
+      "id": "s2-hour-zhi-1995-02-04 09:00 成都 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 时辰地支=辰"
+    },
+    {
+      "id": "s2-solar-term-1995-02-04 09:00 成都 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 节气=立春"
+    },
+    {
+      "id": "s2-zishi-boundary-1995-02-04 09:00 成都 女",
+      "section": "§2 时空校正",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] is_zishi_boundary=false 正确"
+    },
+    {
+      "id": "s3-年-valid-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 年柱甲戌 合法"
+    },
+    {
+      "id": "s3-月-valid-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 月柱丁丑 合法"
+    },
+    {
+      "id": "s3-日-valid-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 日柱丙寅 合法"
+    },
+    {
+      "id": "s3-时-valid-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 时柱壬辰 合法"
+    },
+    {
+      "id": "s3-day-master-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] dayMaster=丙 === day.gan"
+    },
+    {
+      "id": "s3-pillar-details-1995-02-04 09:00 成都 女",
+      "section": "§3 四柱排盘",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] pillarDetails 完整"
+    },
+    {
+      "id": "s4-yueling-bonus-1995-02-04 09:00 成都 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 月令五行土 energy_score=39.5"
+    },
+    {
+      "id": "s4-strength-level-1995-02-04 09:00 成都 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] strength_level 阈值正确"
+    },
+    {
+      "id": "s4-proportion-sum-1995-02-04 09:00 成都 女",
+      "section": "§4 五行统计",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] proportion 总和=99.9%"
+    },
+    {
+      "id": "s5-xchh-priority-1995-02-04 09:00 成都 女",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] XCHH优先级正确(三会>三合>六冲>三刑>六合>六害>自刑)"
+    },
+    {
+      "id": "s5-count-nonneg-1995-02-04 09:00 成都 女",
+      "section": "§5 刑冲合害",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] finalScores 全部非负"
+    },
+    {
+      "id": "s6-wang-status-1995-02-04 09:00 成都 女",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 月令五行土在月令状态=旺"
+    },
+    {
+      "id": "s6-coeff-1995-02-04 09:00 成都 女",
+      "section": "§6 旺相休囚",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 系数 旺1.5/相1.2/休0.8/囚0.6/死0.5"
+    },
+    {
+      "id": "s7-day-master-adjust-1995-02-04 09:00 成都 女",
+      "section": "§7 日主微调",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 日主火在月令土状态=相 微调=15"
+    },
+    {
+      "id": "s8-tian-gan-tg-1995-02-04 09:00 成都 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 天干十神全部合法"
+    },
+    {
+      "id": "s8-bangfu-positive-1995-02-04 09:00 成都 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] bangfu=8.4 kexiehao=4.8"
+    },
+    {
+      "id": "s8-bangfu-consistent-1995-02-04 09:00 成都 女",
+      "section": "§8 十神计算",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 中和与帮扶/克泄耗方向一致"
+    },
+    {
+      "id": "s9-strength-type-1995-02-04 09:00 成都 女",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] strength_type=中和"
+    },
+    {
+      "id": "s9-zhonghe-score-1995-02-04 09:00 成都 女",
+      "section": "§9 旺衰判定",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 中和 final_score=3.7 在[-10,10]"
+    },
+    {
+      "id": "s10-no-overlap-1995-02-04 09:00 成都 女",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 喜用/忌神无重叠"
+    },
+    {
+      "id": "s10-tiaohou-1995-02-04 09:00 成都 女",
+      "section": "§10 喜用神",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 调候用神=木,水"
+    },
+    {
+      "id": "s11-dayun-count-1995-02-04 09:00 成都 女",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运8步"
+    },
+    {
+      "id": "s11-dayun-direction-1995-02-04 09:00 成都 女",
+      "section": "§11 大运流年",
+      "verdict": "WARN",
+      "detail": "[1995-02-04 09:00 成都 女] 顺逆排: 阳年甲女→应逆排, 首步丙子"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-1",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运丙子 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-2",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运乙亥 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-3",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运甲戌 fortune=平"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-4",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运癸酉 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-5",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运壬申 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-6",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运辛未 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-7",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运庚午 fortune=吉"
+    },
+    {
+      "id": "s11-dayun-fortune-1995-02-04 09:00 成都 女-8",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 大运己巳 fortune=平"
+    },
+    {
+      "id": "s11-liunian-count-1995-02-04 09:00 成都 女",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年5年"
+    },
+    {
+      "id": "s11-liunian-fortune-1995-02-04 09:00 成都 女-2024",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年2024=甲辰 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1995-02-04 09:00 成都 女-2025",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年2025=乙巳 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1995-02-04 09:00 成都 女-2026",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年2026=丙午 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1995-02-04 09:00 成都 女-2027",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年2027=丁未 fortune=平"
+    },
+    {
+      "id": "s11-liunian-fortune-1995-02-04 09:00 成都 女-2028",
+      "section": "§11 大运流年",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 流年2028=戊申 fortune=平"
+    },
+    {
+      "id": "s12-dimensions-1995-02-04 09:00 成都 女",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 6维度"
+    },
+    {
+      "id": "s12-dim-names-1995-02-04 09:00 成都 女",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 维度名=性格,事业,财运,感情,健康,人际"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-性格",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 性格 3标签"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-事业",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 事业 2标签"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-财运",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 财运 2标签"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-感情",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 感情 1标签"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-健康",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 健康 3标签"
+    },
+    {
+      "id": "s12-label-count-1995-02-04 09:00 成都 女-人际",
+      "section": "§12 六维标签",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] 人际 2标签"
+    },
+    {
+      "id": "cross-tengod-compat-1995-02-04 09:00 成都 女",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] tenGods.year=偏印 与 tian_gan_ten_gods[\"年干\"]一致"
+    },
+    {
+      "id": "cross-yongshen-compat-1995-02-04 09:00 成都 女",
+      "section": "跨步骤一致",
+      "verdict": "PASS",
+      "detail": "[1995-02-04 09:00 成都 女] yongShen兼容字段完整(gejuType=中和, strength=54)"
+    },
+    {
+      "id": "qw-100-slips",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签文数量=100"
+    },
+    {
+      "id": "qw-unique-numbers",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签号1-100唯一"
+    },
+    {
+      "id": "qw-6-levels",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签等级=上上,上吉,吉,平,渐顺,慎行"
+    },
+    {
+      "id": "qw-poem-lines",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签诗行数合理"
+    },
+    {
+      "id": "qw-short-poems",
+      "section": "签文数据",
+      "verdict": "WARN",
+      "detail": "6签诗仅1行: #71,72,74,75,91,93"
+    },
+    {
+      "id": "qw-6-dims",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签分类=综合运势,事业学业,财运,感情姻缘,人际贵人,平安健康"
+    },
+    {
+      "id": "qw-6-readings",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "每签有6类解读"
+    },
+    {
+      "id": "qw-level-dist",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "签等级分布: {\"上上\":10,\"上吉\":20,\"吉\":25,\"平\":25,\"渐顺\":15,\"慎行\":5}"
+    },
+    {
+      "id": "qw-deterministic",
+      "section": "签文抽取",
+      "verdict": "PASS",
+      "detail": "同seed抽签确定: number=74"
+    },
+    {
+      "id": "qw-draw-slip",
+      "section": "签文抽取",
+      "verdict": "PASS",
+      "detail": "drawSlip成功: #27 \"同心同行\" dimensionReading长度=17"
+    },
+    {
+      "id": "qw-get-all-slips",
+      "section": "签文数据",
+      "verdict": "PASS",
+      "detail": "1-100签全部可查询且数据完整"
+    },
+    {
+      "id": "qw-weight-adjust-weak",
+      "section": "签文权重",
+      "verdict": "PASS",
+      "detail": "身弱慎行权重17 = 基础12+5"
+    },
+    {
+      "id": "qw-weight-adjust-strong",
+      "section": "签文权重",
+      "verdict": "PASS",
+      "detail": "身强上吉+吉权重+3"
+    },
+    {
+      "id": "mh-8-trigrams",
+      "section": "八卦数据",
+      "verdict": "PASS",
+      "detail": "8经卦数量=8"
+    },
+    {
+      "id": "mh-trigram-wuxing",
+      "section": "八卦数据",
+      "verdict": "PASS",
+      "detail": "每个经卦有五行映射"
+    },
+    {
+      "id": "mh-trigram-number",
+      "section": "八卦数据",
+      "verdict": "PASS",
+      "detail": "每个经卦有数字映射"
+    },
+    {
+      "id": "mh-trigram-roundtrip",
+      "section": "八卦数据",
+      "verdict": "PASS",
+      "detail": "trigramByNumber roundtrip 正确"
+    },
+    {
+      "id": "mh-64-hexagrams",
+      "section": "64卦数据",
+      "verdict": "PASS",
+      "detail": "64卦数量=64"
+    },
+    {
+      "id": "mh-cast-by-time",
+      "section": "时间起卦",
+      "verdict": "PASS",
+      "detail": "时间起卦: 上艮 下巽 动爻=3"
+    },
+    {
+      "id": "mh-cast-by-number-1",
+      "section": "数字起卦",
+      "verdict": "PASS",
+      "detail": "1数起卦: 上离 下离 method=number-1"
+    },
+    {
+      "id": "mh-cast-by-number-2",
+      "section": "数字起卦",
+      "verdict": "PASS",
+      "detail": "2数起卦成功"
+    },
+    {
+      "id": "mh-cast-by-number-3",
+      "section": "数字起卦",
+      "verdict": "PASS",
+      "detail": "3数起卦成功"
+    },
+    {
+      "id": "mh-ti-yong",
+      "section": "体用关系",
+      "verdict": "PASS",
+      "detail": "体卦=艮 用卦=巽 关系=yong_ke_ti"
+    },
+    {
+      "id": "mh-ti-yong-wuxing",
+      "section": "体用关系",
+      "verdict": "PASS",
+      "detail": "体五行=土 用五行=木"
+    },
+    {
+      "id": "mh-cast-deterministic",
+      "section": "起卦确定性",
+      "verdict": "PASS",
+      "detail": "同输入起卦确定"
+    },
+    {
+      "id": "ft-7-dims",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "7维度数量=7"
+    },
+    {
+      "id": "ft-7-scores",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "7维度评分keys=7"
+    },
+    {
+      "id": "ft-score-range",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "7维度评分均在55-95范围"
+    },
+    {
+      "id": "ft-overall-range",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "overall=78"
+    },
+    {
+      "id": "ft-meta-daypillar",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "dayPillar=甲午"
+    },
+    {
+      "id": "ft-attributes",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "lucky属性=8个: color,direction,hour,number,flower,item,accessory,food"
+    },
+    {
+      "id": "ft-one-liner",
+      "section": "每日运势",
+      "verdict": "PASS",
+      "detail": "one-liner=\"今天适合复盘一下账目或留意小机会，但别铺太大。\""
+    },
+    {
+      "id": "dr-short-text",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "<10字拒绝: 正确拒绝"
+    },
+    {
+      "id": "dr-normal-text",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "正常文本通过校验"
+    },
+    {
+      "id": "dr-bad-emotion",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "非法emotion拒绝"
+    },
+    {
+      "id": "dr-good-emotion",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "合法emotion通过"
+    },
+    {
+      "id": "dr-hint-平静",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "emotionHint包含\"平静\""
+    },
+    {
+      "id": "dr-hint-害怕",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "emotionHint包含\"害怕\""
+    },
+    {
+      "id": "dr-hint-困惑",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "emotionHint包含\"困惑\""
+    },
+    {
+      "id": "dr-hint-愉悦",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "emotionHint包含\"愉悦\""
+    },
+    {
+      "id": "dr-hint-难过",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "emotionHint包含\"难过\""
+    },
+    {
+      "id": "dr-5-emotions",
+      "section": "解梦输入",
+      "verdict": "PASS",
+      "detail": "5种emotion: 平静,害怕,困惑,愉悦,难过"
+    },
+    {
+      "id": "ai-sanitizer",
+      "section": "AI Prompt",
+      "verdict": "PASS",
+      "detail": "sanitizer命中2个禁词"
+    },
+    {
+      "id": "ai-safety-guard",
+      "section": "AI Prompt",
+      "verdict": "PASS",
+      "detail": "正常文本通过安全检查"
+    }
+  ]
+}
