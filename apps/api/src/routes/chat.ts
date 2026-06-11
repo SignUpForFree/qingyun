@@ -12,6 +12,7 @@ import {
 } from "@/lib/chat/conversations-repo";
 import { checkHardBlock } from "@/lib/safety/guard-result";
 import { buildChatStream, parseIntentQuery, prepareChatTurn } from "@/lib/chat/turn";
+import { emptyChatEntry, handleChatEntry } from "@/lib/chat/entry";
 import { ensureUserWithPlaceholderProfile } from "@/lib/auth/ensure-placeholder-profile";
 import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 import type { Intent } from "@/types/domain";
@@ -55,6 +56,19 @@ chat.post("/", async (c) => {
   const respHeaders = new Headers(headers);
   if (!existing) respHeaders.append("Set-Cookie", serializeSessionCookie(userId));
   return new Response(stream, { headers: respHeaders });
+});
+
+/**
+ * GET /api/chat/entry — /chat 入口数据（续会话/初始消息/默认档）。
+ * 不自动铸 uid：未登录时 dev 返回空入口，prod → 401。
+ */
+chat.get("/entry", (c) => {
+  const userId = resolveUserId(c);
+  if (!userId) {
+    if (process.env.NODE_ENV === "production") return c.json({ error: "未登录" }, 401);
+    return c.json(emptyChatEntry());
+  }
+  return handleChatEntry(c.req.raw, userId);
 });
 
 const setProfileSchema = z.object({

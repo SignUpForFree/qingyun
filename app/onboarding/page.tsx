@@ -1,37 +1,23 @@
+"use client";
+
+import * as React from "react";
 import { OnboardingClient } from "./_components/OnboardingClient";
-import { getCurrentUserId } from "@/lib/auth/session";
-import { ensureUserWithPlaceholderProfile } from "@/lib/auth/ensure-placeholder-profile";
 
 /**
- * Onboarding 入口（RSC）
+ * Onboarding 入口（前后端拆分：客户端 fetch，web 不直写 DB）
  *
- * V2.0 (M1.11)：首次登录引导。M1.7 OAuth callback 已为新用户创建占位默认档
- * （gender=other / birth_date=1990-01-01 / birth_time=12:00 / birth_place="未填"），
- * 本页让用户用真实信息覆盖占位，提交时走 PUT /api/me/profiles/[defaultId]。
+ * 首次登录引导。OAuth/手机号登录首访已建占位默认档；本页让用户用真实信息覆盖占位，
+ * 提交时走 PUT /api/me/profiles/[defaultId]。
  *
- * 2026-05-04 修复 "默认档案缺失，请重新登录"：
- *   有些登录路径（旧 cookie / db reset 后 / 第三方 OAuth bug）会让用户落到这里时
- *   db 里没有任何 profile（哪怕占位档也没）。Step3 GET list 找不到 default →
- *   报错让用户重登 = 体验差。
- *   修法：进 onboarding 时若已有 cookie 就 server 端 ensureUserWithPlaceholderProfile
- *   兜底（幂等：user 已存在或已有 profile 则 no-op）。无 cookie 的用户保持原行为，
- *   提交时 apiFetch 401 → LoginSheet 弹登录窗。
- *
- * 注意：RSC 不能 set cookie，所以**不**主动建 cookie；只补 db 占位档。
- *
- * 编辑模式（?edit=1 → 从已有档案预填）已下线：M1.11 阶段一律以空白表单进入。
- * TODO(M1.12 /me): /me 页面将提供独立的「编辑档案」UX（多档案 CRUD）。
+ * 兜底：进页面时若已有 cookie 就 POST /api/me/ensure-profile 幂等补占位档
+ * （历史上有些登录路径会让 db 里没有任何 profile，Step3 GET list 找不到 default 报错）。
+ * 用裸 fetch + 吞错：匿名（无 cookie 401）不弹登录窗，提交时再走登录。
  */
-export const dynamic = "force-dynamic";
-
-export default async function OnboardingPage() {
-  const userId = await getCurrentUserId();
-  if (userId) {
-    try {
-      ensureUserWithPlaceholderProfile(userId);
-    } catch (e) {
-      console.error("[onboarding] ensure placeholder profile failed", e);
-    }
-  }
+export default function OnboardingPage() {
+  React.useEffect(() => {
+    fetch("/api/me/ensure-profile", { method: "POST", credentials: "include" }).catch(
+      () => {},
+    );
+  }, []);
   return <OnboardingClient />;
 }

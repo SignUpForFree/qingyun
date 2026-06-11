@@ -7,6 +7,7 @@ import {
   handleWeeklyRegenerate,
   handleMonthlyRegenerate,
 } from "@/lib/fortune/handlers/regenerate";
+import { handleFortuneDetail } from "@/lib/fortune/handlers/detail";
 import { ensureUserId } from "../auth.js";
 
 /**
@@ -91,6 +92,9 @@ fortune.get("/monthly", (c) => {
     throw e;
   }
 });
+
+// 运势详情（日/周/月）— 复用 core handler（含默认档昵称/头像）
+fortune.get("/detail", (c) => handleFortuneDetail(c.req.raw, ensureUserId(c)));
 
 // ── reading SWR 升级（fallback → AI），核心逻辑复用 @qingyun/core handler ──
 // ensureUserId(c) 铸/取 cookie；handler 返回标准 Response 直接透传。

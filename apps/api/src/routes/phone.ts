@@ -2,11 +2,17 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { sendOtp, verifyOtp } from "@/lib/auth/phone-otp";
 import { bindPhone, PhoneAlreadyBoundError } from "@/lib/auth/phone-bind";
+import { getMaskedPhone } from "@/lib/profile/phone-status";
 import { requireAuth } from "../auth.js";
 
-/** 登录态下的手机号发码/换绑（平移自 app/api/me/phone/*）。挂 /api/me/phone。 */
+/** 登录态下的手机号发码/换绑/状态（平移自 app/api/me/phone/*）。挂 /api/me/phone。 */
 export const phone = new Hono<{ Variables: { userId: string } }>();
 phone.use("*", requireAuth);
+
+phone.get("/", async (c) => {
+  const masked = await getMaskedPhone(c.get("userId"));
+  return c.json({ phone: masked });
+});
 
 const PhoneBody = z.object({ phone: z.string().regex(/^\+[1-9]\d{6,14}$/) });
 const ChangeBody = z.object({

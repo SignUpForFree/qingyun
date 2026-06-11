@@ -1,35 +1,19 @@
+"use client";
+
 import Link from "next/link";
-import { eq } from "drizzle-orm";
 import { ChevronRight } from "lucide-react";
 import { AppHeader } from "@/components/layout";
 import { GlassCard } from "@/components/su";
 import { Button } from "@/components/ui/button";
-import { LoginGate } from "@/components/auth/LoginGate";
-import { requireUserId, UnauthenticatedError } from "@/lib/auth/session";
-import { getDb } from "@/lib/db/client";
-import { phoneBind } from "@/lib/db/schema";
+import { PageData } from "@/components/data/PageData";
 import { AccountActions } from "./_AccountActions";
 
 /**
- * /me/settings — 杂项设置（参考"我的"页瘦身后的容器）
+ * /me/settings — 杂项设置（前后端拆分：客户端 fetch 脱敏手机号）
  *
  * 含手机绑定 / 隐私政策 / 用户协议 / 退出登录。
  */
-export const dynamic = "force-dynamic";
-
-export default async function SettingsPage() {
-  let userId: string;
-  try {
-    userId = await requireUserId();
-  } catch (e: unknown) {
-    if (e instanceof UnauthenticatedError) {
-      return <LoginGate />;
-    }
-    throw e;
-  }
-
-  const phone = await safeGetPhone(userId);
-
+export default function SettingsPage() {
   return (
     <>
       <AppHeader
@@ -45,7 +29,11 @@ export default async function SettingsPage() {
         }
       />
       <div className="flex flex-1 flex-col gap-3 p-4 pb-safe-bottom">
-        <PhoneRow phone={phone} />
+        <PageData<{ phone: string | null }>
+          path="/api/me/phone"
+          loadingFallback={<PhoneRow phone={null} />}
+          render={({ phone }) => <PhoneRow phone={phone} />}
+        />
         <NavList />
         <AccountActions />
         <LogoutBlock />
@@ -55,7 +43,6 @@ export default async function SettingsPage() {
 }
 
 function PhoneRow({ phone }: { phone: string | null }) {
-  const masked = phone ? maskPhone(phone) : null;
   return (
     <Link
       href="/me/phone"
@@ -66,8 +53,8 @@ function PhoneRow({ phone }: { phone: string | null }) {
         <span className="flex-1 font-[family-name:var(--font-serif)] text-[14px] tracking-ritual text-[var(--color-ink-plum)]">
           手机号
         </span>
-        {masked ? (
-          <span className="text-[12px] text-[var(--color-ink-mist)]">{masked}</span>
+        {phone ? (
+          <span className="text-[12px] text-[var(--color-ink-mist)]">{phone}</span>
         ) : (
           <span className="text-[12px] text-[var(--color-ink-fade)]">未绑定</span>
         )}
@@ -120,34 +107,4 @@ function LogoutBlock() {
       </Button>
     </form>
   );
-}
-
-async function safeGetPhone(userId: string): Promise<string | null> {
-  try {
-    const db = getDb();
-    const rows = await db
-      .select()
-      .from(phoneBind)
-      .where(eq(phoneBind.user_id, userId))
-      .limit(1);
-    return rows[0]?.phone_e164 ?? null;
-  } catch (e: unknown) {
-    console.error("/me/settings phoneBind lookup failed", e);
-    return null;
-  }
-}
-
-/**
- * "+8613812345678" → "+86 138****5678"
- */
-function maskPhone(e164: string): string {
-  if (e164.length < 7) return "***";
-  const tail = e164.slice(-4);
-  const match = e164.match(/^(\+\d{1,3})(\d+)$/);
-  if (!match) return `***${tail}`;
-  const cc = match[1];
-  const body = match[2];
-  if (body.length <= 4) return `${cc} ****`;
-  const head = body.slice(0, body.length - 8 > 0 ? 3 : Math.max(body.length - 4, 0));
-  return `${cc} ${head}****${tail}`;
 }

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 import { AppHeader } from "@/components/layout";
 import { GlassCard, Sparkle, Divider } from "@/components/su";
 import { Button } from "@/components/ui/button";
@@ -7,40 +10,49 @@ import { HomeFortuneHero } from "@/components/fortune/HomeFortuneHero";
 import { LuckyAttrsCard } from "@/components/fortune/LuckyAttrsCard";
 import { LauncherStack } from "@/components/fortune/LauncherStack";
 import { ProfileSwitcher, type ProfileSwitcherItem } from "@/components/profile/ProfileSwitcher";
-import { LoginGate } from "@/components/auth/LoginGate";
-import { requireUserId, UnauthenticatedError } from "@/lib/auth/session";
-import { listProfiles } from "@/lib/profile/repository";
-import {
-  fetchTodayFortune,
-  NoDefaultProfileError,
-} from "@/lib/fortune/fetch-today";
+import { PageData } from "@/components/data/PageData";
+import type { Profile } from "@/lib/db/schema";
+import type { Attributes } from "@/lib/fortune/attributes";
+import type { DimensionScores7 } from "@/lib/fortune/daily-7dim";
 import { getLunarToday } from "@/lib/util/lunar-date";
 
 /**
- * 首页 — 参考"福小运"三卡式：FortuneSummaryCard / LuckyAttrsCard / LauncherStack
+ * 首页 — 参考"福小运"三卡式（前后端拆分：客户端 fetch，web 不直读 DB）
  *
  * 4 种页面状态：
- *   1. 未认证 → middleware 已经把它跳到 /api/auth/wechat；这里 try/catch 兜底
- *   2. 未建档 / 默认档丢失 → /onboarding（理论上 M1.7 已建占位档）
+ *   1. 未认证（401）→ PageData 渲染 <LoginGate/> + 弹登录窗
+ *   2. 未建档 / 默认档丢失 → router.replace("/onboarding")
  *   3. 默认档为占位（birth_place="未填" / gender="other"）→ "继续完善" CTA
  *   4. 默认档已填 → 三张独立白卡（运势分数 / 幸运物 / 4 入口）
  */
-export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  let userId: string;
-  try {
-    userId = await requireUserId();
-  } catch (e: unknown) {
-    if (e instanceof UnauthenticatedError) {
-      return <LoginGate />;
-    }
-    throw e;
-  }
+interface TodayFortune {
+  cached: boolean;
+  date: string;
+  overall: number;
+  scores: DimensionScores7;
+  attributes: Attributes;
+  one_liner: string | null;
+}
 
-  const profileList = await listProfiles(userId);
-  const def = profileList.find((p) => p.is_default);
-  if (!def) redirect("/onboarding");
+export default function HomePage() {
+  return (
+    <PageData<{ data: Profile[] }>
+      path="/api/me/profiles"
+      render={({ data }) => <HomeInner profiles={data} />}
+    />
+  );
+}
+
+function HomeInner({ profiles }: { profiles: Profile[] }) {
+  const router = useRouter();
+  const def = profiles.find((p) => p.is_default);
+
+  React.useEffect(() => {
+    if (!def) router.replace("/onboarding");
+  }, [def, router]);
+
+  if (!def) return null;
 
   const isPlaceholder = def.birth_place === "未填" || def.gender === "other";
   const { headerText } = getLunarToday();
@@ -53,38 +65,37 @@ export default async function HomePage() {
     />
   );
 
-  return (
-    <>
-      {isPlaceholder ? (
-        <>
-          <AppHeader
-            left={profileChip}
-            title={
-              <span
-                className="font-[family-name:var(--font-serif)] text-[13px] font-bold tracking-ritual text-[var(--color-ink-plum)]"
-                data-testid="home-lunar-date"
-              >
-                {headerText}
-              </span>
-            }
-          />
-          <div className="relative flex flex-1 flex-col items-center gap-5 px-4 pt-2 pb-safe-bottom">
-            <div className="relative z-10 mt-1 w-full max-w-md space-y-4">
-              <CompleteProfileCard nickname={def.nickname} />
-            </div>
+  if (isPlaceholder) {
+    return (
+      <>
+        <AppHeader
+          left={profileChip}
+          title={
+            <span
+              className="font-[family-name:var(--font-serif)] text-[13px] font-bold tracking-ritual text-[var(--color-ink-plum)]"
+              data-testid="home-lunar-date"
+            >
+              {headerText}
+            </span>
+          }
+        />
+        <div className="relative flex flex-1 flex-col items-center gap-5 px-4 pt-2 pb-safe-bottom">
+          <div className="relative z-10 mt-1 w-full max-w-md space-y-4">
+            <CompleteProfileCard nickname={def.nickname} />
           </div>
-        </>
-      ) : (
-        <div className="relative flex flex-1 flex-col pb-safe-bottom">
-          <FortuneSection
-            userId={userId}
-            headerText={headerText}
-            profileChip={profileChip}
-            profileList={profileList}
-          />
         </div>
-      )}
-    </>
+      </>
+    );
+  }
+
+  return (
+    <div className="relative flex flex-1 flex-col pb-safe-bottom">
+      <FortuneSection
+        headerText={headerText}
+        profileChip={profileChip}
+        profileList={profiles}
+      />
+    </div>
   );
 }
 
@@ -119,53 +130,45 @@ function HomeProfileChip({
   );
 }
 
-async function FortuneSection({
-  userId,
+function FortuneSection({
   headerText,
   profileChip,
   profileList,
 }: {
-  userId: string;
   headerText: string;
   profileChip: React.ReactNode;
-  profileList: Awaited<ReturnType<typeof listProfiles>>;
+  profileList: Profile[];
 }) {
-  let fortune;
-  try {
-    fortune = fetchTodayFortune({ userId });
-  } catch (e) {
-    if (e instanceof NoDefaultProfileError) {
-      redirect("/onboarding");
-    }
-    throw e;
-  }
-
   return (
-    <>
-      <HomeFortuneHero
-        profileSlot={profileChip}
-        headerText={headerText}
-        date={fortune.date}
-        overall={fortune.overall}
-        scores={fortune.scores}
-        oneLiner={fortune.oneLiner}
-      />
-      <div className="relative z-10 mx-auto w-full max-w-md space-y-4 px-4 pt-3">
-        {profileList.length >= 2 && (
-          <div className="flex justify-center">
-            <ProfileSwitcher profiles={toSwitcherItems(profileList)} />
+    <PageData<TodayFortune>
+      path="/api/fortune/today"
+      redirectOnStatus={{ 404: "/onboarding" }}
+      render={(fortune) => (
+        <>
+          <HomeFortuneHero
+            profileSlot={profileChip}
+            headerText={headerText}
+            date={fortune.date}
+            overall={fortune.overall}
+            scores={fortune.scores}
+            oneLiner={fortune.one_liner}
+          />
+          <div className="relative z-10 mx-auto w-full max-w-md space-y-4 px-4 pt-3">
+            {profileList.length >= 2 && (
+              <div className="flex justify-center">
+                <ProfileSwitcher profiles={toSwitcherItems(profileList)} />
+              </div>
+            )}
+            <LuckyAttrsCard attrs={fortune.attributes} />
+            <LauncherStack />
           </div>
-        )}
-        <LuckyAttrsCard attrs={fortune.attributes} />
-        <LauncherStack />
-      </div>
-    </>
+        </>
+      )}
+    />
   );
 }
 
-function toSwitcherItems(
-  list: Awaited<ReturnType<typeof listProfiles>>,
-): ProfileSwitcherItem[] {
+function toSwitcherItems(list: Profile[]): ProfileSwitcherItem[] {
   return list.map((p) => ({
     id: p.id,
     nickname: p.nickname,

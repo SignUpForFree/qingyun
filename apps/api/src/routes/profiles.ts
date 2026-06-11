@@ -8,6 +8,7 @@ import {
   ProfileNotFoundError,
   CannotDeleteDefaultProfileError,
 } from "@/lib/profile/repository";
+import { handleProfileOnboardingForm } from "@/lib/profile/handlers/onboarding-form";
 import { requireAuth } from "../auth.js";
 
 /**
@@ -46,6 +47,9 @@ profiles.get("/", async (c) => {
   const data = await listProfiles(c.get("userId"));
   return c.json({ data });
 });
+
+// 编辑档案预填（静态段，注册在 /:id 之前避免冲突）
+profiles.get("/form", (c) => handleProfileOnboardingForm(c.req.raw, c.get("userId")));
 
 profiles.post("/", async (c) => {
   const json = await c.req.json().catch(() => null);

@@ -1,35 +1,39 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import * as React from "react";
 import { ChevronRight, Pencil } from "lucide-react";
 import { AppHeader } from "@/components/layout";
 import { GlassCard } from "@/components/su";
 import { AvatarPicker } from "@/components/profile/AvatarPicker";
-import { LoginGate } from "@/components/auth/LoginGate";
-import { requireUserId, UnauthenticatedError } from "@/lib/auth/session";
-import { listProfiles } from "@/lib/profile/repository";
+import { PageData } from "@/components/data/PageData";
 import type { Profile } from "@/lib/db/schema";
 
 /**
- * /me — 参考"福小运"极简：← 我的 / 头像卡（头像+昵称+出生+编辑）/ 档案信息 / 设置
+ * /me — 参考"福小运"极简（前后端拆分：客户端 fetch，web 不直读 DB）
+ *   ← 我的 / 头像卡（头像+昵称+出生+编辑）/ 档案信息 / 设置
  *
  * 杂项（手机绑定、隐私、协议、退出登录）收到 /me/settings 子页。
  */
-export const dynamic = "force-dynamic";
+export default function MePage() {
+  return (
+    <PageData<{ data: Profile[] }>
+      path="/api/me/profiles"
+      render={({ data }) => <MeInner profiles={data} />}
+    />
+  );
+}
 
-export default async function MePage() {
-  let userId: string;
-  try {
-    userId = await requireUserId();
-  } catch (e: unknown) {
-    if (e instanceof UnauthenticatedError) {
-      return <LoginGate />;
-    }
-    throw e;
-  }
-
-  const profiles = await listProfiles(userId);
+function MeInner({ profiles }: { profiles: Profile[] }) {
+  const router = useRouter();
   const def = profiles.find((p) => p.is_default);
-  if (!def) redirect("/onboarding");
+
+  React.useEffect(() => {
+    if (!def) router.replace("/onboarding");
+  }, [def, router]);
+
+  if (!def) return null;
 
   return (
     <>

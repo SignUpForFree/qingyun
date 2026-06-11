@@ -1,34 +1,18 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { eq } from "drizzle-orm";
 import { ChevronLeft } from "lucide-react";
 import { AppHeader } from "@/components/layout";
 import { Sparkle, WatercolorDot } from "@/components/su";
 import { PhoneBindCard } from "@/components/profile/PhoneBindCard";
-import { LoginGate } from "@/components/auth/LoginGate";
-import { requireUserId, UnauthenticatedError } from "@/lib/auth/session";
-import { getDb } from "@/lib/db/client";
-import { phoneBind } from "@/lib/db/schema";
+import { PageData } from "@/components/data/PageData";
 
 /**
- * /me/phone — 手机号绑定 / 换绑（spec §3.5 / plan §M1.10）
+ * /me/phone — 手机号绑定 / 换绑（前后端拆分：客户端 fetch 当前脱敏号码）
  *
- * 显示当前已绑号码（脱敏）+ PhoneBindCard 表单。
- * dev 模式 OTP 走 console.info，M5 接入 SMS 网关后切真实下发。
+ * dev 模式 OTP 走 console.info，线上接 SMS 网关。
  */
-export const dynamic = "force-dynamic";
-
-export default async function MePhonePage() {
-  let userId: string;
-  try {
-    userId = await requireUserId();
-  } catch (e) {
-    if (e instanceof UnauthenticatedError) return <LoginGate />;
-    throw e;
-  }
-
-  const currentPhone = await loadMaskedPhone(userId);
-
+export default function MePhonePage() {
   return (
     <>
       <AppHeader
@@ -54,31 +38,12 @@ export default async function MePhonePage() {
           <WatercolorDot color="blue" size={140} className="absolute bottom-[20%] left-[35%]" />
         </div>
         <div className="relative z-10 mx-auto mt-4 w-full max-w-md">
-          <PhoneBindCard currentPhone={currentPhone} />
+          <PageData<{ phone: string | null }>
+            path="/api/me/phone"
+            render={({ phone }) => <PhoneBindCard currentPhone={phone} />}
+          />
         </div>
       </div>
     </>
   );
-}
-
-/**
- * 把 +8613888887777 渲染成 +86 138****7777（中间 4 位脱敏）。
- * 仅展示用，不入 schema。
- */
-async function loadMaskedPhone(userId: string): Promise<string | null> {
-  try {
-    const db = getDb();
-    const rows = await db
-      .select({ phone: phoneBind.phone_e164 })
-      .from(phoneBind)
-      .where(eq(phoneBind.user_id, userId))
-      .limit(1);
-    const phone = rows[0]?.phone;
-    if (!phone) return null;
-    const m = /^\+86(\d{3})\d{4}(\d{4})$/.exec(phone);
-    if (!m) return phone;
-    return `+86 ${m[1]}****${m[2]}`;
-  } catch {
-    return null;
-  }
 }
