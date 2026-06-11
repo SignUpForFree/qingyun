@@ -24,6 +24,9 @@ node_modules/
 # production
 /build
 
+# 本地拆分验证产物（deploy/docker-compose.split.local.yml 的 api SQLite 卷）
+/deploy/data-local
+
 # macOS metadata
 .DS_Store
 **/.DS_Store

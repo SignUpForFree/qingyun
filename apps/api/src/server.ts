@@ -1,5 +1,6 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
+import { getDb } from "@/lib/db/client";
 import { requireAuth, resolveUserId } from "./auth.js";
 import { makeSink, negotiateFormat, safeEnqueue } from "./stream.js";
 import { fortune } from "./routes/fortune.js";
@@ -69,6 +70,16 @@ app.post("/api/stream/echo", requireAuth, async (c) => {
 
   return new Response(stream, { headers: sink.headers });
 });
+
+// 前后端拆分（strict_nodb）：api 独占 SQLite + 迁移。
+// 启动即 getDb() 预热：跑一次 migrate + seed，fail-fast（避免首请求才暴露迁移错）。
+try {
+  getDb();
+  console.info("[qingyun-api] db ready (migrate + seed ok)");
+} catch (e) {
+  console.error("[qingyun-api] db init failed", e);
+  process.exit(1);
+}
 
 const port = Number(process.env.PORT ?? 3001);
 serve({ fetch: app.fetch, port }, (info) => {

@@ -1,0 +1,47 @@
+# Caddyfile（本地拆分验证版）— HTTP only，无 TLS / 无域名
+#
+# 仅用于本地 docker compose 验证 web+api 同域反代是否正确：
+#   docker compose -f deploy/docker-compose.split.local.yml up -d
+#   curl http://localhost:8088/api/healthz   → api
+#   curl http://localhost:8088/              → web
+#
+# 路由与生产 Caddyfile.split 一致，只是去掉 TLS / 安全头，监听容器内 :80。
+
+{
+	auto_https off
+	log {
+		output stdout
+		format console
+		level INFO
+	}
+	servers {
+		max_header_size 1MB
+	}
+}
+
+:80 {
+	# 流式端点（chat / divination / stream）：禁 buffer，逐 chunk flush
+	@stream {
+		path /api/chat /api/chat/* /api/divination/* /api/stream/*
+	}
+	reverse_proxy @stream qingyun-api-local:3001 {
+		flush_interval -1
+		transport http {
+			read_timeout 30m
+		}
+	}
+
+	# 其余 API → 后端
+	reverse_proxy /api/* qingyun-api-local:3001 {
+		transport http {
+			read_timeout 90s
+		}
+	}
+
+	# 页面 + 静态 → Next.js 前端
+	reverse_proxy qingyun-web-local:3000 {
+		transport http {
+			read_timeout 90s
+		}
+	}
+}

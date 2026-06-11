@@ -17,6 +17,16 @@ DEPLOY_HOST="${DEPLOY_HOST:-ubuntu@192.144.226.27}"
 DEPLOY_DIR="${DEPLOY_DIR:-/home/ubuntu/occult}"
 ROLLBACK_TS="${ROLLBACK_TS:-}"
 
+# 与 deploy-remote.sh 一致：默认拆分（split）。回滚到旧单体备份时用 DEPLOY_MODE=mono。
+DEPLOY_MODE="${DEPLOY_MODE:-split}"
+if [ "$DEPLOY_MODE" = "mono" ]; then
+  COMPOSE_FILES="-f docker-compose.yml -f deploy/docker-compose.caddy.yml"
+  APP_CONTAINER="qingyun"; APP_PORT="3000"
+else
+  COMPOSE_FILES="-f deploy/docker-compose.split.yml"
+  APP_CONTAINER="qingyun-api"; APP_PORT="3001"
+fi
+
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
 log()  { echo -e "${GREEN}[✓]${NC} $*"; }
 warn() { echo -e "${YELLOW}[!]${NC} $*"; }
@@ -41,28 +51,31 @@ read -r -p "确认回滚到 $TARGET？(y/N) " ANS
 [ "$ANS" = "y" ] || [ "$ANS" = "Y" ] || { warn "已取消"; exit 0; }
 
 TS=$(date +%Y%m%d-%H%M%S)
-ssh "$DEPLOY_HOST" bash -se <<REMOTE
+log "回滚模式：${DEPLOY_MODE}（compose: ${COMPOSE_FILES}）"
+ssh "$DEPLOY_HOST" "DEPLOY_DIR='$DEPLOY_DIR' TARGET='$TARGET' TS='$TS' COMPOSE_FILES='$COMPOSE_FILES' bash -se" <<'REMOTE'
 set -e
-cd "$DEPLOY_DIR" && docker compose down 2>&1 | tail -3 || true
+# 停当前（split + mono 两套都尝试 down，--remove-orphans 清残留）
+cd "$DEPLOY_DIR" 2>/dev/null && {
+  docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml down --remove-orphans 2>&1 | tail -3 || true
+  docker compose -p occult ${COMPOSE_FILES} down --remove-orphans 2>&1 | tail -3 || true
+}
 cd "$HOME"
 mv "$DEPLOY_DIR" "${DEPLOY_DIR}.bad.${TS}"
 mv "$TARGET" "$DEPLOY_DIR"
 cd "$DEPLOY_DIR"
 sudo chown -R 1001:1001 data 2>/dev/null || true
-docker compose up -d 2>&1 | tail -3
+docker compose -p occult ${COMPOSE_FILES} up -d --remove-orphans 2>&1 | tail -5
 REMOTE
 
 log "等待健康..."
-HOST_IP="${DEPLOY_HOST##*@}"
-HEALTHZ="http://${HOST_IP}:3000/api/healthz"
 for i in $(seq 1 60); do
-  CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$HEALTHZ" --max-time 3 2>/dev/null || echo 000)
-  [ "$CODE" = "200" ] && { log "回滚完成 ✓ healthz=200"; break; }
-  sleep 1
-  [ "$i" -eq 60 ] && err "回滚后 healthz 60s 还没 200，自查 docker compose logs"
+  CODE=$(ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult ${COMPOSE_FILES} exec -T ${APP_CONTAINER} node -e \"require('http').get('http://127.0.0.1:${APP_PORT}/api/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\" >/dev/null 2>&1 && echo 200 || echo 000" 2>/dev/null || echo 000)
+  [ "$CODE" = "200" ] && { log "回滚完成 ✓ ${APP_CONTAINER} healthz=200"; break; }
+  sleep 2
+  [ "$i" -eq 60 ] && err "回滚后 healthz 还没 200，自查 docker compose logs"
 done
 
 echo ""
-log "回滚后状态："
-echo "  公网：${HEALTHZ%/api/healthz}"
+log "回滚后状态（mode=${DEPLOY_MODE}）："
+echo "  公网：https://fuxiaoyun.cn"
 echo "  失败镜像保留在：${DEPLOY_DIR}.bad.${TS}（确认无问题后可手动删）"

@@ -24,6 +24,9 @@ services:
       - TZ=Asia/Shanghai
       # H5 前端调后端的基地址（同域则留空走相对路径 /api）
       - NEXT_PUBLIC_API_BASE_URL=
+      # strict_nodb：web 不挂 DB、不跑 cron（否则 cron 任务会调 getDb 崩）。
+      # 所有读写打 api；cron + DB + 迁移由 api 独占。
+      - CRON_ENABLED=0
     networks:
       - frontend
 
@@ -40,14 +43,24 @@ services:
       - PORT=3001
       - TZ=Asia/Shanghai
       - DATABASE_URL=file:/app/data/qingyun.db
+      # api 独占 DB + 迁移 + cron 调度
+      - CRON_ENABLED=1
+      # 安全词库在 /app/packages（COPY packages ./packages），api cwd=/app/apps/api，
+      # 相对路径找不到 → 显式指向绝对路径（否则 chat/divination/feedback 500）
+      - SAFETY_WORDLIST_DIR=/app/packages/core/lib/safety/wordlists
     volumes:
       - ../data:/app/data
     networks:
       - frontend
       # 接长期记忆向量栈（与 docker-compose.memory.yml 同 external network 时打开）
       # - memory-net
+    # node:bookworm-slim 镜像无 wget/curl，用内置 node http 探活（容器自带 node）。
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/api/healthz"]
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3001/api/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
       interval: 30s
       timeout: 5s
       retries: 3

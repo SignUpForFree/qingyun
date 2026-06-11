@@ -37,11 +37,30 @@ set -euo pipefail
 DEPLOY_HOST="${DEPLOY_HOST:-ubuntu@192.144.226.27}"
 DEPLOY_DIR="${DEPLOY_DIR:-/home/ubuntu/occult}"
 STAGING_DIR="${DEPLOY_DIR}-staging"
-# 生产域名（health-gate / 完成提示）；部署必须带 deploy/docker-compose.caddy.yml，否则 443 不通
+# 生产域名（health-gate / 完成提示）
 PUBLIC_URL="${PUBLIC_URL:-https://fuxiaoyun.cn}"
 NO_CACHE="${NO_CACHE:-1}"
 RUN_GATE="${RUN_GATE:-0}"
-HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-90}"
+HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-120}"
+
+# ── 前后端拆分（split）部署 ───────────────────────────────────────────
+# web(Next 静态前端，不挂 DB) + api(独立 Hono，独占 SQLite/迁移/cron) + caddy 同域反代。
+# compose 文件自带 caddy（用 deploy/Caddyfile.split），故不再叠加 docker-compose.caddy.yml。
+# 注意：以 -f deploy/docker-compose.split.yml 调用，compose 项目目录 = deploy/，
+#   故 split.yml 里 ../data=DEPLOY_DIR/data、../.env.prod=DEPLOY_DIR/.env.prod、build context=..=DEPLOY_DIR 都对得上。
+COMPOSE_FILES="-f deploy/docker-compose.split.yml"
+# 切回旧单体：DEPLOY_MODE=mono bash scripts/deploy-remote.sh
+DEPLOY_MODE="${DEPLOY_MODE:-split}"
+if [ "$DEPLOY_MODE" = "mono" ]; then
+  COMPOSE_FILES="-f docker-compose.yml -f deploy/docker-compose.caddy.yml"
+fi
+# 应用容器名 + 容器内端口（健康检查 / env 校验 exec 用）：split 下校验 api 容器
+APP_CONTAINER="qingyun-api"
+APP_PORT="3001"
+if [ "$DEPLOY_MODE" = "mono" ]; then
+  APP_CONTAINER="qingyun"
+  APP_PORT="3000"
+fi
 
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
 log()  { echo -e "${GREEN}[✓]${NC} $*"; }
@@ -81,19 +100,25 @@ log "stream 源码到服务器（exclude node_modules / .next / .git / data ...�
 # COPYFILE_DISABLE=1：阻止 macOS tar 打包 ._xxx 扩展属性 → 避免服务器端解压时
 # 每个文件一行 'Ignoring unknown extended header keyword LIBARCHIVE.xattr.*' 噪音，
 # 把后续完成提示冲出滚屏，让用户误以为脚本卡住未完成
-COPYFILE_DISABLE=1 tar --exclude='./node_modules' \
-    --exclude='./.next' \
-    --exclude='./.git' \
-    --exclude='./data' \
-    --exclude='./test-results' \
-    --exclude='./playwright-report' \
-    --exclude='./coverage' \
-    --exclude='./dev*.db*' \
-    --exclude='./*.tar.gz' \
-    --exclude='./.env' \
-    --exclude='./.env.local' \
-    --exclude='./.env.prod' \
-    -czf - . | ssh "$DEPLOY_HOST" "cd $STAGING_DIR && tar -xzf - --warning=no-unknown-keyword"
+#
+# 用 find 生成文件清单再喂给 tar，而不是 `tar --exclude`：macOS 自带的 bsdtar
+# 在匹配 --exclude 时会剥掉前导路径分量，导致 `--exclude='./data'` 连
+# `components/data/` 也一起吞掉（PageData.tsx 永远传不上服务器，build 报
+# Module not found）。find 的 `-path './data' -prune` 是严格根锚定，只裁顶层
+# data；node_modules/.next/.git 按目录名在任意层级裁剪（含 apps/*、packages/*
+# 下的嵌套 node_modules）。.env/.env.local/.env.prod 按 basename 排除，保留
+# .env*.example 模板。
+COPYFILE_DISABLE=1 find . \
+    \( -type d \( -name node_modules -o -name .next -o -name .git \
+                  -o -name coverage -o -name test-results -o -name playwright-report \) \) -prune -o \
+    \( -path './data' \) -prune -o \
+    -type f \
+    ! -name '*.tar.gz' \
+    ! -name 'dev*.db*' \
+    ! -name '.env' ! -name '.env.local' ! -name '.env.prod' \
+    -print0 \
+  | COPYFILE_DISABLE=1 tar --null -czf - -T - \
+  | ssh "$DEPLOY_HOST" "cd $STAGING_DIR && tar -xzf - --warning=no-unknown-keyword"
 
 ssh "$DEPLOY_HOST" "ls $STAGING_DIR/app/api/dev-login/route.ts" >/dev/null \
   || err "源码没到位（dev-login route 没传上）"
@@ -111,17 +136,17 @@ if [ "$NO_CACHE" = "1" ]; then
 fi
 
 echo ""
-log "════════ 服务器 docker compose build ${NO_CACHE_FLAG} ════════"
-log "  预计 5–8 分钟（首次/deps 改动），中间 BuildKit 输出会滚屏，正常现象"
+log "════════ 服务器 docker compose build ${NO_CACHE_FLAG}（mode=${DEPLOY_MODE}）════════"
+log "  split 模式构建 web + api 两个镜像，预计 8–12 分钟（首次/deps 改动）"
 log "  完成后会自动出现 '[✓] build 完成' 行进入下一步"
 echo ""
 
 # 关键：-p occult 固定 compose project name
-# 否则在 staging 目录 build 会生成 occult-staging-qingyun 镜像，
-# 后续在 occult 目录 up 又找 occult-qingyun（旧），相当于"build 永不生效"
+# 否则在 staging 目录 build 会生成 occult-staging-* 镜像，
+# 后续在 occult 目录 up 又找 occult-*（旧），相当于"build 永不生效"
 # ServerAliveInterval=60：防止 build 期间 SSH 因无输出而被服务器踢掉（退出码 255）
 ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=10 "$DEPLOY_HOST" \
-  "cd ${STAGING_DIR} && docker compose -p occult build ${NO_CACHE_FLAG}"
+  "cd ${STAGING_DIR} && docker compose -p occult ${COMPOSE_FILES} build ${NO_CACHE_FLAG}"
 
 echo ""
 log "════════ build 完成 ════════"
@@ -133,15 +158,25 @@ TS=$(date +%Y%m%d-%H%M%S)
 # 用 quoted heredoc <<'REMOTE'：禁止本地 shell 展开 ($HOME / $DEPLOY_DIR ...)
 # 远程需要的变量通过 ssh 命令行 env 前缀显式传入，避开 mac 端路径泄漏
 ssh "$DEPLOY_HOST" \
-  "DEPLOY_DIR='$DEPLOY_DIR' STAGING_DIR='$STAGING_DIR' TS='$TS' bash -se" <<'REMOTE'
+  "DEPLOY_DIR='$DEPLOY_DIR' STAGING_DIR='$STAGING_DIR' TS='$TS' COMPOSE_FILES='$COMPOSE_FILES' bash -se" <<'REMOTE'
 set -e
-[ -n "$DEPLOY_DIR" ] && [ -n "$STAGING_DIR" ] && [ -n "$TS" ] || {
-  echo "[remote] 缺关键变量 DEPLOY_DIR/STAGING_DIR/TS" >&2; exit 9; }
+[ -n "$DEPLOY_DIR" ] && [ -n "$STAGING_DIR" ] && [ -n "$TS" ] && [ -n "$COMPOSE_FILES" ] || {
+  echo "[remote] 缺关键变量 DEPLOY_DIR/STAGING_DIR/TS/COMPOSE_FILES" >&2; exit 9; }
 
-# 1. 停旧容器（如果还在）— 用固定 project name 防止 docker compose 找错 project
+# 1. 停旧容器（如果还在）— 用固定 project name；--remove-orphans 清掉单体→拆分切换时
+#    残留的旧 service（如旧的 qingyun-ai 单体容器），避免端口/名称占用。
+#    先尝试用旧单体 compose 文件 down（兼容从单体切过来），再用目标 compose down 兜底。
 if [ -d "$DEPLOY_DIR" ]; then
   cd "$DEPLOY_DIR"
-  docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml down 2>&1 | tail -3 || true
+  docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml down --remove-orphans 2>&1 | tail -3 || true
+  # 兜底再用目标 compose down 一次（兼容 split→split 重部署）。但首次单体→拆分切换
+  # 时旧目录还没有 split.yml，直接跑会刷 "no such file" 噪音 → 仅当文件都在才跑。
+  CF_OK=1
+  for f in ${COMPOSE_FILES}; do
+    [ "$f" = "-f" ] && continue
+    [ -f "$f" ] || CF_OK=0
+  done
+  [ "$CF_OK" = "1" ] && docker compose -p occult ${COMPOSE_FILES} down --remove-orphans 2>&1 | tail -3 || true
 fi
 
 # 2. 切到 /tmp 再 mv（避免 cwd 在 DEPLOY_DIR 里被 mv 拽空）
@@ -154,7 +189,7 @@ fi
 mv "$STAGING_DIR" "$DEPLOY_DIR"
 cd "$DEPLOY_DIR"
 
-# 4. 沿用旧 data（保留用户档案/对话历史）
+# 4. 沿用旧 data（保留用户档案/对话历史）。split 下 api 独占 DEPLOY_DIR/data。
 rmdir data 2>/dev/null || true
 if [ -d "${DEPLOY_DIR}.bak.${TS}/data" ]; then
   cp -a "${DEPLOY_DIR}.bak.${TS}/data" ./
@@ -164,36 +199,48 @@ else
   echo "  data 全新建立"
 fi
 
-# 容器 uid=1001 防御 #8
-sudo chown -R 1001:1001 data
+# split：api 容器以 root 跑（apps/api/Dockerfile 未设 USER），root 可读写任意 owner，
+# 故无需强制 chown；保留对单体 nextjs uid=1001 的兜底（防御 #8），失败不致命。
+sudo chown -R 1001:1001 data 2>/dev/null || true
 
-# 5. 起容器（含 Caddy 反代，与线上一致）
-docker compose -p occult -f docker-compose.yml -f deploy/docker-compose.caddy.yml up -d 2>&1 | tail -5
+# 5. 起容器（split.yml 自带 Caddy 同域反代）
+docker compose -p occult ${COMPOSE_FILES} up -d --remove-orphans 2>&1 | tail -8
 REMOTE
 log "容器已起，等待健康..."
 
-# ── Step 7：health-gate（Caddy 下应用只监听 127.0.0.1:3000，在服务器本机 curl）
+# ── Step 7：health-gate（split 下端口不暴露到 host，exec 进 api 容器 curl 内网）
 HOST_IP="${DEPLOY_HOST##*@}"
 HEALTHZ="${PUBLIC_URL}/api/healthz"
+# 注意：split 下 api 容器是 node:bookworm-slim，无 wget/curl，用容器自带 node 探活。
+HEALTH_EXEC="cd $DEPLOY_DIR && docker compose -p occult ${COMPOSE_FILES} exec -T ${APP_CONTAINER} node -e \"require('http').get('http://127.0.0.1:${APP_PORT}/api/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\" >/dev/null 2>&1 && echo 200 || echo 000"
 START=$(date +%s); DEADLINE=$((START + HEALTH_TIMEOUT)); TRY=0
-until [ "$(ssh "$DEPLOY_HOST" "curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/api/healthz --max-time 3" 2>/dev/null || echo 000)" = "200" ]; do
+until [ "$(ssh "$DEPLOY_HOST" "$HEALTH_EXEC" 2>/dev/null || echo 000)" = "200" ]; do
   TRY=$((TRY+1)); NOW=$(date +%s)
   if [ "$NOW" -ge "$DEADLINE" ]; then
     warn "health-gate timeout ${HEALTH_TIMEOUT}s，最近日志："
-    ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult logs --tail=40 qingyun" || true
+    ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult ${COMPOSE_FILES} logs --tail=40 ${APP_CONTAINER}" || true
     err "健康检查失败 — 用 bash scripts/rollback-remote.sh 回滚"
   fi
   printf "  ... try %d (elapsed %ds)\r" "$TRY" $((NOW - START))
-  sleep 1
+  sleep 2
 done
 ELAPSED=$(($(date +%s) - START))
 printf "\n"
-log "healthz=200 after ${ELAPSED}s (${TRY} tries)"
+log "${APP_CONTAINER} healthz=200 after ${ELAPSED}s (${TRY} tries)"
 
-# ── Step 8：env 注入校验（防御 #7）──────────────────────────────────
-log "校验关键 env 注入容器"
-ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult exec -T qingyun env" \
-  | grep -E '^(AI_GATEWAY_API_KEY|SESSION_SECRET|DATABASE_URL|BETA_DEV_LOGIN|NODE_ENV)=' \
+# split：额外验证 Caddy 同域反代链路（页面=web，/api=api）
+if [ "$DEPLOY_MODE" = "split" ]; then
+  API_CODE=$(ssh "$DEPLOY_HOST" "curl -skS -o /dev/null -w '%{http_code}' ${PUBLIC_URL}/api/healthz --max-time 8" 2>/dev/null || echo 000)
+  PAGE_CODE=$(ssh "$DEPLOY_HOST" "curl -skS -o /dev/null -w '%{http_code}' ${PUBLIC_URL}/ --max-time 8" 2>/dev/null || echo 000)
+  log "Caddy 链路：/api/healthz=${API_CODE}（→api）, /=${PAGE_CODE}（→web）"
+  { [ "$API_CODE" = "200" ] && [ "$PAGE_CODE" = "200" ]; } \
+    || warn "Caddy 同域反代未全绿（API=${API_CODE} PAGE=${PAGE_CODE}）—— 检查 DNS/证书/Caddyfile.split"
+fi
+
+# ── Step 8：env 注入校验（防御 #7）—— split 下校验 api 容器（AI/DB/会话都在 api）
+log "校验关键 env 注入容器（${APP_CONTAINER}）"
+ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult ${COMPOSE_FILES} exec -T ${APP_CONTAINER} env" \
+  | grep -E '^(AI_GATEWAY_API_KEY|SESSION_SECRET|DATABASE_URL|BETA_DEV_LOGIN|NODE_ENV|CRON_ENABLED|SAFETY_WORDLIST_DIR)=' \
   | sed 's/=.\{8\}.*/=***REDACTED***/' \
   || warn "关键 env 未全部注入，检查 .env.prod"
 
@@ -202,9 +249,10 @@ echo ""
 log "═══════════════════════════════════════"
 log "  部署完成（${TS}）"
 log "═══════════════════════════════════════"
+echo "  模式：    ${DEPLOY_MODE}（web + api + caddy 同域）"
 echo "  公网：    ${PUBLIC_URL}"
-echo "  健康：    ${HEALTHZ}（应用本机 http://127.0.0.1:3000/api/healthz）"
-echo "  日志：    ssh ${DEPLOY_HOST} 'cd ${DEPLOY_DIR} && docker compose logs -f qingyun'"
+echo "  健康：    ${HEALTHZ}（容器内 ${APP_CONTAINER}:${APP_PORT}/api/healthz）"
+echo "  日志：    ssh ${DEPLOY_HOST} 'cd ${DEPLOY_DIR} && docker compose -p occult ${COMPOSE_FILES} logs -f'"
 echo "  回滚：    bash scripts/rollback-remote.sh"
 echo "  备份：    ${DEPLOY_DIR}.bak.${TS}（旧版镜像 + data，可手动删）"
 echo ""

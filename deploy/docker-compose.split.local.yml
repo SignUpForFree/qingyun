@@ -1,0 +1,85 @@
+# 本地拆分验证：web + api + caddy（HTTP，无 TLS）
+#
+# 验证前后端拆分 strict_nodb 是否正确：
+#   - web 容器不挂 DB、不跑 cron，仅静态前端 + 客户端 fetch
+#   - api 容器独占 ./data-local（SQLite + 迁移 + cron）
+#   - caddy 同域反代：/api/* → api，其余 → web
+#
+# 用法：
+#   docker compose -f deploy/docker-compose.split.local.yml up -d --build
+#   curl http://localhost:8088/api/healthz        # → api（qingyun-api）
+#   curl http://localhost:8088/                    # → web（Next 客户端壳）
+#   curl -i -X POST http://localhost:8088/api/dev-login   # → 拿 qy_uid（BETA_DEV_LOGIN=1）
+#   docker compose -f deploy/docker-compose.split.local.yml down -v
+#
+# 注意：本地用 NODE_ENV=production 跑镜像（贴近线上），靠 BETA_DEV_LOGIN=1 开 dev-login，
+# COOKIE_SECURE=false 让 http 下 cookie 可写。SESSION_SECRET 为本地临时值。
+
+services:
+  qingyun-web-local:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: qingyun-web-local
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - TZ=Asia/Shanghai
+      - NEXT_PUBLIC_API_BASE_URL=
+      - CRON_ENABLED=0
+      - COOKIE_SECURE=false
+    networks:
+      - splitlocal
+
+  qingyun-api-local:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    container_name: qingyun-api-local
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - TZ=Asia/Shanghai
+      - DATABASE_URL=file:/app/data/qingyun.db
+      - CRON_ENABLED=1
+      - BETA_DEV_LOGIN=1
+      - COOKIE_SECURE=false
+      - SESSION_SECRET=local-split-verify-secret-please-change
+      # 安全词库绝对路径（api cwd=/app/apps/api，相对路径找不到 /app/packages）
+      - SAFETY_WORDLIST_DIR=/app/packages/core/lib/safety/wordlists
+    volumes:
+      - ./data-local:/app/data
+    networks:
+      - splitlocal
+    # node:bookworm-slim 无 wget/curl，用内置 node http 探活。
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3001/api/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  caddy-local:
+    image: caddy:2.10-alpine
+    container_name: qingyun-caddy-local
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - ./Caddyfile.split.local:/etc/caddy/Caddyfile:ro
+    networks:
+      - splitlocal
+    depends_on:
+      - qingyun-web-local
+      - qingyun-api-local
+
+networks:
+  splitlocal:
+    driver: bridge
