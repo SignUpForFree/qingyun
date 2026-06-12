@@ -48,6 +48,16 @@ services:
       # 安全词库在 /app/packages（COPY packages ./packages），api cwd=/app/apps/api，
       # 相对路径找不到 → 显式指向绝对路径（否则 chat/divination/feedback 500）
       - SAFETY_WORDLIST_DIR=/app/packages/core/lib/safety/wordlists
+      # ── 四层长期记忆 ──
+      # 服务器内存吃不下 Milvus standalone(≥4G) → 向量库用 SQLite 后端（同 ./data 卷，零额外内存）。
+      # 切回 Milvus：VECTOR_STORE=milvus + MILVUS_ADDRESS=...（另起 docker-compose.memory.yml）。
+      - MEMORY_ENABLED=1
+      - VECTOR_STORE=sqlite
+      # embedding：DeepSeek 网关无 embeddings 端点 → 暂用 mock（确定性 hash，零依赖/零成本，
+      # 语义排序弱但 scope 过滤 + persona 注入仍有效）。升级真语义检索：换成有 embeddings 的
+      # 网关（如硅基流动 bge-m3）—— EMBEDDING_KIND=tei + EMBEDDING_BASE_URL/API_KEY/MODEL。
+      - EMBEDDING_KIND=mock
+      - EMBEDDING_DIM=1024
     volumes:
       - ../data:/app/data
     networks:

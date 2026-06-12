@@ -240,7 +240,7 @@ fi
 # ── Step 8：env 注入校验（防御 #7）—— split 下校验 api 容器（AI/DB/会话都在 api）
 log "校验关键 env 注入容器（${APP_CONTAINER}）"
 ssh "$DEPLOY_HOST" "cd $DEPLOY_DIR && docker compose -p occult ${COMPOSE_FILES} exec -T ${APP_CONTAINER} env" \
-  | grep -E '^(AI_GATEWAY_API_KEY|SESSION_SECRET|DATABASE_URL|BETA_DEV_LOGIN|NODE_ENV|CRON_ENABLED|SAFETY_WORDLIST_DIR)=' \
+  | grep -E '^(AI_GATEWAY_API_KEY|SESSION_SECRET|DATABASE_URL|BETA_DEV_LOGIN|NODE_ENV|CRON_ENABLED|SAFETY_WORDLIST_DIR|MEMORY_ENABLED|VECTOR_STORE|EMBEDDING_KIND)=' \
   | sed 's/=.\{8\}.*/=***REDACTED***/' \
   || warn "关键 env 未全部注入，检查 .env.prod"
 

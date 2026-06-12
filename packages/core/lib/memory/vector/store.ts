@@ -1,6 +1,7 @@
 import type { MemoryVectorMeta } from "../types";
 import { getMilvusConfig } from "../config";
 import { getEmbeddingProvider } from "../embedding/provider";
+import { SqliteVectorStore } from "./sqlite";
 
 /** 写入向量库的单条记录 */
 export interface VectorEntry {
@@ -41,14 +42,34 @@ export interface VectorStore {
 
 let cached: VectorStore | null = null;
 
+/**
+ * 选择向量库后端：
+ *   VECTOR_STORE=sqlite  → SQLite BLOB + Node cosine（资源轻量，生产默认推荐）
+ *   VECTOR_STORE=milvus  → Milvus ANN（需 MILVUS_ADDRESS + ≥4G 内存）
+ *   VECTOR_STORE=memory  → 进程内 Map（dev / 单测）
+ * 未显式指定时：配了 MILVUS_ADDRESS 走 milvus，否则退回 memory（保持单测旧行为；
+ * 生产/开发要持久化向量须显式 VECTOR_STORE=sqlite）。
+ */
+function resolveVectorStoreKind(): "sqlite" | "milvus" | "memory" {
+  const explicit = process.env.VECTOR_STORE?.trim();
+  if (explicit === "sqlite" || explicit === "milvus" || explicit === "memory") {
+    return explicit;
+  }
+  return getMilvusConfig() ? "milvus" : "memory";
+}
+
 export function getVectorStore(): VectorStore {
   if (cached) return cached;
-  const cfg = getMilvusConfig();
-  if (!cfg) {
-    cached = new InMemoryVectorStore();
-  } else {
-    // 延迟到运行时再加载 Milvus 实现，避免无 SDK 时 import 失败
-    cached = new LazyMilvusStore();
+  switch (resolveVectorStoreKind()) {
+    case "milvus":
+      // 延迟到运行时再加载 Milvus 实现，避免无 SDK 时 import 失败
+      cached = new LazyMilvusStore();
+      break;
+    case "sqlite":
+      cached = new SqliteVectorStore();
+      break;
+    default:
+      cached = new InMemoryVectorStore();
   }
   return cached;
 }

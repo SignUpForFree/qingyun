@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  blob,
   check,
   index,
   integer,
@@ -429,6 +430,35 @@ export const memoryExtractions = sqliteTable(
   },
   (t) => [
     uniqueIndex("idx_memory_extractions_conv_cursor").on(t.conversation_id, t.msg_cursor),
+  ],
+);
+
+// ---------- 20. memory_vectors（向量库 SQLite 后端：替代 Milvus 的资源轻量方案） ----------
+//   服务器内存吃不下 Milvus standalone（≥4G），改用 SQLite 存 embedding，Node 内 cosine
+//   暴力检索（单用户记忆行数量级小，足够）。VECTOR_STORE=sqlite 时启用；Milvus 代码保留。
+//   mem_id 对应 memory_events.id（layer=2）/ memory_states.id（layer=3）。
+//   vector 以 Float32 小端字节存 BLOB；带 user_id FK 保证注销账号级联清理。
+export const memoryVectors = sqliteTable(
+  "memory_vectors",
+  {
+    mem_id: text("mem_id").primaryKey(),
+    user_id: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    layer: integer("layer").notNull(),
+    category: text("category").notNull(),
+    status_tag: text("status_tag").notNull(),
+    is_current: integer("is_current", { mode: "boolean" }).notNull().default(true),
+    created_ts: integer("created_ts").notNull(),
+    // 向量维度（与 embedding 一致；检索时按维度对齐，跨模型混存时跳过不匹配的）
+    dim: integer("dim").notNull(),
+    // Float32Array 小端字节序列
+    vector: blob("vector").notNull(),
+  },
+  (t) => [
+    index("idx_memory_vectors_user").on(t.user_id),
+    index("idx_memory_vectors_user_layer").on(t.user_id, t.layer),
+    index("idx_memory_vectors_user_current").on(t.user_id, t.is_current),
   ],
 );
 

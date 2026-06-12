@@ -34,6 +34,7 @@ import {
 import { runExtraction } from "@/lib/memory/extract/service";
 import { retrieveMemory, buildMemoryPromptBlock } from "@/lib/memory";
 import { getEmbeddingConfig, getMilvusConfig } from "@/lib/memory/config";
+import { memoryVectors } from "@/lib/db/schema";
 
 // 模拟一段有萃取价值的玄学对话：先天信息 + 一段已结束的感情 + 事业压力 + 焦虑情绪
 const SCRIPT: Array<{ role: "user" | "assistant"; content: string }> = [
@@ -88,7 +89,8 @@ async function main() {
   console.log("MEMORY_ENABLED:", process.env.MEMORY_ENABLED);
   console.log("DATABASE_URL  :", process.env.DATABASE_URL);
   console.log("Embedding     :", emb.kind, emb.kind === "tei" ? emb.baseUrl : "", `dim=${emb.dim}`);
-  console.log("Vector store  :", milvus ? `Milvus ${milvus.address}` : "InMemory (cosine 暴力检索)");
+  const storeKind = process.env.VECTOR_STORE ?? (milvus ? "milvus" : "memory");
+  console.log("Vector store  :", storeKind, milvus ? `(${milvus.address})` : "");
   console.log("AI gateway    :", process.env.AI_GATEWAY_BASE_URL, process.env.AI_GATEWAY_MODEL);
 
   const db = getDb();
@@ -136,6 +138,15 @@ async function main() {
   for (const s of states) {
     console.log(`  [${s.dimension}] vec=${s.vector_status} current=${s.is_current}`);
     console.log(`     ${s.content}`);
+  }
+
+  // 证明向量确实落到了 SQLite memory_vectors 表（而非 InMemory 兜底）
+  if ((process.env.VECTOR_STORE ?? "") === "sqlite") {
+    const vrows = await db.select().from(memoryVectors).where(eq(memoryVectors.user_id, userId));
+    console.log(`\n【SQLite 向量库 memory_vectors】${vrows.length} 行`);
+    for (const v of vrows) {
+      console.log(`  L${v.layer} ${v.category} dim=${v.dim} bytes=${(v.vector as Buffer).length} current=${v.is_current}`);
+    }
   }
 
   // 4. RAG 检索：模拟下一轮提问，看召回 + 注入 prompt 块
