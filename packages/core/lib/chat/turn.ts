@@ -7,7 +7,7 @@ import { classifyIntent } from "@/lib/ai/intent-classifier";
 import { checkRateLimit } from "@/lib/ai/check-rate-limit";
 import { formatRateLimitDeniedMessage } from "@/lib/ai/rate-limit";
 import { checkHardBlock, type ContentBlockedBody } from "@/lib/safety/guard-result";
-import { shouldSummarize, summarize } from "@/lib/ai/summarizer";
+import { maybeSummarize } from "@/lib/ai/summarizer";
 import { maybeExtract } from "@/lib/memory";
 import { routeIntent } from "@/lib/chat/router";
 import { frame, heartbeat, safeEnqueue, SSE_HEADERS } from "@/lib/chat/sse";
@@ -177,25 +177,4 @@ export function buildChatStream(ready: ChatTurnReady): {
   });
 
   return { stream, headers: { ...SSE_HEADERS } };
-}
-
-async function maybeSummarize(convId: string) {
-  try {
-    const db = getDb();
-    const [conv] = await db
-      .select()
-      .from(conversations)
-      .where(eq(conversations.id, convId))
-      .limit(1);
-    if (!conv) return;
-    const allMsgs = await db
-      .select({ id: messages.id })
-      .from(messages)
-      .where(eq(messages.conversation_id, convId));
-    if (shouldSummarize(allMsgs.length, conv.summary_msg_count ?? 0)) {
-      await summarize(convId);
-    }
-  } catch (e) {
-    if (process.env.NODE_ENV !== "production") console.error("maybeSummarize failed", e);
-  }
 }

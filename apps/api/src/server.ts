@@ -14,6 +14,7 @@ import { authRoutes } from "./routes/auth.js";
 import { registerMisc } from "./routes/misc.js";
 import { registerBinary } from "./routes/binary.js";
 import { divination } from "./routes/divination.js";
+import { registerAndStartCron } from "./cron.js";
 
 /**
  * @qingyun/api — 独立后端服务（Hono + @hono/node-server）
@@ -80,6 +81,9 @@ try {
   console.error("[qingyun-api] db init failed", e);
   process.exit(1);
 }
+
+// 拆分后 cron 收口到 api（web=CRON_ENABLED=0）。内部按 CRON_ENABLED 决定是否真调度。
+registerAndStartCron();
 
 const port = Number(process.env.PORT ?? 3001);
 serve({ fetch: app.fetch, port }, (info) => {

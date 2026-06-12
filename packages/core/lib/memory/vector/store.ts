@@ -122,7 +122,7 @@ class LazyMilvusStore implements VectorStore {
   }
 
   async ensureReady(dim: number): Promise<void> {
-    (await this.load()).ensureReady(dim);
+    return (await this.load()).ensureReady(dim);
   }
   async upsert(entries: VectorEntry[]): Promise<void> {
     return (await this.load()).upsert(entries);

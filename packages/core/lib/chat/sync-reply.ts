@@ -6,6 +6,8 @@ import { chat } from "@/lib/ai/client";
 import { buildPromptMessages, K_RECENT } from "@/lib/ai/summarizer";
 import { SYSTEM_PROMPT } from "@/lib/chat/router";
 import { finalizeAiText } from "@/lib/safety/stream-output";
+import { buildMemoryPromptBlock, maybeExtract, retrieveMemory } from "@/lib/memory";
+import { maybeSummarize } from "@/lib/ai/summarizer";
 import { CONTENT_BLOCKED_CODE } from "@qingyun/content-safety";
 
 export interface SyncChatReplyResult {
@@ -44,8 +46,14 @@ export async function syncChatReply(args: {
     .filter((m) => m.role === "user" || m.role === "assistant")
     .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
 
+  // 长期记忆 RAG 注入（与 SSE streamChatReply 对齐）。MEMORY_ENABLED=0 时
+  // retrieveMemory no-op、memoryBlock 为空，systemPrompt 原样不变。
+  const memory = await retrieveMemory(args.userId, args.text);
+  const memoryBlock = buildMemoryPromptBlock(memory);
+  const systemPrompt = memoryBlock ? `${SYSTEM_PROMPT}\n\n${memoryBlock}` : SYSTEM_PROMPT;
+
   const prompt = buildPromptMessages({
-    systemPrompt: SYSTEM_PROMPT,
+    systemPrompt,
     summary: conv?.summary ?? null,
     recent: recentExclSelf,
     userText: args.text,
@@ -57,7 +65,7 @@ export async function syncChatReply(args: {
 
   const result = await chat({
     messages: modelMessages,
-    systemPrompt: SYSTEM_PROMPT,
+    systemPrompt,
     stream: false,
     meta: { conversationId: args.conversationId, userId: args.userId },
   });
@@ -81,6 +89,11 @@ export async function syncChatReply(args: {
     intent: "chat",
     tokens_used: result.tokensUsed,
   });
+
+  // 会话级后处理（与 SSE buildChatStream finally 对齐）：第四层摘要 + 一~三层统一萃取。
+  // fire-and-forget；MEMORY_ENABLED=0 时 maybeExtract no-op。
+  void maybeSummarize(args.conversationId);
+  void maybeExtract({ conversationId: args.conversationId, lastIntent: "chat" });
 
   return {
     assistant: content,

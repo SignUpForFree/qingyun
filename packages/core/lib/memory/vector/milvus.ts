@@ -29,6 +29,33 @@ import type {
 
 const SDK_SPECIFIER = "@zilliz/milvus2-sdk-node";
 
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/**
+ * 重试 Milvus 冷启动瞬态错误：刚 createCollection 后，proxy 的 collection meta 缓存
+ * 在数据路径（upsert/insert）上需要额外几秒才传播，期间报 "can't find collection" /
+ * "collection not loaded" / IndexNotExist。这些都是可自愈的瞬态，退避重试即可；
+ * 非瞬态错误（schema 不匹配等）立即抛出，不空转。
+ */
+async function withTransientRetry<T>(fn: () => Promise<T>, tries = 6): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < tries; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      lastErr = e;
+      const reason = String((e as any)?.reason ?? (e as Error)?.message ?? e);
+      const transient =
+        /can't find collection|collection not found|not loaded|IndexNotExist|index not found/i.test(
+          reason,
+        );
+      if (!transient) throw e;
+      await sleep(500 * (i + 1));
+    }
+  }
+  throw lastErr;
+}
+
 export function createMilvusStore(): VectorStore {
   return new MilvusVectorStore();
 }
@@ -68,6 +95,10 @@ class MilvusVectorStore implements VectorStore {
     const mod: any = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ SDK_SPECIFIER);
     const DataType = mod.DataType ?? mod.default?.DataType;
 
+    // 冷启动幂等三步：建表 → 建索引 → load。每步独立检查，避免「建表后 createIndex
+    // 因 collection 尚未传播到 data/query node 报 can't find collection → 索引永久缺失
+    // → 后续 load/search 全部 IndexNotExist」的竞态（Milvus createCollection 在 master
+    // 返回后仍需短暂传播）。
     const has = await client.hasCollection({ collection_name: this.collection });
     if (!has.value) {
       await client.createCollection({
@@ -83,6 +114,11 @@ class MilvusVectorStore implements VectorStore {
           { name: "created_ts", data_type: DataType.Int64 },
         ],
       });
+      await this.waitCollectionVisible(client);
+    }
+
+    // 建索引独立于「建表 if」之外做幂等检查：即便上次建表后建索引失败，这次也能补建。
+    if (!(await this.hasVectorIndex(client))) {
       await client.createIndex({
         collection_name: this.collection,
         field_name: "vector",
@@ -91,26 +127,64 @@ class MilvusVectorStore implements VectorStore {
         params: { M: 16, efConstruction: 200 },
       });
     }
+    await this.waitIndexBuilt(client);
+
     await client.loadCollectionSync({ collection_name: this.collection });
     this.ready = true;
+  }
+
+  /** createCollection 在 master 返回后，等 hasCollection 真为 true（传播到 proxy） */
+  private async waitCollectionVisible(client: any, tries = 40): Promise<void> {
+    for (let i = 0; i < tries; i++) {
+      const h = await client.hasCollection({ collection_name: this.collection }).catch(() => null);
+      if (h?.value) return;
+      await sleep(250);
+    }
+  }
+
+  private async hasVectorIndex(client: any): Promise<boolean> {
+    const desc = await client
+      .describeIndex({ collection_name: this.collection })
+      .catch(() => null);
+    return (desc?.index_descriptions?.length ?? 0) > 0;
+  }
+
+  /** createIndex 返回后索引在后台构建；load 需索引就绪，先轮询到 Finished 再 load */
+  private async waitIndexBuilt(client: any, tries = 120): Promise<void> {
+    for (let i = 0; i < tries; i++) {
+      const desc = await client
+        .describeIndex({ collection_name: this.collection })
+        .catch(() => null);
+      const descs: any[] = desc?.index_descriptions ?? [];
+      // SDK 版本字段差异：state / indexState 任一为 Finished 即可
+      if (
+        descs.length > 0 &&
+        descs.every((d) => d.state === "Finished" || d.indexState === "Finished")
+      ) {
+        return;
+      }
+      await sleep(500);
+    }
   }
 
   async upsert(entries: VectorEntry[]): Promise<void> {
     if (entries.length === 0) return;
     const client = await this.getClient();
-    await client.upsert({
-      collection_name: this.collection,
-      data: entries.map((e) => ({
-        mem_id: e.meta.mem_id,
-        vector: e.vector,
-        user_id: e.meta.user_id,
-        layer: e.meta.layer,
-        category: e.meta.category,
-        status_tag: e.meta.status_tag,
-        is_current: e.meta.is_current,
-        created_ts: e.meta.created_ts,
-      })),
-    });
+    await withTransientRetry(() =>
+      client.upsert({
+        collection_name: this.collection,
+        data: entries.map((e) => ({
+          mem_id: e.meta.mem_id,
+          vector: e.vector,
+          user_id: e.meta.user_id,
+          layer: e.meta.layer,
+          category: e.meta.category,
+          status_tag: e.meta.status_tag,
+          is_current: e.meta.is_current,
+          created_ts: e.meta.created_ts,
+        })),
+      }),
+    );
   }
 
   async remove(memIds: string[]): Promise<void> {
@@ -140,6 +214,9 @@ class MilvusVectorStore implements VectorStore {
       limit: topK,
       filter: exprs.join(" && "),
       output_fields: ["mem_id", "user_id", "layer", "category", "status_tag", "is_current", "created_ts"],
+      // 强一致：保证刚 upsert 的记忆当轮即可召回。记忆检索是低 QPS、单用户过滤的小查询，
+      // 用 Strong 换确定性远比默认 Bounded 的"几秒后才可见"安全（避免新写入的事件/状态漏召回）。
+      consistency_level: "Strong",
     });
 
     const results: any[] = res.results ?? [];

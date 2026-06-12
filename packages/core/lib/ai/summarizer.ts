@@ -69,6 +69,32 @@ export async function summarize(conversationId: string): Promise<SummarizeResult
   }
 }
 
+/**
+ * 按间隔守门触发摘要：消息总数达阈值，且距上次摘要又增长 ≥ SUMMARIZE_INTERVAL 条
+ * 才真跑（summarize 内部只看阈值、不看间隔，间隔守门在这里）。
+ * 供 chat SSE finally 与小程序 sync 路径共用，fire-and-forget；失败不抛。
+ */
+export async function maybeSummarize(conversationId: string): Promise<void> {
+  try {
+    const db = getDb();
+    const [conv] = await db
+      .select({ summary_msg_count: conversations.summary_msg_count })
+      .from(conversations)
+      .where(eq(conversations.id, conversationId))
+      .limit(1);
+    if (!conv) return;
+    const allMsgs = await db
+      .select({ id: messages.id })
+      .from(messages)
+      .where(eq(messages.conversation_id, conversationId));
+    if (shouldSummarize(allMsgs.length, conv.summary_msg_count ?? 0)) {
+      await summarize(conversationId);
+    }
+  } catch (e) {
+    if (process.env.NODE_ENV !== "production") console.error("maybeSummarize failed", e);
+  }
+}
+
 export interface BuildPromptArgs {
   systemPrompt: string;
   summary: string | null;
