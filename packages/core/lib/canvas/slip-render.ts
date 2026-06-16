@@ -44,10 +44,24 @@ export { SLIP_LAYOUT_VERSION };
 let fontRegistered = false;
 let fontAvailable = false;
 
+function resolveFontPath(): string | null {
+  const name = "MaShanZheng-Regular.ttf";
+  const candidates = [
+    path.join(process.cwd(), "public/fonts", name),
+    path.resolve(process.cwd(), "../../public/fonts", name),
+    path.resolve(process.cwd(), "../../../public/fonts", name),
+    `/app/public/fonts/${name}`,
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
 function ensureFont(): void {
   if (fontRegistered) return;
-  const fontPath = path.join(process.cwd(), "public/fonts/MaShanZheng-Regular.ttf");
-  if (fs.existsSync(fontPath)) {
+  const fontPath = resolveFontPath();
+  if (fontPath) {
     try {
       GlobalFonts.registerFromPath(fontPath, FONT_FAMILY);
       fontAvailable = true;
@@ -56,7 +70,9 @@ function ensureFont(): void {
       fontAvailable = false;
     }
   } else {
-    console.warn(`[slip-render] 字体文件不存在 ${fontPath}，回退 fallback stack`);
+    console.warn(
+      "[slip-render] 字体文件不存在 public/fonts/MaShanZheng-Regular.ttf（多路径均未找到），回退 fallback stack",
+    );
     fontAvailable = false;
   }
   fontRegistered = true;

@@ -33,6 +33,8 @@ RUN pnpm install --filter @qingyun/api... --frozen-lockfile || pnpm install --fi
 #     运行时被 tsx 完全擦除，无需 COPY
 COPY apps/api ./apps/api
 COPY db ./db
+# 签文 Canvas 合成依赖 MaShanZheng 字体；split 下 slip-image 走 api 容器，必须带上 public/fonts
+COPY public/fonts ./public/fonts
 # 前后端拆分（strict_nodb）：web 容器不挂 DB、不跑迁移，DB 与迁移由 api 独占。
 # getDb 在 cwd=/app/apps/api 解析 db/migrations-sqlite，故把迁移文件放到该路径下。
 COPY db/migrations-sqlite ./apps/api/db/migrations-sqlite

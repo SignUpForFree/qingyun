@@ -1,0 +1,35 @@
+# 本地原生拆分：host 上 Next(:3000) + Hono(:3001)，Caddy 容器同域反代到 :8088
+# 用法见 scripts/dev-split.sh 或 README
+
+{
+	auto_https off
+	log {
+		output stdout
+		format console
+		level INFO
+	}
+}
+
+:80 {
+	@stream {
+		path /api/chat /api/chat/* /api/divination/* /api/stream/*
+	}
+	reverse_proxy @stream host.docker.internal:3001 {
+		flush_interval -1
+		transport http {
+			read_timeout 30m
+		}
+	}
+
+	reverse_proxy /api/* host.docker.internal:3001 {
+		transport http {
+			read_timeout 90s
+		}
+	}
+
+	reverse_proxy host.docker.internal:3000 {
+		transport http {
+			read_timeout 90s
+		}
+	}
+}
