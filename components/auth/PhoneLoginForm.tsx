@@ -4,6 +4,8 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { isMiniProgramWebView } from "@/lib/auth/mp-webview";
+import { MiniProgramLoginPanel } from "@/components/auth/MiniProgramLoginPanel";
 
 const PHONE_RE = /^1[3-9]\d{9}$/;
 
@@ -23,7 +25,7 @@ interface PhoneLoginFormProps {
 }
 
 /**
- * PhoneLoginForm — 手机号 + 6 位 OTP 登录表单
+ * PhoneLoginForm — 浏览器：手机号 + OTP；小程序 web-view：仅微信授权登录。
  */
 export function PhoneLoginForm({
   redirectTo,
@@ -39,6 +41,11 @@ export function PhoneLoginForm({
   const [cooldown, setCooldown] = React.useState(0);
 
   const isFullscreen = layout === "fullscreen";
+  const [inMiniProgram, setInMiniProgram] = React.useState(false);
+
+  React.useEffect(() => {
+    setInMiniProgram(isMiniProgramWebView());
+  }, []);
 
   React.useEffect(() => {
     if (cooldown <= 0) return;
@@ -125,6 +132,10 @@ export function PhoneLoginForm({
     } finally {
       setVerifying(false);
     }
+  }
+
+  if (inMiniProgram) {
+    return <MiniProgramLoginPanel layout={layout} className={className} />;
   }
 
   const inputClass = cn(

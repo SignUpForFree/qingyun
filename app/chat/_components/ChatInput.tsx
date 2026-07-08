@@ -5,8 +5,12 @@ import { Send, Mic, MicOff, Square } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
+import { usePathname } from "next/navigation";
 import { useMobileKeyboard } from "@/lib/util/keyboard-inset-context";
-import { resolveChatInputDockBottom } from "@/lib/util/chat-input-dock";
+import {
+  resolveChatInputDockBottom,
+  shouldHideChatInputForExternalKeyboard,
+} from "@/lib/util/chat-input-dock";
 import { IntentChips } from "./IntentChips";
 import { isSpeechRecognitionSupported, startRecording } from "@/lib/speech/asr";
 import { CHAT_SEND_BLOCKED_WHILE_GENERATING } from "./chat-input-messages";
@@ -47,6 +51,8 @@ export function ChatInput({
   solid,
   progressHint,
 }: ChatInputProps) {
+  const pathname = usePathname();
+  const chatRoute = pathname === "/chat" || pathname.startsWith("/chat/");
   const [text, setText] = React.useState(initialText ?? "");
   const taRef = React.useRef<HTMLTextAreaElement | null>(null);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
@@ -163,11 +169,10 @@ export function ChatInput({
 
   const sendDisabled = disabled || !text.trim();
 
-  // 页面内 FormCard / Sheet 输入时让出底部；visualViewport 失效时靠 focus 兜底
-  const shouldHideBar =
-    (focusedEditable != null && !focusInBar) ||
-    (keyboardOpen && !focusInBar && !barFocused);
-  if (shouldHideBar) return null;
+  // 仅当 FormCard / Sheet 等页内输入聚焦时隐藏；iOS/微信 viewport 误报 keyboardOpen 不再误藏
+  const externalEditableFocused =
+    focusedEditable != null && !focusInBar;
+  if (shouldHideChatInputForExternalKeyboard(externalEditableFocused)) return null;
 
   const handleBarFocusIn = () => setBarFocused(true);
   const handleBarFocusOut = (e: React.FocusEvent<HTMLDivElement>) => {
@@ -178,11 +183,14 @@ export function ChatInput({
   /** 移动端：pointerdown 先于 focus/keyboard 事件，避免误隐藏 */
   const handleBarPointerDown = () => setBarFocused(true);
 
-  const dockBottom = resolveChatInputDockBottom({
-    layoutShrinkKeyboard,
-    keyboardInset,
-    keyboardActive: keyboardOpen,
-  });
+  const dockBottom = resolveChatInputDockBottom(
+    {
+      layoutShrinkKeyboard,
+      keyboardInset,
+      keyboardActive: keyboardOpen,
+    },
+    { reserveBottomNav: !chatRoute },
+  );
 
   return (
     <>

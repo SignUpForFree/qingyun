@@ -52,7 +52,13 @@ function HomeInner({ profiles }: { profiles: Profile[] }) {
     if (!def) router.replace("/onboarding");
   }, [def, router]);
 
-  if (!def) return null;
+  if (!def) {
+    return (
+      <div className="flex flex-1 items-center justify-center p-8 text-[13px] text-[var(--color-ink-mist)]">
+        正在跳转建档页…
+      </div>
+    );
+  }
 
   const isPlaceholder = def.birth_place === "未填" || def.gender === "other";
   const { headerText } = getLunarToday();

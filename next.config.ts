@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  // monorepo 下避免 Turbopack 误把 app/ 当成 workspace root
+  turbopack: {
+    root: rootDir,
+  },
   // 允许 127.0.0.1 访问 dev 资源（HMR WebSocket / Turbopack），否则用 IP 访问时 JS 加载失败
   allowedDevOrigins: ["127.0.0.1"],
   // Docker 镜像用 standalone 输出，体积小启动快（参 coin 项目模式）

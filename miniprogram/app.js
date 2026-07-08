@@ -1,66 +1,124 @@
 const api = require("./utils/api.js");
+const { clearAuth, isLoggedOut, clearLoggedOut } = require("./utils/auth.js");
+const { enterApp } = require("./utils/session.js");
+const { openH5, MP_LOGIN } = require("./utils/h5.js");
 
 App({
   globalData: {
-    /** API 基址：开发=本机；上线=fuxiaoyun.cn */
     baseUrl: "https://fuxiaoyun.cn",
-    /** 后端签的 JWT；wx.request 会自动带 */
     jwt: "",
-    /** 用户 id（云端） */
     uid: "",
-    /** 是否首次登录 → 跳 onboarding（等价 H5） */
     isNew: false,
   },
 
+  loginInProgress: false,
+
   onLaunch() {
+    if (isLoggedOut()) {
+      clearAuth(this);
+      return;
+    }
     const cached = wx.getStorageSync("qy:auth");
     if (cached && cached.jwt && cached.uid) {
       this.globalData.jwt = cached.jwt;
       this.globalData.uid = cached.uid;
-    } else {
-      this.login();
+      this.bootstrapReturningUser();
     }
   },
 
-  /**
-   * wx.login → /api/auth/wechat-mini → 拿 JWT 缓存。
-   * 失败时弹 toast；不 retry，让用户手动触发再登。
-   */
-  login(extra = {}) {
+  /** 老用户：已绑手机 → 首页；未绑 → H5 登录页 */
+  bootstrapReturningUser() {
+    if (!this.globalData.jwt) {
+      openH5(MP_LOGIN);
+      return;
+    }
+    api
+      .get("/api/me/phone")
+      .then((data) => {
+        if (data && data.phone) {
+          enterApp();
+        } else {
+          openH5(MP_LOGIN);
+        }
+      })
+      .catch((err) => {
+        if (err && err.code === "UNAUTHORIZED") {
+          openH5(MP_LOGIN);
+          return;
+        }
+        enterApp();
+      });
+  },
+
+  ensureWxSession() {
+    this.login({ autoEnter: false });
+  },
+
+  notifyAuthReady() {
+    const pages = getCurrentPages();
+    const top = pages[pages.length - 1];
+    if (top && typeof top.onAuthReady === "function") {
+      top.onAuthReady();
+    }
+  },
+
+  login(opts = {}) {
+    if (this.loginInProgress) return;
+    this.loginInProgress = true;
+    const autoEnter = opts.autoEnter === true;
     const that = this;
+
     wx.login({
       success(res) {
         if (!res.code) {
+          that.loginInProgress = false;
           wx.showToast({ title: "微信登录失败", icon: "none" });
+          that.notifyAuthReady();
           return;
         }
-        api.post(
-          "/api/auth/wechat-mini",
-          { code: res.code, ...extra },
-          { skipAuth: true },
-        ).then((data) => {
-          if (data && data.jwt && data.uid) {
-            that.globalData.jwt = data.jwt;
-            that.globalData.uid = data.uid;
-            that.globalData.isNew = !!data.isNew;
-            wx.setStorageSync("qy:auth", {
-              jwt: data.jwt,
-              uid: data.uid,
-            });
-            if (data.isNew) {
-              // 跳 H5 webview 的 /onboarding；纯小程序版可以做原生 onboarding 页
-              wx.redirectTo({ url: "/pages/login/index" });
+        api
+          .post("/api/auth/wechat-mini", { code: res.code }, { skipAuth: true })
+          .then((data) => {
+            if (data && data.jwt && data.uid) {
+              that.globalData.jwt = data.jwt;
+              that.globalData.uid = data.uid;
+              that.globalData.isNew = !!data.isNew;
+              wx.setStorageSync("qy:auth", {
+                jwt: data.jwt,
+                uid: data.uid,
+              });
+              if (autoEnter) {
+                clearLoggedOut();
+                enterApp();
+              } else {
+                that.notifyAuthReady();
+              }
+            } else {
+              wx.showToast({ title: "登录失败", icon: "none" });
+              that.notifyAuthReady();
             }
-          }
-        }).catch((err) => {
-          console.error("[login] failed", err);
-          wx.showToast({ title: "登录失败", icon: "none" });
-        });
+          })
+          .catch((err) => {
+            console.error("[login] failed", err);
+            wx.showToast({ title: "微信连接失败，请重试", icon: "none" });
+            that.notifyAuthReady();
+          })
+          .finally(() => {
+            that.loginInProgress = false;
+          });
       },
       fail(err) {
+        that.loginInProgress = false;
         console.error("[wx.login] fail", err);
         wx.showToast({ title: "微信登录不可用", icon: "none" });
+        that.notifyAuthReady();
       },
     });
+  },
+
+  logoutLocal() {
+    const { markLoggedOut } = require("./utils/auth.js");
+    clearAuth(this);
+    markLoggedOut();
   },
 });

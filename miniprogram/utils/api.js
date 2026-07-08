@@ -1,12 +1,9 @@
 /**
  * api.js — 小程序 wx.request Promise 化封装
- *
- * 自动：
- *   - 拼 baseUrl（取自 globalData.baseUrl）
- *   - 带 Authorization: Bearer <jwt>（除非 options.skipAuth）
- *   - 401 时清空缓存重新 wx.login
- *   - 解析 CONTENT_BLOCKED 等结构化错误
  */
+
+const { clearAuth } = require("./auth.js");
+const { MP_LOGIN, openH5 } = require("./h5.js");
 
 const CONTENT_BLOCKED_CODE = "CONTENT_BLOCKED";
 
@@ -44,8 +41,8 @@ function request(method, path, data, options = {}) {
       timeout: 60000,
       success(res) {
         if (res.statusCode === 401) {
-          wx.removeStorageSync("qy:auth");
-          if (app && typeof app.login === "function") app.login();
+          clearAuth(app);
+          openH5(MP_LOGIN);
           const err = new Error("unauthorized");
           err.code = "UNAUTHORIZED";
           reject(err);
@@ -55,9 +52,7 @@ function request(method, path, data, options = {}) {
           resolve(res.data);
         } else {
           const parsed = parseErrorBody(res.data);
-          const err = new Error(
-            parsed.message || "HTTP " + res.statusCode,
-          );
+          const err = new Error(parsed.message || "HTTP " + res.statusCode);
           err.statusCode = res.statusCode;
           err.code = parsed.code;
           err.retract = parsed.retract;

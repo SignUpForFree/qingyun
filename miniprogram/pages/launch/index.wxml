@@ -1,0 +1,5 @@
+<view class="launch">
+  <view class="launch__title">福小运</view>
+  <view class="launch__hint">{{hint}}</view>
+  <view wx:if="{{failed}}" class="launch__btn" bindtap="retry">重新登录</view>
+</view>

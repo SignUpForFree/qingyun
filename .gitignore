@@ -97,3 +97,6 @@ scripts/boyiju-crawler/src/output/*.json
 # 密钥导出（勿提交）
 **/SecretKey.csv
 产品设计以及需求管理/SecretKey.csv
+secrets/
+private.wx*.key
+scripts/miniprogram-upload/node_modules/

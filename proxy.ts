@@ -24,6 +24,7 @@ import { SESSION_COOKIE_KEY } from "@/lib/auth/cookie-keys";
 const PUBLIC_PREFIXES = [
   "/api/auth/",
   "/api/healthz",
+  "/mp/",
   "/legal/",
   "/_next/",
   "/favicon",

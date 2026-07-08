@@ -1,5 +1,6 @@
 "use client";
 
+import { getMpJwt } from "@/lib/auth/mp-session";
 import { openLoginModal } from "@/lib/auth/login-bus";
 
 /**
@@ -12,8 +13,15 @@ export async function apiFetch(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
+  const headers = new Headers(init?.headers);
+  const mpJwt = getMpJwt();
+  if (mpJwt && !headers.has("authorization")) {
+    headers.set("authorization", `Bearer ${mpJwt}`);
+  }
+
   const res = await fetch(input, {
     ...init,
+    headers,
     credentials: init?.credentials ?? "include",
   });
   if (res.status === 401) {

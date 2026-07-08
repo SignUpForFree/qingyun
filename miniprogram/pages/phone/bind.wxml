@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <view style="font-size: 36rpx; font-weight: 700;">{{isLogin ? '手机号快捷登录' : '绑定手机号'}}</view>
+    <view style="margin-top: 16rpx; color: #666; font-size: 28rpx; line-height: 1.6;">
+      {{isLogin ? '授权微信手机号，已注册过的号码将直接登录原账号。' : '使用微信手机号快速验证，用于账号安全与找回。'}}
+    </view>
+  </view>
+  <button
+    class="btn"
+    open-type="getPhoneNumber"
+    phone-number-no-quota-toast="{{false}}"
+    bindgetphonenumber="onGetPhone"
+    loading="{{binding}}"
+    disabled="{{binding || !wxReady}}"
+  >
+    {{wxReady ? (isLogin ? '微信授权并登录' : '微信授权手机号') : '正在连接微信…'}}
+  </button>
+  <view class="btn btn--ghost" bindtap="skip">{{isLogin ? '返回' : '暂时跳过'}}</view>
+</view>

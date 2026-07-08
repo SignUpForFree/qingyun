@@ -1,14 +1,21 @@
+"use client";
+
 /**
  * 登录弹窗事件总线（client-only）
  *
- * 为什么用 event：apiFetch 在 hook 之外触发，没法直接调用 React Context；
- * 用 window CustomEvent 跨组件通信，LoginSheet 监听后弹窗。
+ * 小程序 web-view 内跳转 H5 登录页 /mp/login，不弹短信 Sheet。
  */
+
+import { isMiniProgramWebView, openMiniH5Login } from "./mp-webview";
 
 const EVENT_OPEN = "occult:login-open";
 
 export function openLoginModal(): void {
   if (typeof window === "undefined") return;
+  if (isMiniProgramWebView()) {
+    openMiniH5Login();
+    return;
+  }
   window.dispatchEvent(new CustomEvent(EVENT_OPEN));
 }
 

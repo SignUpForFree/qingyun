@@ -1,17 +1,36 @@
 "use client";
 
+import * as React from "react";
 import { PhoneLoginForm } from "@/components/auth/PhoneLoginForm";
+import { isMiniProgramWebView, openMiniH5Login } from "@/lib/auth/mp-webview";
 
 /**
- * 未登录占位 — 全屏登录（覆盖底栏，避免卡片式居中布局）
+ * 未登录占位 — 全屏登录
+ * 小程序 web-view 内交给 openMiniH5Login（与 login-bus 的 401 弹窗逻辑同一路径）
+ * 原生 reLaunch 回登录壳，而不是站内路由跳转 —— 401 往往意味着小程序侧
+ * globalData.jwt 已经失效，纯 SPA 路由跳转不会清掉它，容易在 /mp/login
+ * 点"跳过"后又带着坏 token 绕回来。
  */
 export function LoginGate() {
+  React.useEffect(() => {
+    if (isMiniProgramWebView()) {
+      openMiniH5Login();
+    }
+  }, []);
+
+  if (isMiniProgramWebView()) {
+    return (
+      <div className="flex flex-1 items-center justify-center text-sm text-[var(--color-ink-mist)]">
+        正在打开登录页…
+      </div>
+    );
+  }
+
   return (
     <div
       className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-[var(--color-bg-paper)]"
       data-testid="login-gate"
     >
-      {/* 氛围背景 */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"

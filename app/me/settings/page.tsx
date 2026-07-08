@@ -6,6 +6,7 @@ import { AppHeader } from "@/components/layout";
 import { GlassCard } from "@/components/su";
 import { Button } from "@/components/ui/button";
 import { PageData } from "@/components/data/PageData";
+import { logoutFromApp } from "@/lib/auth/logout-client";
 import { AccountActions } from "./_AccountActions";
 
 /**
@@ -97,14 +98,13 @@ function NavList() {
 
 function LogoutBlock() {
   return (
-    <form action="/api/auth/logout" method="POST" className="mt-2">
-      <Button
-        type="submit"
-        variant="outline"
-        className="h-11 w-full text-sm text-[var(--color-ink-mist)]"
-      >
-        退出登录
-      </Button>
-    </form>
+    <Button
+      type="button"
+      variant="outline"
+      className="mt-2 h-11 w-full text-sm text-[var(--color-ink-mist)]"
+      onClick={() => void logoutFromApp()}
+    >
+      退出登录
+    </Button>
   );
 }

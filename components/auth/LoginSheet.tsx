@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { PhoneLoginForm } from "@/components/auth/PhoneLoginForm";
 import { onLoginModalOpen } from "@/lib/auth/login-bus";
+import { isMiniProgramWebView } from "@/lib/auth/mp-webview";
 
 /**
  * 全局登录弹窗（替代 /login 页 + /api/auth/wechat 重定向）
@@ -21,9 +22,11 @@ import { onLoginModalOpen } from "@/lib/auth/login-bus";
  */
 export function LoginSheet() {
   const [open, setOpen] = React.useState(false);
+  const [inMiniProgram, setInMiniProgram] = React.useState(false);
   const router = useRouter();
 
   React.useEffect(() => onLoginModalOpen(() => setOpen(true)), []);
+  React.useEffect(() => setInMiniProgram(isMiniProgramWebView()), []);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -34,7 +37,9 @@ export function LoginSheet() {
       >
         <SheetHeader className="sr-only">
           <SheetTitle>登录</SheetTitle>
-          <SheetDescription>手机号 + 6 位验证码登录</SheetDescription>
+          <SheetDescription>
+            {inMiniProgram ? "微信授权手机号登录" : "手机号 + 6 位验证码登录"}
+          </SheetDescription>
         </SheetHeader>
         <div className="px-5 pb-6 pt-2">
           <p className="mb-5 text-center font-[family-name:var(--font-serif)] text-[17px] tracking-ritual text-[var(--color-ink-plum)]">

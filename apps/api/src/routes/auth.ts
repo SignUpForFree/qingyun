@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import type { Context } from "hono";
 import { Hono } from "hono";
 import { z } from "zod";
 import { sendOtp, verifyOtp, isMockOtpBypass, getFixedOtpCode } from "@/lib/auth/phone-otp";
@@ -13,8 +14,25 @@ import {
   type OAuthTokenResp,
 } from "@/lib/wechat/oauth";
 import { wechatOAuthLogin } from "@/lib/wechat/oauth-login";
-import { signJwt } from "@/lib/auth/jwt";
+import { signJwt, JwtError, verifyJwt } from "@/lib/auth/jwt";
 import { setSession } from "../auth.js";
+
+function safeRedirectPath(to: string | undefined): string {
+  const path = to?.trim() || "/";
+  if (!path.startsWith("/") || path.startsWith("//")) return "/";
+  return path;
+}
+
+async function bridgeFromToken(c: Context, token: string, to: string) {
+  try {
+    const payload = verifyJwt(token);
+    setSession(c, payload.sub);
+    return c.redirect(to, 302);
+  } catch (e) {
+    if (e instanceof JwtError) return c.json({ error: "invalid_token" }, 401);
+    throw e;
+  }
+}
 
 /** 登录前的公开认证端点（平移自 app/api/auth/*）。挂 /api/auth。 */
 export const authRoutes = new Hono();
@@ -89,6 +107,28 @@ authRoutes.post("/wechat-mini", async (c) => {
   const { userId, isNew } = await wechatMiniLogin(session, { nickname, avatarUrl });
   const jwt = signJwt({ sub: userId }, { expiresInSec: 30 * 24 * 60 * 60 });
   return c.json({ uid: userId, jwt, isNew });
+});
+
+// 小程序 web-view → H5：JWT 换 qy_uid Cookie（GET 302 或 POST JSON）
+authRoutes.get("/mini-bridge", async (c) => {
+  const token = c.req.query("t") ?? c.req.query("token") ?? "";
+  const to = safeRedirectPath(c.req.query("to"));
+  if (!token) return c.text("missing token", 400);
+  return bridgeFromToken(c, token, to);
+});
+
+authRoutes.post("/mini-bridge", async (c) => {
+  const json = await c.req.json().catch(() => null);
+  const token = typeof json?.token === "string" ? json.token.trim() : "";
+  if (!token) return c.json({ error: "missing_token" }, 400);
+  try {
+    const payload = verifyJwt(token);
+    setSession(c, payload.sub);
+    return c.json({ ok: true, uid: payload.sub });
+  } catch (e) {
+    if (e instanceof JwtError) return c.json({ error: "invalid_token" }, 401);
+    throw e;
+  }
 });
 
 // 微信网页 OAuth 入口（302 → 微信授权页）

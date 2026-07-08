@@ -14,7 +14,7 @@ interface AppShellProps {
 }
 
 function shouldHideNav(pathname: string): boolean {
-  const prefixes = ["/onboarding", "/fortune", "/feedback", "/profile"];
+  const prefixes = ["/chat", "/onboarding", "/fortune", "/feedback", "/profile", "/mp/login"];
   return prefixes.some((p) => pathname === p || pathname.startsWith(p + "/"));
 }
 

@@ -1,0 +1,11 @@
+{
+  "name": "qingyun-miniprogram-upload",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "miniprogram-ci": "2.1.26"
+  },
+  "overrides": {
+    "less": "3.13.1"
+  }
+}

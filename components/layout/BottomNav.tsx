@@ -24,12 +24,9 @@ function isActive(pathname: string, href: string) {
 }
 
 // 这些路径下隐藏底栏：
+//   - /chat：全屏对话，固定 ChatInput 与 BottomNav 叠层冲突（产品 §BottomNav）
 //   - /onboarding：多步建档专心填表
-//   - /fortune/*：单页详情滑屏
-//   - /feedback：表单页
-//   - /profile/*：档案编辑
-// /chat 底栏由 AppShell 在软键盘弹起时动态隐藏
-const HIDE_NAV_PREFIXES = ["/onboarding", "/fortune", "/feedback", "/profile"];
+const HIDE_NAV_PREFIXES = ["/chat", "/onboarding", "/fortune", "/feedback", "/profile", "/mp/login"];
 
 function shouldHideNav(pathname: string) {
   return HIDE_NAV_PREFIXES.some(

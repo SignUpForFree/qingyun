@@ -1,0 +1,10 @@
+<view wx:if="{{error}}" class="container">
+  <view class="card">
+    <text>{{error}}</text>
+  </view>
+  <view class="btn" bindtap="retry">重试</view>
+</view>
+<web-view wx:elif="{{url}}" src="{{url}}" bindload="onWebLoad" binderror="onWebError"></web-view>
+<view wx:else class="container">
+  <view class="card"><text>{{waiting ? '正在进入福小运…' : '加载中…'}}</text></view>
+</view>

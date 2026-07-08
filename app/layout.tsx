@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { headers } from "next/headers";
 import "./globals.css";
 import { Noto_Serif_SC, Noto_Sans_SC, Ma_Shan_Zheng } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -62,11 +64,19 @@ export const viewport: Viewport = {
   interactiveWidget: "resizes-content",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // 微信 wx.miniProgram.* 桥接接口（web-view 内跳原生页/reLaunch 用）必须
+  // 先加载官方 JSSDK 脚本才可用，否则 window.wx 恒为 undefined ——
+  // 这也是小程序内 H5 曾经把自己误判成"普通浏览器"、露出短信登录表单的根因
+  // （lib/auth/mp-webview.ts 的 isMiniProgramWebView 本身已改用 UA 兜底探测，
+  // 不依赖这个脚本；这里单独按 UA 判断是否微信环境，避免非微信用户白白加载）。
+  const ua = (await headers()).get("user-agent") ?? "";
+  const isWechat = /MicroMessenger/i.test(ua);
+
   return (
     <html
       lang="zh-CN"
@@ -78,6 +88,12 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col font-sans">
+        {isWechat ? (
+          <Script
+            src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"
+            strategy="beforeInteractive"
+          />
+        ) : null}
         <SubscriptionProvider>
           <AppShell>{children}</AppShell>
         </SubscriptionProvider>

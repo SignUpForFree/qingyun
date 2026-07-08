@@ -1,0 +1,11 @@
+button.btn {
+  width: 100%;
+  margin-bottom: 16rpx;
+  padding: 0;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}
+
+button.btn::after {
+  border: none;
+}
